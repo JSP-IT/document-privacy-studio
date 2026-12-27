@@ -1,7 +1,7 @@
 # Document Privacy Studio
 
-[![CI](https://github.com/jahau/document-privacy-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/jahau/document-privacy-studio/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/jahau/document-privacy-studio)](https://github.com/jahau/document-privacy-studio/releases)
+[![CI](https://github.com/JSP-IT/document-privacy-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/JSP-IT/document-privacy-studio/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/JSP-IT/document-privacy-studio)](https://github.com/JSP-IT/document-privacy-studio/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 A local-first desktop app that shows what a Word, Excel, PowerPoint or OpenDocument text file
@@ -20,7 +20,7 @@ Built with Rust and [Tauri 2](https://tauri.app/); the inspection engine is a se
 with a command-line front end. MIT licensed.
 
 > **Status:** first version. Prebuilt, unsigned builds for Windows, macOS and Linux are attached
-> to each [release](https://github.com/jahau/document-privacy-studio/releases); see
+> to each [release](https://github.com/JSP-IT/document-privacy-studio/releases); see
 > [Install](#install).
 
 ![The report for demo.docx: file summary, the coverage disclaimer and one tile per check, showing which checks found something and which found nothing](docs/screenshots/overview.png)
@@ -105,7 +105,7 @@ automation.
 
 ## Install
 
-Each [release](https://github.com/jahau/document-privacy-studio/releases) has the desktop app
+Each [release](https://github.com/JSP-IT/document-privacy-studio/releases) has the desktop app
 and the command-line tool for Windows x86-64, macOS on Apple silicon and Linux x86-64, built by
 this repository's CI from the release commit, with a `SHA256SUMS` file:
 
@@ -130,7 +130,7 @@ To build from source you need
 WebView2 runtime, included in Windows 11; on Linux WebKitGTK 4.1).
 
 ```console
-git clone https://github.com/jahau/document-privacy-studio.git
+git clone https://github.com/JSP-IT/document-privacy-studio.git
 cd document-privacy-studio
 npm ci
 npx tauri build --no-bundle      # app binary in target/release/
