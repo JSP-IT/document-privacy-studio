@@ -1,7 +1,9 @@
 // The user interface's own texts. Both languages have the type `Texts`, so the
-// type check fails if one of them lacks a text. What the report says is
-// translated in finnish-report.ts.
+// type check fails if one of them lacks a text. The Rust side sends reports and
+// messages in both languages. The Finnish words that the page shares with the
+// saved reports are in one place, crates/core/texts/fi.json.
 
+import { units, words } from "../crates/core/texts/fi.json";
 import type { Language } from "./language";
 import type { CheckStatus, ReportStatus } from "./types";
 
@@ -10,6 +12,8 @@ export interface StaticTexts {
   tagline: string;
   open: string;
   exportReport: string;
+  /** The button for the report that is always in English. */
+  json: string;
   emptyTitle: string;
   dropBefore: string;
   dropAfter: string;
@@ -29,7 +33,7 @@ export interface Texts extends StaticTexts {
   partly: (found: string) => string;
   instances: (count: number) => string;
   bytes: (count: number) => string;
-  units: readonly [string, string, string];
+  units: readonly string[];
   decimalSeparator: string;
   notAvailable: string;
   announcement: (fileName: string, status: string, findings: number) => string;
@@ -47,6 +51,7 @@ const en: Texts = {
   tagline: "Local, read-only inspection of document metadata",
   open: "Open document…",
   exportReport: "Export report:",
+  json: "JSON",
   emptyTitle: "Inspect a document before you share it",
   dropBefore: "Drop a DOCX, XLSX, PPTX or ODT file on this window, or choose",
   dropAfter: "(Ctrl+O).",
@@ -92,7 +97,8 @@ const en: Texts = {
 const fi: Texts = {
   tagline: "Näyttää metatiedot, ei muuta asiakirjaa",
   open: "Avaa asiakirja…",
-  exportReport: "Tallenna raportti (englanniksi):",
+  exportReport: "Tallenna raportti:",
+  json: "JSON (englanniksi)",
   emptyTitle: "Tarkista asiakirja, ennen kuin jaat sen",
   dropBefore: "Pudota DOCX-, XLSX-, PPTX- tai ODT-tiedosto tähän ikkunaan tai valitse",
   dropAfter: "(Ctrl+O).",
@@ -105,34 +111,25 @@ const fi: Texts = {
   unexpectedError: "Odottamaton virhe.",
   disclaimer:
     "Tarkistus luettelee ne metatiedot ja rakenteet, jotka sovellus tunnistaa. Se ei takaa, että asiakirja on nimetön tai ettei siinä ole henkilötietoja: näkyvää tekstiä, kuvia ja upotettuja tiedostoja ei tutkita. Käy itse asiakirja läpi, ennen kuin jaat sen.",
-  reportStatus: {
-    complete: "Valmis: kaikki tarkistukset tehtiin",
-    partial: "Osittainen: osa tarkistuksista jäi kesken",
-    unsupported: "Ei tuettu: mitään ei tarkistettu",
-    failed: "Epäonnistui: tiedostoa ei voitu tarkistaa",
-  },
-  checkStatus: {
-    inspected: "Tarkistettu",
-    partial: "Osittain tarkistettu",
-    not_inspected: "Ei tarkistettu",
-  },
+  reportStatus: words.report_status,
+  checkStatus: words.check_status,
   findings: (count) => (count === 0 ? "Ei havaintoja" : `${count} ${count === 1 ? "havainto" : "havaintoa"}`),
   partly: (found) => `${found} (osittain tarkistettu)`,
   instances: (count) => (count === 1 ? "1 kohta" : `${count} kohtaa`),
-  bytes: (count) => (count === 1 ? "1 tavu" : `${count} tavua`),
-  units: ["kt", "Mt", "Gt"],
+  bytes: (count) => `${count} ${count === 1 ? words.byte : words.bytes}`,
+  units,
   decimalSeparator: ",",
   notAvailable: "ei saatavilla",
   announcement: (fileName, status, findings) =>
     `${fileName} on tarkistettu. ${status}, ${findings === 0 ? "ei havaintoja" : `${findings} ${findings === 1 ? "havainto" : "havaintoa"}`}.`,
-  format: "Tiedostomuoto",
-  size: "Koko",
-  status: "Tila",
-  checks: "Tarkistukset",
-  moreEntries: "Luettelo on lyhennetty, eikä kaikkia kohtia näytetä.",
-  foundIn: (parts) => `Löytöpaikka: ${parts}`,
+  format: words.format,
+  size: words.size,
+  status: words.status,
+  checks: words.checks,
+  moreEntries: words.more_entries,
+  foundIn: (parts) => words.found_in + parts,
   nothingFound: "Tarkistuksissa ei löytynyt mitään. Alla on luettelo siitä, mitä ei tarkisteta.",
-  notInspected: "Mitä tämä versio ei tarkista",
+  notInspected: words.not_inspected,
 };
 
 export const TEXTS: Record<Language, Texts> = { en, fi };

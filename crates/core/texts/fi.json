@@ -1,0 +1,449 @@
+{
+  "words": {
+    "report_title": "Tarkistusraportti",
+    "format": "Tiedostomuoto",
+    "size": "Koko",
+    "byte": "tavu",
+    "bytes": "tavua",
+    "status": "Tila",
+    "detail": "Lisätieto",
+    "tool": "Työkalu",
+    "schema": "raportin muoto",
+    "disclaimer": "Tämä raportti luettelee ne metatiedot ja rakenteet, jotka Document Privacy Studio tunnistaa. Se ei takaa, että asiakirja on nimetön tai ettei siinä ole henkilötietoja: näkyvää tekstiä, kuvia ja upotettuja tiedostoja ei tutkita, ja tiedostomuodot muuttuvat. Käy itse asiakirja läpi, ennen kuin jaat sen.",
+    "checks": "Tarkistukset",
+    "check": "Tarkistus",
+    "findings": "Havaintoja",
+    "note": "Huomautus",
+    "value": "Arvo",
+    "count": "Määrä",
+    "more_entries": "Luettelo on lyhennetty, eikä kaikkia kohtia näytetä.",
+    "rule": "Sääntö",
+    "found_in": "Löytöpaikka: ",
+    "not_inspected": "Mitä tämä versio ei tarkista",
+    "report_status": {
+      "complete": "Valmis: kaikki tarkistukset tehtiin",
+      "partial": "Osittainen: osa tarkistuksista jäi kesken",
+      "unsupported": "Ei tuettu: mitään ei tarkistettu",
+      "failed": "Epäonnistui: tiedostoa ei voitu tarkistaa"
+    },
+    "check_status": {
+      "inspected": "Tarkistettu",
+      "partial": "Osittain tarkistettu",
+      "not_inspected": "Ei tarkistettu"
+    }
+  },
+  "units": [
+    "kt",
+    "Mt",
+    "Gt"
+  ],
+  "checks": {
+    "people": "Henkilöt ja tunnisteet",
+    "properties": "Asiakirjan ominaisuudet",
+    "comments": "Kommentit",
+    "tracked_changes": "Jäljitetyt muutokset",
+    "external_references": "Viittaukset asiakirjan ulkopuolelle",
+    "embedded_objects": "Upotetut objektit",
+    "macros": "Makrot ja komentosarjat",
+    "hidden_content": "Piilotettu ja helposti huomaamatta jäävä sisältö",
+    "archive": "Tiedostopaketin rakenne"
+  },
+  "not_inspected": {
+    "body_text": "Näkyvästä tekstistä ei etsitä nimiä, sähköpostiosoitteita, numeroita eikä muita henkilötietoja.",
+    "image_metadata": "Asiakirjan kuvia ei avata, joten niiden omia metatietoja (EXIF-tietoja, sijaintia, kameran tietoja ja muokkaushistoriaa) ei tarkisteta.",
+    "embedded_object_contents": "Upotetut objektit ja liitetiedostot luetellaan, mutta niitä ei avata, suoriteta eikä tulkita. Niiden omia metatietoja ei tarkisteta.",
+    "macro_code": "Makroista ja komentosarjoista kerrotaan vain, että niitä on. Niiden koodia ei lueta, suoriteta eikä tutkita.",
+    "binary_parts": "Binaariset osat (tulostinasetukset, vanhanmuotoiset binaaritiedot ja fontit) enintään luetellaan. Niiden sisältöä ei tulkita.",
+    "encrypted_documents": "Salasanalla suojattua asiakirjaa ei voi tarkistaa ilman salasanaa, eikä tämä sovellus kysy sitä koskaan.",
+    "cached_values": "Välimuistiin tallennettuja arvoja (esimerkiksi linkitetyistä työkirjoista tai pivot-taulukoista kopioituja lukuja) ei tutkita."
+  },
+  "rules": {
+    "ooxml.core.creator": {
+      "title": "Tekijä",
+      "explanation": "Asiakirjan ominaisuuksien tekijäkenttä. Office-sovellukset täyttävät sen yleensä tiedoston luojan käyttäjänimellä tai tilin nimellä, ja se säilyy, kun tiedosto kopioidaan tai sitä käytetään mallina."
+    },
+    "ooxml.core.last_modified_by": {
+      "title": "Viimeisin muokkaaja",
+      "explanation": "Asiakirjan viimeksi tallentaneen henkilön nimi. Se päivittyy jokaisella tallennuksella ja voi olla eri kuin tekijä."
+    },
+    "ooxml.app.company": {
+      "title": "Yritys tai organisaatio",
+      "explanation": "Asiakirjan laajennetuissa ominaisuuksissa oleva organisaation nimi. Se tulee yleensä sovelluksen tai käyttöjärjestelmän rekisteröintitiedoista."
+    },
+    "ooxml.app.manager": {
+      "title": "Esimies",
+      "explanation": "Asiakirjan laajennetuissa ominaisuuksissa oleva esimiehen nimi. Se on mukana vain, jos joku tai jokin malli on lisännyt sen."
+    },
+    "ooxml.people.list": {
+      "title": "Henkilöluettelo",
+      "explanation": "Luettelo henkilöistä, jota sovellus pitää kommentteja ja jäljitettyjä muutoksia varten. Näyttönimen lisäksi siinä voi olla tilin tunniste, esimerkiksi sähköpostiosoite tai hakemistotunnus."
+    },
+    "ooxml.digital_signatures": {
+      "title": "Digitaalisen allekirjoituksen osat",
+      "explanation": "Asiakirjassa on digitaalisen allekirjoituksen osia. Allekirjoitus sisältää yleensä allekirjoittajan varmenteen, josta henkilö tai organisaatio voidaan tunnistaa."
+    },
+    "ooxml.core.dates": {
+      "title": "Luonti-, muokkaus- ja tulostusajat",
+      "explanation": "Asiakirjan ominaisuuksien aikaleimat. Sovellus asettaa ne, ja niistä voi päätellä, milloin ja millä aikavyöhykkeellä asiakirjaa on käsitelty."
+    },
+    "ooxml.core.revision": {
+      "title": "Versionumero",
+      "explanation": "Laskuri, jota jotkin sovellukset kasvattavat jokaisella tallennuksella. Se antaa viitteen siitä, miten usein asiakirjaa on muokattu."
+    },
+    "ooxml.core.descriptive": {
+      "title": "Otsikko, aihe ja muut kuvailutiedot",
+      "explanation": "Kuvailutietoja, kuten otsikko, aihe, avainsanat, luokka ja tila. Ne eivät näy asiakirjan tekstissä, ja ne ovat voineet periytyä mallista tai tiedoston vanhemmasta versiosta."
+    },
+    "ooxml.app.application": {
+      "title": "Sovellus ja sen versio",
+      "explanation": "Sovellus, jolla asiakirja on viimeksi tallennettu, ja usein myös sen tarkka versio."
+    },
+    "ooxml.app.template": {
+      "title": "Mallin nimi",
+      "explanation": "Sen mallin nimi, johon asiakirja perustuu. Nimi voi viitata organisaation sisäisiin malleihin."
+    },
+    "ooxml.app.total_editing_time": {
+      "title": "Muokkausaika yhteensä",
+      "explanation": "Sovelluksen kirjaama aika minuutteina, jonka asiakirja on ollut avoinna muokkausta varten."
+    },
+    "ooxml.custom.properties": {
+      "title": "Mukautetut ominaisuudet",
+      "explanation": "Ihmisten, mallien, apuohjelmien tai asiakirjanhallintajärjestelmien lisäämiä ominaisuuksia. Niissä voi olla luottamuksellisuusmerkintöjä, organisaation tai sivuston tunnisteita, asianumeroita tai muita sisäisiä tietoja."
+    },
+    "ooxml.docx.revision_save_ids": {
+      "title": "Muokkauskertojen tunnisteet",
+      "explanation": "Satunnaisia tunnisteita, jotka Word kirjaa jokaisesta muokkauskerrasta. Niissä ei ole nimiä, mutta niistä voi päätellä, onko kahdella asiakirjalla yhteistä muokkaushistoriaa."
+    },
+    "ooxml.printer_settings": {
+      "title": "Tulostinasetukset",
+      "explanation": "Asiakirjan mukana tallennetut binaariset tulostinasetukset. Niissä on yleensä viimeksi käytetyn tulostimen nimi. Tämä sovellus ei tulkitse niitä."
+    },
+    "ooxml.comments": {
+      "title": "Kommentit",
+      "explanation": "Asiakirjaan liitetyt kommentit ja niiden kirjoittajat. Kommentit jäävät helposti huomaamatta, kun asiakirja jaetaan, varsinkin jos niiden näyttäminen on pois käytöstä."
+    },
+    "ooxml.docx.tracked_changes": {
+      "title": "Jäljitetyt muutokset",
+      "explanation": "Muutosten jäljityksellä kirjattuja lisäyksiä, poistoja, siirtoja ja muotoilumuutoksia, joita ei ole hyväksytty eikä hylätty. Poistettu teksti on yhä tiedostossa, samoin jokaisen muutoksen tekijä ja aika."
+    },
+    "ooxml.docx.track_changes_on": {
+      "title": "Muutosten jäljitys on käytössä",
+      "explanation": "Asiakirja on asetettu kirjaamaan muutokset. Tulevat muokkaukset tallentuvat jäljitettyinä muutoksina ja muokkaajan nimellä."
+    },
+    "ooxml.xlsx.revision_log": {
+      "title": "Jaetun työkirjan muutoshistoria",
+      "explanation": "Vanhan jaetun työkirjan toiminnon muutosloki. Siihen on kirjattu muutokset ja niiden tekijöiden nimet."
+    },
+    "ooxml.rels.hyperlinks": {
+      "title": "Linkit",
+      "explanation": "Linkkejä ulkoisiin osoitteisiin. Useimmiten ne ovat osa näkyvää sisältöä, mutta osoitteissa voi olla seurantatunnisteita, sisäisiä osoitteita tai tiedostopolkuja."
+    },
+    "ooxml.rels.external_resources": {
+      "title": "Ulkoiset resurssit",
+      "explanation": "Muita viittauksia asiakirjan ulkopuolelle kuin linkkejä: liitettyjä malleja, linkitettyjä kuvia ja objekteja tai muita työkirjoja. Sovellus voi ottaa yhteyden näihin paikkoihin, kun asiakirja avataan."
+    },
+    "ooxml.rels.file_paths": {
+      "title": "Paikalliset polut ja verkkopolut",
+      "explanation": "Viittauksia paikalliselle levylle, verkkolevylle tai file-osoitteeseen. Tällaisissa poluissa on usein käyttäjänimiä, kansiorakenteita tai palvelinten nimiä."
+    },
+    "ooxml.app.hyperlink_base": {
+      "title": "Linkkien perusosoite",
+      "explanation": "Osoite, jonka perusteella asiakirjan suhteelliset linkit tulkitaan."
+    },
+    "ooxml.embedded.objects": {
+      "title": "Upotetut objektit ja tiedostot",
+      "explanation": "Muita tiedostoja asiakirjan sisällä, esimerkiksi OLE-objekteja, esitykseen upotettuja taulukoita tai liitettyjä paketteja. Niillä voi olla omaa sisältöä ja omia metatietoja, joita tämä sovellus ei avaa."
+    },
+    "ooxml.macros.vba_project": {
+      "title": "VBA-makroprojekti",
+      "explanation": "Asiakirjassa on VBA-projekti. Makrokoodissa voi olla omia tekijöiden nimiä ja tiedostopolkuja. Siitä kerrotaan vain, että se on olemassa. Koodia ei lueta eikä suoriteta."
+    },
+    "ooxml.macros.macro_enabled_type": {
+      "title": "Makrot salliva tiedostomuoto",
+      "explanation": "Asiakirjan tiedostomuoto sallii makrot, kuten .docm, .xlsm tai .pptm."
+    },
+    "ooxml.macros.excel4_macro_sheets": {
+      "title": "Excel 4.0 -makrotaulukot",
+      "explanation": "Työkirjassa on Excel 4.0:n (XLM) makrotaulukoita, jotka ovat vanha makromuoto. Niistä kerrotaan vain, että ne ovat olemassa."
+    },
+    "ooxml.macros.activex_controls": {
+      "title": "ActiveX-komponentit",
+      "explanation": "Asiakirjassa on ActiveX-komponentteja. Ne voivat suorittaa koodia, jos ne sallitaan. Niistä kerrotaan vain, että ne ovat olemassa."
+    },
+    "ooxml.xlsx.hidden_sheets": {
+      "title": "Piilotetut taulukot",
+      "explanation": "Taulukoita, jotka on piilotettu tavallisesti tai niin, ettei Excel tarjoa niitä näytettäviksi. Niiden sisältö on kokonaan tiedostossa, ja ne voi palauttaa näkyviin."
+    },
+    "ooxml.pptx.hidden_slides": {
+      "title": "Piilotetut diat",
+      "explanation": "Dioja, jotka ohitetaan diaesityksessä mutta jotka ovat kokonaan tiedostossa."
+    },
+    "ooxml.pptx.speaker_notes": {
+      "title": "Puhujan muistiinpanot",
+      "explanation": "Dioja, joissa on muistiinpanoja. Ne eivät näy esityksen aikana, mutta kulkevat tiedoston mukana."
+    },
+    "ooxml.docx.hidden_text": {
+      "title": "Piilotettu teksti",
+      "explanation": "Piilotetuksi muotoiltua tekstiä. Teksti on tiedostossa, ja sen saa näkyviin näyttöasetusta muuttamalla."
+    },
+    "ooxml.thumbnail": {
+      "title": "Pikkukuva",
+      "explanation": "Ensimmäisen sivun tai dian esikatselukuva, joka on tallennettu asiakirjan viimeisen tallennuksen yhteydessä. Se ei välttämättä vastaa nykyistä sisältöä."
+    },
+    "ooxml.custom_xml_parts": {
+      "title": "Mukautetut XML-tiedot",
+      "explanation": "Mukautettuja XML-osia, joita mallit, asiakirjanhallintajärjestelmät ja sisältöohjausobjektit käyttävät. Niissä voi olla tietoja, jotka eivät näy asiakirjassa."
+    },
+    "odf.meta.initial_creator": {
+      "title": "Alkuperäinen tekijä",
+      "explanation": "Asiakirjan luoneen henkilön nimi. Sovellus on ottanut sen käyttäjän asetuksista."
+    },
+    "odf.meta.creator": {
+      "title": "Viimeisin muokkaaja",
+      "explanation": "Asiakirjan viimeksi tallentaneen henkilön nimi."
+    },
+    "odf.meta.printed_by": {
+      "title": "Tulostaja",
+      "explanation": "Asiakirjan viimeksi tulostaneen henkilön nimi."
+    },
+    "odf.digital_signatures": {
+      "title": "Digitaaliset allekirjoitukset",
+      "explanation": "Asiakirjassa on digitaalisia allekirjoituksia. Allekirjoitus sisältää yleensä allekirjoittajan varmenteen, josta henkilö tai organisaatio voidaan tunnistaa."
+    },
+    "odf.meta.dates": {
+      "title": "Luonti-, muokkaus- ja tulostusajat",
+      "explanation": "Asiakirjan metatietojen aikaleimat, jotka sovellus on asettanut."
+    },
+    "odf.meta.editing_statistics": {
+      "title": "Muokkauskerrat ja muokkausaika",
+      "explanation": "Sovelluksen kirjaama tieto siitä, montako kertaa asiakirja on tallennettu ja kauanko sitä on muokattu."
+    },
+    "odf.meta.generator": {
+      "title": "Sovellus ja sen versio",
+      "explanation": "Sovellus, jolla asiakirja on viimeksi tallennettu, ja yleensä myös sen tarkka versio ja käyttöjärjestelmä."
+    },
+    "odf.meta.descriptive": {
+      "title": "Otsikko, aihe ja muut kuvailutiedot",
+      "explanation": "Kuvailutietoja, kuten otsikko, aihe, kuvaus, avainsanat ja kieli. Ne eivät näy asiakirjan tekstissä, ja ne ovat voineet periytyä mallista."
+    },
+    "odf.meta.user_defined": {
+      "title": "Mukautetut ominaisuudet",
+      "explanation": "Ihmisten, mallien tai laajennusten lisäämiä omia metatietokenttiä."
+    },
+    "odf.settings.printer_name": {
+      "title": "Tulostimen nimi",
+      "explanation": "Asiakirjan asetuksiin tallennettu asiakirjalle valitun tulostimen nimi."
+    },
+    "odf.annotations": {
+      "title": "Kommentit",
+      "explanation": "Asiakirjan kommentit (huomautukset), niiden kirjoittajat ja päiväykset."
+    },
+    "odf.tracked_changes": {
+      "title": "Jäljitetyt muutokset",
+      "explanation": "Kirjattuja lisäyksiä, poistoja ja muotoilumuutoksia, joita ei ole hyväksytty eikä hylätty. Poistettu teksti on yhä tiedostossa, samoin jokaisen muutoksen tekijä ja aika."
+    },
+    "odf.settings.record_changes": {
+      "title": "Muutosten jäljitys on käytössä",
+      "explanation": "Asiakirja on asetettu kirjaamaan muutokset. Tulevat muokkaukset tallentuvat muokkaajan nimellä."
+    },
+    "odf.links.hyperlinks": {
+      "title": "Linkit",
+      "explanation": "Tekstissä olevia linkkejä ulkoisiin osoitteisiin. Osoitteissa voi olla seurantatunnisteita, sisäisiä osoitteita tai tiedostopolkuja."
+    },
+    "odf.links.external_resources": {
+      "title": "Ulkoiset resurssit",
+      "explanation": "Linkitettyjä kuvia, objekteja, osia tai malleja, jotka ovat asiakirjan ulkopuolella. Sovellus voi ladata ne, kun asiakirja avataan."
+    },
+    "odf.links.file_paths": {
+      "title": "Paikalliset polut ja verkkopolut",
+      "explanation": "Viittauksia paikalliselle levylle, verkkolevylle, file-osoitteeseen tai paikkaan, joka määräytyy asiakirjan tallennuspaikan mukaan. Tällaisissa poluissa on usein käyttäjänimiä tai kansiorakenteita."
+    },
+    "odf.meta.template": {
+      "title": "Viittaus malliin",
+      "explanation": "Viittaus malliin, josta asiakirja on luotu. Usein se on polku tekijän tietokoneella tai verkossa."
+    },
+    "odf.embedded.objects": {
+      "title": "Upotetut objektit",
+      "explanation": "Asiakirjan sisällä olevia objekteja (kaavioita, kaavoja, muita asiakirjoja tai OLE-objekteja). Niillä voi olla omaa sisältöä ja omia metatietoja, joita tämä sovellus ei avaa."
+    },
+    "odf.macros.basic": {
+      "title": "Basic-makrokirjastot",
+      "explanation": "Asiakirjassa on Basic-makrokirjastoja. Niistä kerrotaan vain, että ne ovat olemassa. Koodia ei lueta eikä suoriteta."
+    },
+    "odf.macros.scripts": {
+      "title": "Komentosarjat",
+      "explanation": "Asiakirjassa on komentosarjoja (esimerkiksi JavaScript, BeanShell tai Python). Niistä kerrotaan vain, että ne ovat olemassa. Koodia ei lueta eikä suoriteta."
+    },
+    "odf.macros.event_listeners": {
+      "title": "Tapahtumiin sidotut makrot",
+      "explanation": "Kohtia, joissa makro tai komentosarja on sidottu tapahtumaan, kuten asiakirjan avaamiseen tai painikkeen napsautukseen."
+    },
+    "odf.hidden.text": {
+      "title": "Piilotettu teksti, kappaleet ja osat",
+      "explanation": "Tekstiä, kappaleita tai osia, jotka on piilotettu tai jotka näkyvät vain tietyllä ehdolla. Niiden sisältö on tiedostossa."
+    },
+    "odf.thumbnail": {
+      "title": "Pikkukuva",
+      "explanation": "Ensimmäisen sivun esikatselukuva, joka on tallennettu asiakirjan viimeisen tallennuksen yhteydessä. Se ei välttämättä vastaa nykyistä sisältöä."
+    },
+    "archive.unsafe_entry_names": {
+      "title": "Vaaralliset tiedostonimet paketissa",
+      "explanation": "Paketin tiedostoja, joiden nimi on absoluuttinen polku tai sisältää `..`-osia, asematunnuksia, kenoviivoja tai ohjausmerkkejä. Office-sovellukset eivät tee tällaisia nimiä. Näitä tiedostoja ei luettu."
+    },
+    "archive.duplicate_entry_names": {
+      "title": "Samannimiset tiedostot paketissa",
+      "explanation": "Paketissa on sama tiedostonimi useammin kuin kerran. Eri ohjelmat voivat lukea niistä eri version, joten näitä tiedostoja ei luettu."
+    },
+    "archive.encrypted_entries": {
+      "title": "Salatut tiedostot paketissa",
+      "explanation": "ZIP-paketin tasolla salattuja tiedostoja. Office-sovellukset eivät tee tällaisia. Tiedostoja ei luettu."
+    }
+  },
+  "formats": {
+    "Unknown": "Tuntematon",
+    "Compound file (legacy Office or encrypted document)": "Vanhanmuotoinen Office-tiedosto tai salattu asiakirja",
+    "PDF document": "PDF-tiedosto",
+    "ZIP archive": "ZIP-paketti",
+    "Office Open XML package": "Office-tiedosto",
+    "Word document": "Word-asiakirja",
+    "Word template": "Word-malli",
+    "Word macro-enabled document": "Word-asiakirja, joka sallii makrot",
+    "Word macro-enabled template": "Word-malli, joka sallii makrot",
+    "Excel workbook": "Excel-työkirja",
+    "Excel template": "Excel-malli",
+    "Excel macro-enabled workbook": "Excel-työkirja, joka sallii makrot",
+    "Excel macro-enabled template": "Excel-malli, joka sallii makrot",
+    "Excel add-in": "Excel-apuohjelma",
+    "Excel binary workbook (.xlsb)": "Excelin binaarinen työkirja (.xlsb)",
+    "PowerPoint presentation": "PowerPoint-esitys",
+    "PowerPoint slide show": "PowerPoint-diaesitys",
+    "PowerPoint template": "PowerPoint-malli",
+    "PowerPoint macro-enabled presentation": "PowerPoint-esitys, joka sallii makrot",
+    "PowerPoint macro-enabled slide show": "PowerPoint-diaesitys, joka sallii makrot",
+    "PowerPoint macro-enabled template": "PowerPoint-malli, joka sallii makrot",
+    "Visio drawing": "Visio-piirustus",
+    "Visio macro-enabled drawing": "Visio-piirustus, joka sallii makrot",
+    "OpenDocument package": "OpenDocument-tiedosto",
+    "OpenDocument text": "OpenDocument-teksti",
+    "OpenDocument text template": "OpenDocument-tekstimalli",
+    "OpenDocument spreadsheet (.ods)": "OpenDocument-laskentataulukko (.ods)",
+    "OpenDocument presentation (.odp)": "OpenDocument-esitys (.odp)",
+    "OpenDocument drawing (.odg)": "OpenDocument-piirros (.odg)",
+    "OpenDocument master document (.odm)": "OpenDocument-perusasiakirja (.odm)",
+    "OpenDocument formula (.odf)": "OpenDocument-kaava (.odf)"
+  },
+  "items": {
+    "(no name)": "(ei nimeä)",
+    "Created": "Luotu",
+    "Modified": "Muokattu",
+    "Last printed": "Viimeksi tulostettu",
+    "Title": "Otsikko",
+    "Subject": "Aihe",
+    "Keywords": "Avainsanat",
+    "Description": "Kuvaus",
+    "Category": "Luokka",
+    "Status": "Tila",
+    "Identifier": "Tunniste",
+    "Language": "Kieli",
+    "Version": "Versio",
+    "Editing cycles": "Muokkauskertoja",
+    "Editing duration": "Muokkausaika",
+    "{n} minutes": "{n} minuuttia",
+    "on": "käytössä",
+    "name only": "pelkkä nimi",
+    "user id {id}": "käyttäjätunnus {id}",
+    "provider {provider}": "palvelu {provider}",
+    "user id {id}, provider {provider}": "käyttäjätunnus {id}, palvelu {provider}",
+    "provider {provider}, user id {id}": "palvelu {provider}, käyttäjätunnus {id}",
+    "1 comment": "1 kommentti",
+    "{n} comments": "{n} kommenttia",
+    "1 change": "1 muutos",
+    "{n} changes": "{n} muutosta",
+    "1 revision": "1 versio",
+    "{n} revisions": "{n} versiota",
+    "Insertions": "Lisäykset",
+    "Deletions": "Poistot",
+    "Moves (each move counts twice: from and to)": "Siirrot (jokainen siirto lasketaan kahdesti: mistä ja mihin)",
+    "Formatting changes": "Muotoilumuutokset",
+    "Table cell changes": "Taulukon solujen muutokset",
+    "Author: (no name)": "Tekijä: (ei nimeä)",
+    "Author: {name}": "Tekijä: {name}",
+    "Hyperlink": "Linkki",
+    "Template": "Malli",
+    "Attached template": "Liitetty malli",
+    "Linked image": "Linkitetty kuva",
+    "Linked object": "Linkitetty objekti",
+    "Linked workbook": "Linkitetty työkirja",
+    "Linked frame": "Linkitetty kehys",
+    "Linked media": "Linkitetty mediatiedosto",
+    "Linked section": "Linkitetty osa",
+    "Linked frame or plug-in": "Linkitetty kehys tai liitännäinen",
+    "Linked background image": "Linkitetty taustakuva",
+    "Linked resource ({type})": "Muu linkitetty resurssi ({type})",
+    "External relationship ({type})": "Muu ulkoinen viittaus ({type})",
+    "Subdocument": "Alidokumentti",
+    "DDE link": "DDE-linkki",
+    "Automatic reload": "Automaattinen uudelleenlataus",
+    "embedded object": "upotettu objekti",
+    "macro module": "makromoduuli",
+    "script file": "komentosarjatiedosto",
+    "Link to a macro": "Linkki makroon",
+    "event": "tapahtuma",
+    "hidden": "piilotettu",
+    "very hidden": "piilotettu niin, ettei Excel tarjoa sitä näytettäväksi",
+    "Hidden text fields": "Piilotetut tekstikentät",
+    "Hidden paragraphs": "Piilotetut kappaleet",
+    "Hidden sections": "Piilotetut osat",
+    "Conditionally hidden sections": "Ehdollisesti piilotetut osat",
+    "listed more than once": "paketissa useammin kuin kerran",
+    "encrypted": "salattu"
+  },
+  "messages": {
+    "{incomplete} of {all} checks did not run completely; see the notes of each check.": "Tarkistuksista jäi kesken {incomplete}/{all}. Syyt ovat kunkin tarkistuksen huomautuksissa.",
+    "The file could not be opened: {e}": "Tiedostoa ei voitu avata: {e}",
+    "The path is not a regular file.": "Valittu kohde ei ole tavallinen tiedosto.",
+    "The file could not be read: {e}": "Tiedostoa ei voitu lukea: {e}",
+    "The file could not be read.": "Tiedostoa ei voitu lukea.",
+    "The file is {size} bytes, larger than the limit of {limit} bytes.": "Tiedoston koko on {size} tavua, ja suurin sallittu koko on {limit} tavua.",
+    "This is an OLE compound file: either a legacy binary Office document (.doc, .xls, .ppt) or a password-protected (encrypted) Office document. Neither is supported; nothing was inspected.": "Tämä on joko vanhanmuotoinen Office-tiedosto (.doc, .xls, .ppt) tai salasanalla suojattu Office-asiakirja. Kumpaakaan ei tueta, joten mitään ei tarkistettu.",
+    "PDF files are not supported in this version; nothing was inspected.": "Tämä versio ei tue PDF-tiedostoja, joten mitään ei tarkistettu.",
+    "The file is not a ZIP-based document (DOCX, XLSX, PPTX or ODT); nothing was inspected.": "Tiedosto ei ole DOCX-, XLSX-, PPTX- eikä ODT-asiakirja, joten mitään ei tarkistettu.",
+    "The file is a ZIP archive but not an Office Open XML or OpenDocument package; nothing was inspected.": "Tiedosto on ZIP-paketti mutta ei Office- eikä OpenDocument-asiakirja, joten mitään ei tarkistettu.",
+    "Inspection stopped: {e}.": "Tarkistus keskeytyi: {e}.",
+    "[Content_Types].xml could not be read: {e}.": "Osaa [Content_Types].xml ei voitu lukea: {e}.",
+    "The package has no main document part; nothing was inspected.": "Tiedostosta puuttuu varsinainen asiakirja, joten mitään ei tarkistettu.",
+    "This Office Open XML package type ({type}) is not supported; only Word, Excel and PowerPoint documents are. Nothing was inspected.": "Tätä Office-tiedostotyyppiä ({type}) ei tueta. Vain Word-, Excel- ja PowerPoint-tiedostoja tuetaan. Mitään ei tarkistettu.",
+    "The main document part is missing.": "Tiedostosta puuttuu varsinainen asiakirja.",
+    "The mimetype entry could not be read: {e}.": "Osaa mimetype ei voitu lukea: {e}.",
+    "The mimetype entry is missing or too large.": "Osa mimetype puuttuu tai on liian suuri.",
+    "Only OpenDocument text documents (.odt) are supported in this version; this package is `{type}`. Nothing was inspected.": "OpenDocument-tiedostoista tämä versio tukee vain tekstiasiakirjoja (.odt). Tämän tiedoston tyyppi on `{type}`. Mitään ei tarkistettu.",
+    "Only the first {max} of {all} parts of one kind were read.": "Samanlaisista osista luettiin vain ensimmäiset {max}. Niitä on kaikkiaan {all}.",
+    "Not inspected: the part is encrypted (the document is password-protected).": "Ei tarkistettu: osa on salattu (asiakirja on suojattu salasanalla).",
+    "the ZIP archive is malformed: {e}": "ZIP-paketti on virheellinen: {e}",
+    "the ZIP archive lists {count} entries, more than the limit of {limit}": "ZIP-paketissa on {count} tiedostoa, ja suurin sallittu määrä on {limit}",
+    "the part is missing": "osa puuttuu",
+    "the part name is unsafe ({e})": "osan nimi on vaarallinen ({e})",
+    "the archive contains the part name more than once": "paketissa on useita osia samalla nimellä",
+    "the part is encrypted": "osa on salattu",
+    "the part is {size} bytes uncompressed, more than the limit of {limit} bytes": "osan koko purettuna on {size} tavua, ja suurin sallittu koko on {limit} tavua",
+    "reading the part would exceed the limit of {limit} decompressed bytes per inspection": "osan lukeminen ylittäisi yhden tarkistuksen rajan, joka on {limit} purettua tavua",
+    "the part has a compression ratio of {ratio}:1, more than the limit of {limit}:1": "osan pakkaussuhde on {ratio}:1, ja suurin sallittu on {limit}:1",
+    "the part could not be decompressed: {e}": "osaa ei voitu purkaa: {e}",
+    "the XML declares a document type (DTD); DTDs are never processed": "XML-osassa on dokumenttityypin määrittely (DTD), eikä sellaisia käsitellä koskaan",
+    "the XML references an undeclared entity `&{name};`": "XML-osa viittaa määrittelemättömään entiteettiin `&{name};`",
+    "XML nesting is deeper than {limit} levels": "XML-osassa on yli {limit} sisäkkäistä tasoa",
+    "the XML part has more than {limit} elements and text nodes": "XML-osassa on yli {limit} elementtiä ja tekstikohtaa",
+    "the XML part is not UTF-8 encoded": "XML-osa ei ole UTF-8-muodossa",
+    "the XML is not well-formed: {e}": "XML-osa on virheellinen: {e}",
+    "unexpected end tag": "odottamaton lopputunniste",
+    "unexpected end of document": "tiedosto loppuu kesken",
+    "the name is not valid UTF-8": "nimi ei ole kelvollista UTF-8-tekstiä",
+    "the name is empty": "nimi on tyhjä",
+    "the name is too long": "nimi on liian pitkä",
+    "the name contains control characters": "nimessä on ohjausmerkkejä",
+    "the name contains a backslash": "nimessä on kenoviiva",
+    "the name is an absolute path": "nimi on absoluuttinen polku",
+    "the name starts with a drive letter": "nimi alkaa asematunnuksella",
+    "the name contains a `..` segment (path traversal)": "nimessä on `..`-osa, joka johtaa pois paketista"
+  }
+}

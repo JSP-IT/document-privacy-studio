@@ -19,10 +19,13 @@ please open an issue first to agree on the approach.
   item is, where it usually comes from and why it can matter, without rating severity or telling the
   reader what to do. Document it in [docs/finding-schema.md](docs/finding-schema.md) (a test
   checks this).
-- **English and Finnish.** The report is in English, because its JSON form is a versioned format. The UI
-  shows it in Finnish with [`src/finnish-report.ts`](src/finnish-report.ts); its own texts are in
-  [`src/texts.ts`](src/texts.ts), and those of the file dialogs in `src-tauri/src/language.rs`. A test
-  reads the Rust sources and fails if a new text has no Finnish one.
+- **English and Finnish.** An inspection makes its report in English, because the JSON form is a
+  versioned format. [`crates/core/src/language.rs`](crates/core/src/language.rs) translates it for the
+  app and for the HTML and Markdown reports with
+  [`crates/core/texts/fi.json`](crates/core/texts/fi.json). Every new text of the core needs a Finnish
+  one there: `npm test` reads the Rust sources and fails if one is missing. If the value or the label
+  of a detail is a text of the app and not from the document, add the rule to `Finnish::item` too.
+  The other texts of the app are in [`src/texts.ts`](src/texts.ts) and `src-tauri/src/language.rs`.
 - **Mark what is not inspected.** If a check cannot run completely, record a note
   (`partial`) or a skip (`not_inspected`) instead of silently returning nothing.
 - **Keep the layers apart.** `crates/core` has no UI dependency; `src-tauri` only wires dialogs,
