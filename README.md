@@ -15,7 +15,8 @@ paths, hidden sheets and more) before you share it.
   bombs, path traversal and XML entity attacks are stopped by design ([SECURITY.md](SECURITY.md)).
 - **Honest about coverage.** Every report says which checks ran completely, which did not, and
   what this version never looks at. Findings are explained neutrally, without severity scores.
-- **In English and Finnish.** The desktop app starts in the language of your system.
+- **In English and Finnish.** The desktop app starts in the language of your system, and the HTML and
+  Markdown reports can be saved in both languages.
 
 Built with Rust and [Tauri 2](https://tauri.app/); the inspection engine is a separate Rust crate
 with a command-line front end. MIT licensed.
@@ -169,8 +170,10 @@ refuses to save over the inspected document.
 
 The app is in English and in Finnish. It starts in the first of these that your system prefers, or
 in English. You can change the language in the toolbar at any time: the open report stays. The
-choice lasts until you close the app, because nothing is stored. Exported reports and the
-command-line tool are in English in both languages.
+choice lasts until you close the app, because nothing is stored.
+
+The app saves HTML and Markdown reports in the language that is chosen. The JSON report is a
+[versioned format](docs/finding-schema.md) for other programs, and it is always in English.
 
 ### Command line
 
@@ -178,7 +181,11 @@ command-line tool are in English in both languages.
 document-privacy-inspect examples/documents/demo.docx                  # Markdown to stdout
 document-privacy-inspect --format json examples/documents/demo.xlsx
 document-privacy-inspect --format html --output report.html demo.pptx  # never overwrites without --force
+document-privacy-inspect --language fi examples/documents/demo.odt     # a report in Finnish
 ```
+
+`--language` is for Markdown and HTML reports. Without it, and always in JSON, the report is in
+English. The messages of the tool itself are in English.
 
 Exit status: `0` inspected (complete or partial), `2` usage or output error, `3` unsupported
 format, `4` the file could not be inspected.
@@ -187,7 +194,8 @@ format, `4` the file could not be inspected.
 
 [`examples/documents/`](examples/documents) contains four synthetic documents with known metadata
 (`demo.docx`, `demo.xlsx`, `demo.pptx`, `demo.odt`), and
-[`examples/reports/`](examples/reports) their reports in all three formats. They are generated in
+[`examples/reports/`](examples/reports) their reports in all three formats, with the Finnish ones in
+[`examples/reports/fi/`](examples/reports/fi). They are generated in
 code by [`crates/fixtures`](crates/fixtures/src/lib.rs); the people are historical figures used as
 obviously fictional sample data, and organisations and hosts use `example` names. The files are
 minimal packages built for the inspector, stored without compression; office applications may ask to repair some of them.
@@ -220,11 +228,11 @@ documented in [docs/finding-schema.md](docs/finding-schema.md). A shortened exam
 
 | Path | Contents |
 | --- | --- |
-| [`crates/core`](crates/core) | Inspection engine: bounded ZIP access (`archive.rs`), DTD-free bounded XML (`xml.rs`), format inspectors (`ooxml.rs`, `odf.rs`), rule catalogue (`rules.rs`), report model (`report.rs`) and renderers (`render.rs`). No UI dependency, no networking. |
+| [`crates/core`](crates/core) | Inspection engine: bounded ZIP access (`archive.rs`), DTD-free bounded XML (`xml.rs`), format inspectors (`ooxml.rs`, `odf.rs`), rule catalogue (`rules.rs`), report model (`report.rs`), renderers (`render.rs`) and the Finnish report (`language.rs`, `texts/fi.json`). No UI dependency, no networking. |
 | [`crates/cli`](crates/cli) | `document-privacy-inspect`. |
 | [`crates/fixtures`](crates/fixtures) | Synthetic documents for tests and demos. |
 | [`src-tauri`](src-tauri) | Tauri shell: three commands, Rust-side file dialogs, drag and drop, CSP and capabilities. |
-| [`src`](src) | TypeScript UI (no framework), with its texts in `texts.ts` and the report in Finnish in `finnish-report.ts`. |
+| [`src`](src) | TypeScript UI (no framework), with its texts in `texts.ts`. |
 
 ## Development
 
