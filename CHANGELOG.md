@@ -10,8 +10,10 @@ All notable changes are documented here. The format follows
 ### Added
 
 - Finnish user interface for the desktop app. The app starts in the language of the system, and the language can be changed in
-  the toolbar without closing the open report. The choice is not stored. The report format, the exported reports and the
-  command-line tool have not changed and are in English.
+  the toolbar without closing the open report. The choice is not stored.
+- HTML and Markdown reports in Finnish. The app saves them in the language that is chosen, and the command-line tool has the
+  option `--language en|fi`. Without the option its output is in English, as before. The JSON report has not changed: it is a
+  versioned format and always in English.
 
 ### Changed
 
