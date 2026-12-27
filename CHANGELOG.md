@@ -14,6 +14,8 @@ All notable changes are documented here. The format follows
 - HTML and Markdown reports in Finnish. The app saves them in the language that is chosen, and the command-line tool has the
   option `--language en|fi`. Without the option its output is in English, as before. The JSON report has not changed: it is a
   versioned format and always in English.
+- Guide "Clean material before sharing" in English and Finnish: when to use this application and when Local Redact Studio, in
+  which order, and what neither of them does.
 
 ### Changed
 
