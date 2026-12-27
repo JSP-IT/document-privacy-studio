@@ -21,7 +21,7 @@ paths, hidden sheets and more) before you share it.
 Built with Rust and [Tauri 2](https://tauri.app/); the inspection engine is a separate Rust crate
 with a command-line front end. MIT licensed.
 
-> **Status:** first version. Prebuilt, unsigned builds for Windows, macOS and Linux are attached
+> **Status:** early version. Prebuilt, unsigned builds for Windows, macOS and Linux are attached
 > to each [release](https://github.com/JSP-IT/document-privacy-studio/releases); see
 > [Install](#install).
 
@@ -30,14 +30,15 @@ with a command-line front end. MIT licensed.
 <details>
 <summary>More screenshots</summary>
 
-![Findings for demo.docx: custom properties, revision save identifiers and comments per author, each with a neutral explanation, the rule id and the part it was found in](docs/screenshots/findings.png)
+![Findings for demo.docx: comments and tracked changes per author, each with a neutral explanation, the rule id and the part it was found in](docs/screenshots/findings.png)
 
 ![The same app in a narrow window: the toolbar and the summary stack vertically](docs/screenshots/narrow-window.png)
 
 </details>
 
-Screenshots are captures of the Windows build inspecting the synthetic demo documents in
-[`examples/documents/`](examples/documents) (dark system theme).
+The pictures are from version 0.2.0 on Linux, inspecting the synthetic demo documents in
+[`examples/documents/`](examples/documents). The same pictures in Finnish are in
+[`docs/screenshots/fi/`](docs/screenshots/fi), and `scripts/screenshots.sh` takes them all again.
 
 ## What it detects
 
