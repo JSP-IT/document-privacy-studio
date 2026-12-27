@@ -91,6 +91,14 @@ information" feature, or export to a simpler format, when you need to remove som
 Exported reports contain the metadata they describe (names, paths, property values), but never the
 folder the document was in. Treat a report like the document it came from.
 
+## Images and logs
+
+For images and logs there is a separate application,
+[Local Redact Studio](https://github.com/JSP-IT/local-redact-studio): it covers areas of PNG and JPEG images and places in plain
+text, and saves a copy. Redact pictures before you put them in a document, because this app does not look inside images, and
+inspect the document after that. The guide [Clean material before sharing](docs/safe-sharing.md)
+([suomeksi](docs/fi/safe-sharing.md)) has the whole order and tells what neither application does.
+
 ## How it compares
 
 - **Office suites' built-in inspectors** (for example Microsoft Office's Document Inspector or
