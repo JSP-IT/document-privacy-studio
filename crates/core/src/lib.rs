@@ -6,14 +6,15 @@
 //! and does no network access. See `SECURITY.md` for the limits it enforces.
 //!
 //! ```no_run
-//! use document_privacy_core::{inspect_path, render, Limits};
+//! use document_privacy_core::{inspect_path, render, Language, Limits};
 //!
 //! let report = inspect_path(std::path::Path::new("example.docx"), &Limits::default());
-//! println!("{}", render::to_markdown(&report));
+//! println!("{}", render::to_markdown(&report, Language::En));
 //! ```
 
 pub mod archive;
 mod inspect;
+mod language;
 pub mod limits;
 mod odf;
 mod ooxml;
@@ -24,5 +25,6 @@ pub mod text;
 pub mod xml;
 
 pub use inspect::{inspect_bytes, inspect_path};
+pub use language::Language;
 pub use limits::Limits;
 pub use report::Report;

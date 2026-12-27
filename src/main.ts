@@ -1,10 +1,9 @@
 import "./styles.css";
-import { currentReport, openDocument, saveReport, subscribe } from "./api";
-import { finnishMessage } from "./finnish-report";
-import { LANGUAGES, firstLanguage, isLanguage } from "./language";
+import { currentReport, openDocument, saveReport, subscribe, type Message, type Reports } from "./api";
+import { LANGUAGES, firstLanguage, isLanguage, type Language } from "./language";
 import { announcement } from "./model";
 import { TEXTS, type StaticTexts, type Texts } from "./texts";
-import type { ExportFormat, Report } from "./types";
+import type { ExportFormat } from "./types";
 import { el, renderReport } from "./view";
 
 function byId<T extends HTMLElement>(id: string): T {
@@ -22,17 +21,17 @@ const empty = byId<HTMLElement>("empty");
 const status = byId<HTMLElement>("status");
 const languageList = byId<HTMLSelectElement>("language");
 
-type Say = (t: Texts) => string;
+type Say = (t: Texts, language: Language) => string;
 
 let busy = false;
 // Follows the system at every start; another choice lasts until the app is closed.
 let language = firstLanguage(navigator.languages);
-let shown: Report | undefined;
+let shown: Reports | undefined;
 let statusText: Say = () => "";
 
 function setStatus(text: Say, kind: "info" | "error" = "info"): void {
   statusText = text;
-  status.textContent = text(TEXTS[language]);
+  status.textContent = text(TEXTS[language], language);
   status.className = `status ${kind}`;
 }
 
@@ -45,14 +44,14 @@ function setBusy(value: boolean, text: Say = () => ""): void {
   }
 }
 
-function show(report: Report): void {
-  shown = report;
+function show(reports: Reports): void {
+  shown = reports;
   empty.hidden = true;
-  content.replaceChildren(renderReport(report, language));
+  content.replaceChildren(renderReport(reports[language], language));
   for (const b of exportButtons) {
     b.disabled = false;
   }
-  setStatus((t) => announcement(report, t));
+  setStatus((t, chosen) => announcement(reports[chosen], t));
   document.getElementById("report-title")?.focus();
 }
 
@@ -68,19 +67,20 @@ function applyLanguage(): void {
   }
   if (shown) {
     const detailsOpen = content.querySelector("details")?.open ?? false;
-    content.replaceChildren(renderReport(shown, language));
+    content.replaceChildren(renderReport(shown[language], language));
     content.querySelector("details")?.toggleAttribute("open", detailsOpen);
   }
-  status.textContent = statusText(t);
+  status.textContent = statusText(t, language);
 }
 
-/** The Rust side sends its messages in English. */
+/** The messages of the Rust side are in every language, unlike those of the webview and Tauri. */
+function isMessage(e: unknown): e is Message {
+  return typeof e === "object" && e !== null && Object.keys(LANGUAGES).every((l) => Object.hasOwn(e, l));
+}
+
 function showError(e: unknown): void {
   const text = typeof e === "string" ? e : e instanceof Error ? e.message : undefined;
-  setStatus(
-    (t) => (text === undefined ? t.unexpectedError : language === "fi" ? finnishMessage(text) : text),
-    "error",
-  );
+  setStatus((t, chosen) => (isMessage(e) ? e[chosen] : (text ?? t.unexpectedError)), "error");
 }
 
 async function open(): Promise<void> {
@@ -89,9 +89,9 @@ async function open(): Promise<void> {
   }
   setBusy(true, (t) => t.waiting);
   try {
-    const report = await openDocument(language);
-    if (report) {
-      show(report);
+    const reports = await openDocument(language);
+    if (reports) {
+      show(reports);
     } else {
       setStatus(() => "");
     }
@@ -137,9 +137,9 @@ document.addEventListener("keydown", (e) => {
 
 void subscribe({
   started: (name) => setBusy(true, (t) => t.inspecting(name)),
-  finished: (report) => {
+  finished: (reports) => {
     setBusy(false);
-    show(report);
+    show(reports);
   },
   failed: (message) => {
     setBusy(false);
@@ -149,9 +149,9 @@ void subscribe({
 });
 
 void currentReport()
-  .then((report) => {
-    if (report) {
-      show(report);
+  .then((reports) => {
+    if (reports) {
+      show(reports);
     }
   })
   .catch(showError);

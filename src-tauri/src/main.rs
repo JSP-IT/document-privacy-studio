@@ -7,20 +7,21 @@
 //! events; file dialogs are shown from Rust, so the webview never chooses a path
 //! to read or write. Documents are opened read-only by the core; reports are
 //! written only to a path the user picked in a save dialog, never over the
-//! inspected document. The file dialogs are in the language of the webview;
-//! messages and reports are in English, and the webview translates them.
+//! inspected document. The webview gets every report and message in all
+//! languages and shows one of them. It names the language of a file dialog and of
+//! a saved report, but never sends back what a report says.
 
 mod language;
 
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 
-use document_privacy_core::{Limits, Report, inspect_path, render};
-use language::Language;
+use document_privacy_core::{Language, Limits, Report, inspect_path, render};
+use language::{Message, Reports, dialog_texts, failure, message, reports};
 use tauri::{AppHandle, DragDropEvent, Emitter, Manager, State, WindowEvent};
 use tauri_plugin_dialog::DialogExt;
 
-/// The last inspection: the report and the path it came from (the path stays on
+/// The last inspection: the report in English and the path it came from (the path stays on
 /// the Rust side and is never sent to the webview).
 #[derive(Default)]
 struct AppState {
@@ -47,8 +48,8 @@ async fn open_document(
     app: AppHandle,
     state: State<'_, AppState>,
     language: Language,
-) -> Result<Option<Report>, String> {
-    let texts = language.dialog_texts();
+) -> Result<Option<Reports>, Message> {
+    let texts = dialog_texts(language);
     let picked = app
         .dialog()
         .file()
@@ -59,24 +60,34 @@ async fn open_document(
     let Some(picked) = picked else {
         return Ok(None);
     };
-    let path = picked
-        .into_path()
-        .map_err(|e| format!("The chosen file cannot be opened: {e}"))?;
+    let path = picked.into_path().map_err(|e| {
+        failure(
+            "The chosen file cannot be opened",
+            "Valittua tiedostoa ei voi avata",
+            e,
+        )
+    })?;
     let inspected = path.clone();
     let report = tauri::async_runtime::spawn_blocking(move || inspect(&inspected))
         .await
-        .map_err(|e| format!("The inspection stopped unexpectedly: {e}"))?;
+        .map_err(|e| {
+            failure(
+                "The inspection stopped unexpectedly",
+                "Tarkistus keskeytyi odottamatta",
+                e,
+            )
+        })?;
     store(&state, path, &report);
-    Ok(Some(report))
+    Ok(Some(reports(&report)))
 }
 
 #[tauri::command]
-fn current_report(state: State<'_, AppState>) -> Option<Report> {
+fn current_report(state: State<'_, AppState>) -> Option<Reports> {
     state
         .current
         .lock()
         .ok()
-        .and_then(|c| c.as_ref().map(|(_, r)| r.clone()))
+        .and_then(|c| c.as_ref().map(|(_, r)| reports(r)))
 }
 
 fn same_file(a: &Path, b: &Path) -> bool {
@@ -92,19 +103,37 @@ async fn save_report(
     state: State<'_, AppState>,
     format: String,
     language: Language,
-) -> Result<Option<String>, String> {
+) -> Result<Option<String>, Message> {
     let (doc_path, report) = state
         .current
         .lock()
-        .map_err(|_| "The app state is unavailable.".to_owned())?
+        .map_err(|_| {
+            message(
+                "The app state is unavailable.",
+                "Sovelluksen tila ei ole käytettävissä.",
+            )
+        })?
         .clone()
-        .ok_or("Inspect a document first.")?;
-    let texts = language.dialog_texts();
+        .ok_or_else(|| message("Inspect a document first.", "Tarkista ensin asiakirja."))?;
+    let texts = dialog_texts(language);
     let (ext, label, text) = match format.as_str() {
         "json" => ("json", texts.json_report, render::to_json(&report)),
-        "html" => ("html", texts.html_report, render::to_html(&report)),
-        "markdown" => ("md", texts.markdown_report, render::to_markdown(&report)),
-        _ => return Err("Unknown report format.".into()),
+        "html" => (
+            "html",
+            texts.html_report,
+            render::to_html(&report, language),
+        ),
+        "markdown" => (
+            "md",
+            texts.markdown_report,
+            render::to_markdown(&report, language),
+        ),
+        _ => {
+            return Err(message(
+                "Unknown report format.",
+                "Tuntematon raporttimuoto.",
+            ));
+        }
     };
     let stem = doc_path
         .file_stem()
@@ -122,24 +151,36 @@ async fn save_report(
     let Some(target) = dialog.blocking_save_file() else {
         return Ok(None);
     };
-    let target = target
-        .into_path()
-        .map_err(|e| format!("The chosen location cannot be used: {e}"))?;
+    let target = target.into_path().map_err(|e| {
+        failure(
+            "The chosen location cannot be used",
+            "Valittua paikkaa ei voi käyttää",
+            e,
+        )
+    })?;
     if same_file(&target, &doc_path) {
-        return Err(
-            "The report was not saved: that would overwrite the inspected document.".into(),
-        );
+        return Err(message(
+            "The report was not saved: that would overwrite the inspected document.",
+            "Raporttia ei tallennettu, koska se olisi korvannut tarkistetun asiakirjan.",
+        ));
     }
     let has_document_extension = target
         .extension()
         .and_then(|e| e.to_str())
         .is_some_and(|e| DOCUMENT_EXTENSIONS.contains(&e.to_ascii_lowercase().as_str()));
     if has_document_extension {
-        return Err(
-            "The report was not saved: choose a file name ending in .json, .html or .md.".into(),
-        );
+        return Err(message(
+            "The report was not saved: choose a file name ending in .json, .html or .md.",
+            "Raporttia ei tallennettu. Valitse tiedostonimi, jonka loppu on .json, .html tai .md.",
+        ));
     }
-    std::fs::write(&target, text).map_err(|e| format!("The report could not be saved: {e}"))?;
+    std::fs::write(&target, text).map_err(|e| {
+        failure(
+            "The report could not be saved",
+            "Raporttia ei voitu tallentaa",
+            e,
+        )
+    })?;
     Ok(Some(
         target
             .file_name()
@@ -151,13 +192,22 @@ async fn save_report(
 /// Inspects a dropped file on a worker thread and reports through events.
 fn inspect_dropped(app: &AppHandle, paths: &[PathBuf]) {
     let [path] = paths else {
-        let _ = app.emit("inspection-failed", "Drop one file at a time.");
+        let _ = app.emit(
+            "inspection-failed",
+            message(
+                "Drop one file at a time.",
+                "Pudota yksi tiedosto kerrallaan.",
+            ),
+        );
         return;
     };
     if !path.is_file() {
         let _ = app.emit(
             "inspection-failed",
-            "Only files can be inspected, not folders.",
+            message(
+                "Only files can be inspected, not folders.",
+                "Vain tiedostoja voi tarkistaa, ei kansioita.",
+            ),
         );
         return;
     }
@@ -171,7 +221,7 @@ fn inspect_dropped(app: &AppHandle, paths: &[PathBuf]) {
     tauri::async_runtime::spawn_blocking(move || {
         let report = inspect(&path);
         store(&app.state::<AppState>(), path, &report);
-        let _ = app.emit("inspection-finished", report);
+        let _ = app.emit("inspection-finished", reports(&report));
     });
 }
 
