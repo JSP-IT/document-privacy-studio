@@ -26,7 +26,9 @@ vi.mock("../src/styles.css", () => ({}));
 async function start(languages: string[], report: Report | null): Promise<void> {
   vi.spyOn(navigator, "languages", "get").mockReturnValue(languages);
   api.currentReport.mockResolvedValue(report);
-  document.documentElement.innerHTML = read("index.html").replace(/<script.*<\/script>/, "");
+  const page = new DOMParser().parseFromString(read("index.html"), "text/html");
+  page.querySelector("script")?.remove(); // imported below instead
+  document.documentElement.replaceChildren(...page.documentElement.childNodes);
   vi.resetModules();
   await import("../src/main");
   await new Promise((resolve) => setTimeout(resolve));
