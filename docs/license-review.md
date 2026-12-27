@@ -77,9 +77,9 @@ this repository.
 
 Runtime (bundled into the app): `@tauri-apps/api` only (Apache-2.0 OR MIT).
 
-Development only (never distributed): 171 packages for TypeScript, Vite, Vitest, ESLint,
-typescript-eslint, Ajv and the Tauri CLI. Licences: MIT 116, Apache-2.0 15, Apache-2.0 OR MIT 12,
-MPL-2.0 12 (`lightningcss` and its platform packages, Vite's CSS tool), ISC 6, BSD-2-Clause 5,
+Development only (never distributed): 178 packages for TypeScript, Vite, Vitest, happy-dom, ESLint,
+typescript-eslint, Ajv and the Tauri CLI. Licences: MIT 122, Apache-2.0 15, Apache-2.0 OR MIT 12,
+MPL-2.0 12 (`lightningcss` and its platform packages, Vite's CSS tool), ISC 6, BSD-2-Clause 6,
 BSD-3-Clause 3, BlueOak-1.0.0 2. `npm run licenses` fails on any licence outside the allow-list
 and on MPL-2.0 in a runtime package.
 

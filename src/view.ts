@@ -1,16 +1,10 @@
 // DOM rendering. Every value from a document is set with textContent; no HTML
 // is ever parsed from report data (enforced by the lint configuration).
 
-import {
-  DISCLAIMER,
-  checkStatusLabel,
-  checkSummary,
-  findingHeadline,
-  formatBytes,
-  groupFindings,
-  shortHash,
-  statusLabel,
-} from "./model";
+import { finnishReport } from "./finnish-report";
+import type { Language } from "./language";
+import { checkSummary, findingHeadline, formatBytes, groupFindings, shortHash } from "./model";
+import { TEXTS, type Texts } from "./texts";
 import type { Check, Finding, Report } from "./types";
 
 type Child = Node | string | null | undefined | false;
@@ -38,9 +32,9 @@ function sectionId(check: Check): string {
   return `check-${check.id}`;
 }
 
-function summary(report: Report): HTMLElement {
+function summary(report: Report, t: Texts): HTMLElement {
   const d = report.document;
-  const hash = el("dd", { title: d.sha256 ?? "" }, el("code", {}, shortHash(d.sha256)));
+  const hash = el("dd", { title: d.sha256 ?? "" }, el("code", {}, shortHash(d.sha256, t)));
   return el(
     "section",
     { class: "summary", "aria-labelledby": "report-title" },
@@ -48,26 +42,26 @@ function summary(report: Report): HTMLElement {
     el(
       "dl",
       {},
-      el("dt", {}, "Format"),
+      el("dt", {}, t.format),
       el("dd", {}, d.format_label),
-      el("dt", {}, "Size"),
-      el("dd", {}, formatBytes(d.size_bytes)),
+      el("dt", {}, t.size),
+      el("dd", {}, formatBytes(d.size_bytes, t)),
       el("dt", {}, "SHA-256"),
       hash,
-      el("dt", {}, "Status"),
-      el("dd", {}, el("span", { class: `badge status-${report.status}` }, statusLabel(report.status))),
+      el("dt", {}, t.status),
+      el("dd", {}, el("span", { class: `badge status-${report.status}` }, t.reportStatus[report.status])),
     ),
     report.status_detail ? el("p", { class: "detail" }, report.status_detail) : null,
-    el("p", { class: "disclaimer" }, DISCLAIMER),
+    el("p", { class: "disclaimer" }, t.disclaimer),
   );
 }
 
-function checkGrid(report: Report): HTMLElement {
+function checkGrid(report: Report, t: Texts): HTMLElement {
   const list = el("ul", { class: "checks" });
   for (const check of report.checks) {
     const hasSection = check.findings > 0 || (check.notes?.length ?? 0) > 0;
     const label = el("span", { class: "check-label" }, check.label);
-    const result = el("span", { class: "check-result" }, checkSummary(check));
+    const result = el("span", { class: "check-result" }, checkSummary(check, t));
     const body = hasSection
       ? el("a", { href: `#${sectionId(check)}` }, label, result)
       : el("div", {}, label, result);
@@ -76,17 +70,17 @@ function checkGrid(report: Report): HTMLElement {
         "li",
         {
           class: `check status-${check.status}${check.findings > 0 ? " has-findings" : ""}`,
-          title: checkStatusLabel(check.status),
+          title: t.checkStatus[check.status],
         },
         body,
       ),
     );
   }
-  return el("section", { "aria-labelledby": "checks-title" }, el("h2", { id: "checks-title" }, "Checks"), list);
+  return el("section", { "aria-labelledby": "checks-title" }, el("h2", { id: "checks-title" }, t.checks), list);
 }
 
-function findingCard(finding: Finding): HTMLElement {
-  const headline = findingHeadline(finding);
+function findingCard(finding: Finding, t: Texts): HTMLElement {
+  const headline = findingHeadline(finding, t);
   const items = finding.items ?? [];
   const list =
     items.length > 0
@@ -94,10 +88,10 @@ function findingCard(finding: Finding): HTMLElement {
           "ul",
           { class: "items" },
           ...items.map((i) => el("li", {}, el("span", { class: "item-label" }, i.label), ": ", i.value)),
-          finding.items_truncated ? el("li", { class: "muted" }, "More entries are not listed.") : null,
+          finding.items_truncated ? el("li", { class: "muted" }, t.moreEntries) : null,
         )
       : null;
-  const where = finding.locations.length > 0 ? `Found in ${finding.locations.join(", ")}` : "";
+  const where = finding.locations.length > 0 ? t.foundIn(finding.locations.join(", ")) : "";
   return el(
     "article",
     { class: "finding" },
@@ -109,13 +103,11 @@ function findingCard(finding: Finding): HTMLElement {
   );
 }
 
-function findingSections(report: Report): HTMLElement {
+function findingSections(report: Report, t: Texts): HTMLElement {
   const container = el("div", { class: "groups" });
   const groups = groupFindings(report);
   if (groups.length === 0 && report.status === "complete") {
-    container.append(
-      el("p", { class: "empty-result" }, "None of the checks found anything. See the list of what is not inspected below."),
-    );
+    container.append(el("p", { class: "empty-result" }, t.nothingFound));
   }
   for (const { check, findings } of groups) {
     container.append(
@@ -124,30 +116,32 @@ function findingSections(report: Report): HTMLElement {
         { id: sectionId(check), class: "group", "aria-labelledby": `${sectionId(check)}-title` },
         el("h3", { id: `${sectionId(check)}-title` }, check.label),
         ...(check.notes ?? []).map((n) => el("p", { class: "note" }, n)),
-        ...findings.map(findingCard),
+        ...findings.map((f) => findingCard(f, t)),
       ),
     );
   }
   return container;
 }
 
-function notInspected(report: Report): HTMLElement {
+function notInspected(report: Report, t: Texts): HTMLElement {
   return el(
     "details",
     { class: "not-inspected" },
-    el("summary", {}, "Not inspected by this version"),
+    el("summary", {}, t.notInspected),
     el("ul", {}, ...report.not_inspected.map((n) => el("li", {}, n.description))),
   );
 }
 
-/** Builds the complete report view. */
-export function renderReport(report: Report): HTMLElement {
+/** Builds the complete report view in a language. */
+export function renderReport(original: Report, language: Language): HTMLElement {
+  const report = language === "fi" ? finnishReport(original) : original;
+  const t = TEXTS[language];
   return el(
     "div",
     { class: "report" },
-    summary(report),
-    report.status === "complete" || report.status === "partial" ? checkGrid(report) : null,
-    findingSections(report),
-    notInspected(report),
+    summary(report, t),
+    report.status === "complete" || report.status === "partial" ? checkGrid(report, t) : null,
+    findingSections(report, t),
+    notInspected(report, t),
   );
 }

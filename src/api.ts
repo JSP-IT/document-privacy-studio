@@ -4,11 +4,12 @@
 
 import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
+import type { Language } from "./language";
 import type { ExportFormat, Report } from "./types";
 
-/** Shows the open dialog and inspects the chosen file. `null` when cancelled. */
-export function openDocument(): Promise<Report | null> {
-  return invoke<Report | null>("open_document");
+/** Shows the open dialog in the language and inspects the chosen file. `null` when cancelled. */
+export function openDocument(language: Language): Promise<Report | null> {
+  return invoke<Report | null>("open_document", { language });
 }
 
 /** The report of the last inspection (for example a file given on the command line). */
@@ -16,9 +17,9 @@ export function currentReport(): Promise<Report | null> {
   return invoke<Report | null>("current_report");
 }
 
-/** Shows the save dialog and writes the report. Resolves to the saved file name, or `null` when cancelled. */
-export function saveReport(format: ExportFormat): Promise<string | null> {
-  return invoke<string | null>("save_report", { format });
+/** Shows the save dialog in the language and writes the report, which is in English. Resolves to the saved file name, or `null` when cancelled. */
+export function saveReport(format: ExportFormat, language: Language): Promise<string | null> {
+  return invoke<string | null>("save_report", { format, language });
 }
 
 export interface Handlers {
