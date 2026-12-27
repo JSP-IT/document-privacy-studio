@@ -7,6 +7,14 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The project moved to [JSP-IT](https://github.com/JSP-IT/document-privacy-studio), and the copyright holder and publisher is
+  JSP-IT Solutions. The licence is still MIT, and the old addresses lead to the new ones.
+- The identifier of the desktop app is `fi.jspit.documentprivacystudio`. Remove version 0.1.0 before you install a newer one.
+- The `$schema` address in the reports stays as it was: it is the name of format version 1, and changing it would make
+  earlier reports invalid.
+
 ## [0.1.0] - 2026-12-19
 
 First release.
@@ -44,5 +52,5 @@ First release.
   `scripts/third-party-notices.sh` (cargo-about) from the crates and npm packages they contain.
 - Dependabot updates for Cargo, npm and GitHub Actions.
 
-[Unreleased]: https://github.com/jahau/document-privacy-studio/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/jahau/document-privacy-studio/releases/tag/v0.1.0
+[Unreleased]: https://github.com/JSP-IT/document-privacy-studio/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/JSP-IT/document-privacy-studio/releases/tag/v0.1.0
