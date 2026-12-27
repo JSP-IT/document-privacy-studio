@@ -3,8 +3,11 @@
 
 export type Language = "en" | "fi";
 
+/** The same thing in every language, as the Rust side sends reports and messages. */
+export type InEveryLanguage<T> = Record<Language, T>;
+
 /** Each language in its own words, in the order of the language list. */
-export const LANGUAGES: Record<Language, string> = { en: "English", fi: "Suomi" };
+export const LANGUAGES: InEveryLanguage<string> = { en: "English", fi: "Suomi" };
 
 export function isLanguage(value: string): value is Language {
   return Object.hasOwn(LANGUAGES, value);

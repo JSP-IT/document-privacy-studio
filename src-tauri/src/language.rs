@@ -1,14 +1,41 @@
-//! The texts of the file dialogs, which are shown from Rust. All other texts
-//! of the user interface are in the webview (`src/texts.ts`).
+//! What the desktop shell says in both languages: the file dialogs, which are
+//! shown from Rust, and the messages for the webview. The texts of the page are
+//! in `src/texts.ts`, those of a report in the core.
 
-use serde::Deserialize;
+use std::fmt::Display;
 
-/// The languages of the user interface, as `src/language.ts` names them.
-#[derive(Debug, Clone, Copy, Deserialize)]
-#[serde(rename_all = "lowercase")]
-pub enum Language {
-    En,
-    Fi,
+use document_privacy_core::{Language, Report};
+use serde::Serialize;
+
+/// Something in every language, as `src/language.ts` names them. The webview
+/// shows the chosen one, and changing the language needs no new call.
+#[derive(Debug, Clone, Serialize)]
+pub struct InEveryLanguage<T> {
+    pub en: T,
+    pub fi: T,
+}
+
+pub type Reports = InEveryLanguage<Report>;
+pub type Message = InEveryLanguage<String>;
+
+pub fn reports(report: &Report) -> Reports {
+    let translated = |language: Language| language.report(report).into_owned();
+    Reports {
+        en: translated(Language::En),
+        fi: translated(Language::Fi),
+    }
+}
+
+pub fn message(en: &str, fi: &str) -> Message {
+    Message {
+        en: en.to_owned(),
+        fi: fi.to_owned(),
+    }
+}
+
+/// A message and the error of the system, which stays as it is.
+pub fn failure(en: &str, fi: &str, error: impl Display) -> Message {
+    message(&format!("{en}: {error}"), &format!("{fi}: {error}"))
 }
 
 pub struct DialogTexts {
@@ -21,27 +48,25 @@ pub struct DialogTexts {
     pub markdown_report: &'static str,
 }
 
-impl Language {
-    pub fn dialog_texts(self) -> &'static DialogTexts {
-        match self {
-            Language::En => &DialogTexts {
-                open_title: "Open a document to inspect",
-                documents: "Office and OpenDocument files",
-                all_files: "All files",
-                save_title: "Save inspection report",
-                json_report: "JSON report",
-                html_report: "HTML report",
-                markdown_report: "Markdown report",
-            },
-            Language::Fi => &DialogTexts {
-                open_title: "Avaa tarkistettava asiakirja",
-                documents: "Office- ja OpenDocument-tiedostot",
-                all_files: "Kaikki tiedostot",
-                save_title: "Tallenna tarkistusraportti (englanniksi)",
-                json_report: "JSON-raportti",
-                html_report: "HTML-raportti",
-                markdown_report: "Markdown-raportti",
-            },
-        }
+pub fn dialog_texts(language: Language) -> &'static DialogTexts {
+    match language {
+        Language::En => &DialogTexts {
+            open_title: "Open a document to inspect",
+            documents: "Office and OpenDocument files",
+            all_files: "All files",
+            save_title: "Save inspection report",
+            json_report: "JSON report",
+            html_report: "HTML report",
+            markdown_report: "Markdown report",
+        },
+        Language::Fi => &DialogTexts {
+            open_title: "Avaa tarkistettava asiakirja",
+            documents: "Office- ja OpenDocument-tiedostot",
+            all_files: "Kaikki tiedostot",
+            save_title: "Tallenna tarkistusraportti",
+            json_report: "JSON-raportti (englanniksi)",
+            html_report: "HTML-raportti",
+            markdown_report: "Markdown-raportti",
+        },
     }
 }

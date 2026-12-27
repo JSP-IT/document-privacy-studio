@@ -5,8 +5,13 @@
 //! findings were created; here they are additionally escaped for the target
 //! format. The HTML page contains no scripts, loads nothing and carries a
 //! restrictive Content-Security-Policy.
+//!
+//! The JSON report is a versioned format and always in English. The other two
+//! can be in any [`Language`]; a translated report goes through the same code
+//! and the same escaping as the English one.
 
-use crate::report::{Check, CheckStatus, Finding, Report, ReportStatus};
+use crate::language::{Language, Words};
+use crate::report::{Check, Finding, Report, ReportStatus};
 
 /// Pretty-printed JSON, following `schemas/inspection-report-v1.schema.json`.
 pub fn to_json(report: &Report) -> String {
@@ -16,55 +21,50 @@ pub fn to_json(report: &Report) -> String {
     s
 }
 
-const DISCLAIMER: &str = "This report lists metadata and structures that Document Privacy Studio recognises. It is not a guarantee that a document is anonymous or free of personal data: visible text, images and embedded files are not analysed, and formats change. Review the document itself before sharing it.";
-
-fn status_text(status: ReportStatus) -> &'static str {
-    match status {
-        ReportStatus::Complete => "Complete: every check ran",
-        ReportStatus::Partial => "Partial: some checks did not run completely",
-        ReportStatus::Unsupported => "Unsupported: nothing was inspected",
-        ReportStatus::Failed => "Failed: the file could not be inspected",
-    }
-}
-
-fn check_status_text(status: CheckStatus) -> &'static str {
-    match status {
-        CheckStatus::Inspected => "Inspected",
-        CheckStatus::Partial => "Partly inspected",
-        CheckStatus::NotInspected => "Not inspected",
-    }
-}
-
 fn findings_of<'a>(report: &'a Report, check: &'a Check) -> impl Iterator<Item = &'a Finding> {
     report.findings.iter().filter(move |f| f.check == check.id)
 }
 
+/// The size of the document in bytes, as a number and a word.
+fn size(bytes: u64, w: &Words) -> String {
+    format!("{bytes} {}", if bytes == 1 { w.byte } else { w.bytes })
+}
+
 /// Markdown report.
-pub fn to_markdown(report: &Report) -> String {
+pub fn to_markdown(report: &Report, language: Language) -> String {
+    let report = &*language.report(report);
+    let w = language.words();
     let mut out = String::new();
     let d = &report.document;
-    out.push_str(&format!("# Privacy inspection: {}\n\n", md(&d.file_name)));
-    out.push_str(&format!("- **Format:** {}\n", md(&d.format_label)));
-    out.push_str(&format!("- **Size:** {} bytes\n", d.size_bytes));
+    out.push_str(&format!("# {}: {}\n\n", w.report_title, md(&d.file_name)));
+    out.push_str(&format!("- **{}:** {}\n", w.format, md(&d.format_label)));
+    out.push_str(&format!("- **{}:** {}\n", w.size, size(d.size_bytes, w)));
     if let Some(h) = &d.sha256 {
         out.push_str(&format!("- **SHA-256:** `{h}`\n"));
     }
-    out.push_str(&format!("- **Status:** {}\n", status_text(report.status)));
+    out.push_str(&format!(
+        "- **{}:** {}\n",
+        w.status,
+        w.report_status.of(report.status)
+    ));
     if let Some(detail) = &report.status_detail {
-        out.push_str(&format!("- **Detail:** {}\n", md(detail)));
+        out.push_str(&format!("- **{}:** {}\n", w.detail, md(detail)));
     }
     out.push_str(&format!(
-        "- **Tool:** {} {} (report schema {})\n\n",
-        report.tool.name, report.tool.version, report.schema_version
+        "- **{}:** {} {} ({} {})\n\n",
+        w.tool, report.tool.name, report.tool.version, w.schema, report.schema_version
     ));
-    out.push_str(&format!("> {DISCLAIMER}\n\n"));
+    out.push_str(&format!("> {}\n\n", w.disclaimer));
 
-    out.push_str("## Checks\n\n| Check | Status | Findings |\n| --- | --- | --- |\n");
+    out.push_str(&format!(
+        "## {}\n\n| {} | {} | {} |\n| --- | --- | --- |\n",
+        w.checks, w.check, w.status, w.findings
+    ));
     for check in &report.checks {
         out.push_str(&format!(
             "| {} | {} | {} |\n",
             check.label,
-            check_status_text(check.status),
+            w.check_status.of(check.status),
             check.findings
         ));
     }
@@ -76,21 +76,21 @@ pub fn to_markdown(report: &Report) -> String {
         }
         out.push_str(&format!("## {}\n\n", check.label));
         for note in &check.notes {
-            out.push_str(&format!("*Note:* {}\n\n", md(note)));
+            out.push_str(&format!("*{}:* {}\n\n", w.note, md(note)));
         }
         for f in findings {
             out.push_str(&format!("### {}\n\n", f.title));
             if let Some(v) = &f.value {
-                out.push_str(&format!("**Value:** {}\n\n", md(v)));
+                out.push_str(&format!("**{}:** {}\n\n", w.value, md(v)));
             }
             if let Some(n) = f.count {
-                out.push_str(&format!("**Count:** {n}\n\n"));
+                out.push_str(&format!("**{}:** {n}\n\n", w.count));
             }
             for i in &f.items {
                 out.push_str(&format!("- {}: {}\n", md(&i.label), md(&i.value)));
             }
             if f.items_truncated {
-                out.push_str("- …more entries not listed\n");
+                out.push_str(&format!("- {}\n", w.more_entries));
             }
             if !f.items.is_empty() {
                 out.push('\n');
@@ -103,16 +103,18 @@ pub fn to_markdown(report: &Report) -> String {
                     .map(|l| format!("`{}`", code(l)))
                     .collect();
                 out.push_str(&format!(
-                    "Rule `{}` · found in {}\n\n",
+                    "{} `{}` · {}{}\n\n",
+                    w.rule,
                     f.id,
+                    w.found_in,
                     locs.join(", ")
                 ));
             } else {
-                out.push_str(&format!("Rule `{}`\n\n", f.id));
+                out.push_str(&format!("{} `{}`\n\n", w.rule, f.id));
             }
         }
     }
-    out.push_str("## Not inspected by this version\n\n");
+    out.push_str(&format!("## {}\n\n", w.not_inspected));
     for n in &report.not_inspected {
         out.push_str(&format!("- {}\n", n.description));
     }
@@ -143,19 +145,27 @@ fn code(s: &str) -> String {
 }
 
 /// Self-contained HTML report.
-pub fn to_html(report: &Report) -> String {
+pub fn to_html(report: &Report, language: Language) -> String {
+    let report = &*language.report(report);
+    let w = language.words();
     let d = &report.document;
     let mut body = String::new();
     body.push_str(&format!(
-        "<h1>Privacy inspection: {}</h1>\n",
+        "<h1>{}: {}</h1>\n",
+        esc(w.report_title),
         esc(&d.file_name)
     ));
     body.push_str("<dl class=\"meta\">\n");
     body.push_str(&format!(
-        "<dt>Format</dt><dd>{}</dd>\n",
+        "<dt>{}</dt><dd>{}</dd>\n",
+        esc(w.format),
         esc(&d.format_label)
     ));
-    body.push_str(&format!("<dt>Size</dt><dd>{} bytes</dd>\n", d.size_bytes));
+    body.push_str(&format!(
+        "<dt>{}</dt><dd>{}</dd>\n",
+        esc(w.size),
+        esc(&size(d.size_bytes, w))
+    ));
     if let Some(h) = &d.sha256 {
         body.push_str(&format!(
             "<dt>SHA-256</dt><dd><code>{}</code></dd>\n",
@@ -163,30 +173,37 @@ pub fn to_html(report: &Report) -> String {
         ));
     }
     body.push_str(&format!(
-        "<dt>Status</dt><dd class=\"status-{}\">{}</dd>\n",
+        "<dt>{}</dt><dd class=\"status-{}\">{}</dd>\n",
+        esc(w.status),
         status_class(report.status),
-        status_text(report.status)
+        esc(w.report_status.of(report.status))
     ));
     if let Some(detail) = &report.status_detail {
-        body.push_str(&format!("<dt>Detail</dt><dd>{}</dd>\n", esc(detail)));
+        body.push_str(&format!(
+            "<dt>{}</dt><dd>{}</dd>\n",
+            esc(w.detail),
+            esc(detail)
+        ));
     }
     body.push_str(&format!(
-        "<dt>Tool</dt><dd>{} {} (report schema {})</dd>\n</dl>\n",
+        "<dt>{}</dt><dd>{} {} ({} {})</dd>\n</dl>\n",
+        esc(w.tool),
         esc(report.tool.name),
         esc(report.tool.version),
+        esc(w.schema),
         esc(report.schema_version)
     ));
     body.push_str(&format!(
         "<p class=\"disclaimer\">{}</p>\n",
-        esc(DISCLAIMER)
+        esc(w.disclaimer)
     ));
 
-    body.push_str("<h2>Checks</h2>\n<table>\n<thead><tr><th scope=\"col\">Check</th><th scope=\"col\">Status</th><th scope=\"col\">Findings</th></tr></thead>\n<tbody>\n");
+    body.push_str(&format!("<h2>{}</h2>\n<table>\n<thead><tr><th scope=\"col\">{}</th><th scope=\"col\">{}</th><th scope=\"col\">{}</th></tr></thead>\n<tbody>\n", esc(w.checks), esc(w.check), esc(w.status), esc(w.findings)));
     for check in &report.checks {
         body.push_str(&format!(
             "<tr><td>{}</td><td>{}</td><td>{}</td></tr>\n",
             esc(check.label),
-            check_status_text(check.status),
+            w.check_status.of(check.status),
             check.findings
         ));
     }
@@ -199,19 +216,27 @@ pub fn to_html(report: &Report) -> String {
         }
         body.push_str(&format!("<section>\n<h2>{}</h2>\n", esc(check.label)));
         for note in &check.notes {
-            body.push_str(&format!("<p class=\"note\">Note: {}</p>\n", esc(note)));
+            body.push_str(&format!(
+                "<p class=\"note\">{}: {}</p>\n",
+                esc(w.note),
+                esc(note)
+            ));
         }
         for f in findings {
             body.push_str("<article>\n");
             body.push_str(&format!("<h3>{}</h3>\n", esc(f.title)));
             if let Some(v) = &f.value {
                 body.push_str(&format!(
-                    "<p class=\"value\"><span>Value:</span> {}</p>\n",
+                    "<p class=\"value\"><span>{}:</span> {}</p>\n",
+                    esc(w.value),
                     esc(v)
                 ));
             }
             if let Some(n) = f.count {
-                body.push_str(&format!("<p class=\"value\"><span>Count:</span> {n}</p>\n"));
+                body.push_str(&format!(
+                    "<p class=\"value\"><span>{}:</span> {n}</p>\n",
+                    esc(w.count)
+                ));
             }
             if !f.items.is_empty() {
                 body.push_str("<ul>\n");
@@ -223,7 +248,7 @@ pub fn to_html(report: &Report) -> String {
                     ));
                 }
                 if f.items_truncated {
-                    body.push_str("<li>…more entries not listed</li>\n");
+                    body.push_str(&format!("<li>{}</li>\n", esc(w.more_entries)));
                 }
                 body.push_str("</ul>\n");
             }
@@ -234,30 +259,33 @@ pub fn to_html(report: &Report) -> String {
                 .map(|l| format!("<code>{}</code>", esc(l)))
                 .collect();
             body.push_str(&format!(
-                "<p class=\"rule\">Rule <code>{}</code>{}</p>\n",
+                "<p class=\"rule\">{} <code>{}</code>{}</p>\n",
+                esc(w.rule),
                 esc(f.id),
                 if locs.is_empty() {
                     String::new()
                 } else {
-                    format!(" · found in {}", locs.join(", "))
+                    format!(" · {}{}", esc(w.found_in), locs.join(", "))
                 }
             ));
             body.push_str("</article>\n");
         }
         body.push_str("</section>\n");
     }
-    body.push_str("<h2>Not inspected by this version</h2>\n<ul>\n");
+    body.push_str(&format!("<h2>{}</h2>\n<ul>\n", esc(w.not_inspected)));
     for n in &report.not_inspected {
         body.push_str(&format!("<li>{}</li>\n", esc(n.description)));
     }
     body.push_str("</ul>\n");
 
     format!(
-        "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n\
+        "<!DOCTYPE html>\n<html lang=\"{}\">\n<head>\n<meta charset=\"utf-8\">\n\
 <meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'\">\n\
 <meta name=\"referrer\" content=\"no-referrer\">\n\
 <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\
-<title>Privacy inspection: {}</title>\n<style>\n{}</style>\n</head>\n<body>\n<main>\n{}</main>\n</body>\n</html>\n",
+<title>{}: {}</title>\n<style>\n{}</style>\n</head>\n<body>\n<main>\n{}</main>\n</body>\n</html>\n",
+        language.code(),
+        esc(w.report_title),
         esc(&d.file_name),
         STYLE,
         body

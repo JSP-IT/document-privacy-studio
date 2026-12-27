@@ -4,16 +4,26 @@
 
 import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { Handlers } from "../src/api";
+import fi from "../crates/core/texts/fi.json";
+import type { Handlers, Reports } from "../src/api";
 import type { Report } from "../src/types";
 
 const read = (path: string): string => readFileSync(`${process.cwd()}/${path}`, "utf8");
-const demo = JSON.parse(read("examples/reports/demo.docx.json")) as Report;
+const english = JSON.parse(read("examples/reports/demo.docx.json")) as Report;
+/** What the Rust side sends; crates/core tests the translation itself. */
+const demo: Reports = {
+  en: english,
+  fi: {
+    ...english,
+    checks: english.checks.map((c) => ({ ...c, label: fi.checks[c.id] })),
+    findings: english.findings.map((f) => ({ ...f, ...fi.rules[f.id as keyof typeof fi.rules] })),
+  },
+};
 
 let handlers: Handlers;
 const api = {
-  currentReport: vi.fn<() => Promise<Report | null>>(),
-  openDocument: vi.fn<() => Promise<Report | null>>(),
+  currentReport: vi.fn<() => Promise<Reports | null>>(),
+  openDocument: vi.fn<() => Promise<Reports | null>>(),
   saveReport: vi.fn<() => Promise<string | null>>(),
   subscribe: vi.fn((h: Handlers) => {
     handlers = h;
@@ -23,9 +33,9 @@ const api = {
 vi.mock("../src/api", () => api);
 vi.mock("../src/styles.css", () => ({}));
 
-async function start(languages: string[], report: Report | null): Promise<void> {
+async function start(languages: string[], reports: Reports | null): Promise<void> {
   vi.spyOn(navigator, "languages", "get").mockReturnValue(languages);
-  api.currentReport.mockResolvedValue(report);
+  api.currentReport.mockResolvedValue(reports);
   const page = new DOMParser().parseFromString(read("index.html"), "text/html");
   page.querySelector("script")?.remove(); // imported below instead
   document.documentElement.replaceChildren(...page.documentElement.childNodes);
@@ -73,24 +83,24 @@ describe("the page", () => {
   it("changes the language and keeps the open report", async () => {
     await start(["en"], demo);
     expect(text("#status")).toBe("Inspected demo.docx: Complete: every check ran, 21 findings.");
-    const english = text("#content");
+    const before = text("#content");
     document.querySelector("details")?.toggleAttribute("open", true);
 
     choose("fi");
     expect(document.documentElement.lang).toBe("fi");
     expect(text("#status")).toBe("demo.docx on tarkistettu. Valmis: kaikki tarkistukset tehtiin, 21 havaintoa.");
     expect(text("#report-title")).toBe("demo.docx");
-    expect(document.querySelectorAll(".finding").length).toBe(demo.findings.length);
+    expect(document.querySelectorAll(".finding").length).toBe(english.findings.length);
     expect(text("#content")).toContain("Ada Lovelace");
     expect(text("#content")).toContain("Henkilöt ja tunnisteet");
     expect(document.querySelector("details")?.open).toBe(true);
     expect(document.querySelector<HTMLButtonElement>("[data-export]")?.disabled).toBe(false);
-    for (const finding of demo.findings) {
+    for (const finding of english.findings) {
       expect(text("#content")).not.toContain(finding.explanation);
     }
 
     choose("en");
-    expect(text("#content")).toBe(english);
+    expect(text("#content")).toBe(before);
     // The document was not read again.
     expect(api.currentReport).toHaveBeenCalledTimes(1);
     expect(api.openDocument).not.toHaveBeenCalled();
@@ -98,14 +108,34 @@ describe("the page", () => {
 
   it("changes the language of a message that is already shown", async () => {
     await start(["en"], null);
-    handlers.failed("Drop one file at a time.");
+    handlers.failed({ en: "Drop one file at a time.", fi: "Pudota yksi tiedosto kerrallaan." });
     expect(text("#status")).toBe("Drop one file at a time.");
     choose("fi");
     expect(text("#status")).toBe("Pudota yksi tiedosto kerrallaan.");
     expect(document.querySelector("#status")?.className).toBe("status error");
   });
 
-  it("opens the file dialogs in the chosen language", async () => {
+  it("shows an error of the system as it is", async () => {
+    await start(["fi"], null);
+    api.openDocument.mockRejectedValueOnce("not allowed");
+    document.querySelector<HTMLButtonElement>("#open")?.click();
+    await new Promise((resolve) => setTimeout(resolve));
+    expect(text("#status")).toBe("not allowed");
+    api.openDocument.mockRejectedValueOnce(null);
+    document.querySelector<HTMLButtonElement>("#open")?.click();
+    await new Promise((resolve) => setTimeout(resolve));
+    expect(text("#status")).toBe("Odottamaton virhe.");
+  });
+
+  it("says in Finnish that the JSON report is in English", async () => {
+    await start(["fi"], demo);
+    expect(text('[data-export="json"]')).toBe("JSON (englanniksi)");
+    expect(text('[data-export="html"]')).toBe("HTML");
+    choose("en");
+    expect(text('[data-export="json"]')).toBe("JSON");
+  });
+
+  it("opens the file dialogs and saves the report in the chosen language", async () => {
     await start(["en"], demo);
     api.openDocument.mockResolvedValue(null);
     api.saveReport.mockResolvedValue("demo.html");

@@ -186,6 +186,8 @@ jobs:
             "$BINARY" --format json "$f" | cmp - "examples/reports/$name.json"
             "$BINARY" --format markdown "$f" | cmp - "examples/reports/$name.md"
             "$BINARY" --format html "$f" | cmp - "examples/reports/$name.html"
+            "$BINARY" --language fi "$f" | cmp - "examples/reports/fi/$name.md"
+            "$BINARY" --format html --language fi "$f" | cmp - "examples/reports/fi/$name.html"
             test "$before" = "$(git hash-object "$f")"
           done
           git diff --exit-code -- examples/

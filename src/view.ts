@@ -1,7 +1,6 @@
 // DOM rendering. Every value from a document is set with textContent; no HTML
 // is ever parsed from report data (enforced by the lint configuration).
 
-import { finnishReport } from "./finnish-report";
 import type { Language } from "./language";
 import { checkSummary, findingHeadline, formatBytes, groupFindings, shortHash } from "./model";
 import { TEXTS, type Texts } from "./texts";
@@ -132,9 +131,8 @@ function notInspected(report: Report, t: Texts): HTMLElement {
   );
 }
 
-/** Builds the complete report view in a language. */
-export function renderReport(original: Report, language: Language): HTMLElement {
-  const report = language === "fi" ? finnishReport(original) : original;
+/** Builds the complete view of a report that is in the language. */
+export function renderReport(report: Report, language: Language): HTMLElement {
   const t = TEXTS[language];
   return el(
     "div",

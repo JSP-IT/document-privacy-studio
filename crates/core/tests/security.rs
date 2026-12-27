@@ -2,8 +2,8 @@
 
 use std::time::SystemTime;
 
-use document_privacy_core::report::{CheckId, CheckStatus, Format, Report, ReportStatus};
-use document_privacy_core::{Limits, inspect_bytes, inspect_path, render};
+use document_privacy_core::report::{CheckId, CheckStatus, Format, Item, Report, ReportStatus};
+use document_privacy_core::{Language, Limits, inspect_bytes, inspect_path, render, rules};
 use document_privacy_fixtures as fx;
 use zip::CompressionMethod;
 
@@ -386,8 +386,10 @@ fn inspected_files_are_unchanged_and_the_path_is_not_reported() {
 
         for text in [
             render::to_json(&r),
-            render::to_markdown(&r),
-            render::to_html(&r),
+            render::to_markdown(&r, Language::En),
+            render::to_html(&r, Language::En),
+            render::to_markdown(&r, Language::Fi),
+            render::to_html(&r, Language::Fi),
         ] {
             let dir_name = dir.0.to_string_lossy();
             assert!(
@@ -428,20 +430,98 @@ fn missing_files_and_directories_fail_cleanly() {
 fn hostile_values_are_escaped_in_every_output() {
     let core = r#"<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:creator>&lt;script&gt;alert(1)&lt;/script&gt; [x](javascript:alert(1)) | `code`</dc:creator></cp:coreProperties>"#;
     let r = inspect("<img src=x onerror=alert(1)>.docx", &docx_with_core(core));
-    let html = render::to_html(&r);
-    assert!(!html.contains("<script"));
-    assert!(!html.contains("<img"));
-    assert!(html.contains("&lt;script&gt;alert(1)&lt;/script&gt;"));
-    assert!(html.contains("default-src 'none'"));
-    let md = render::to_markdown(&r);
-    assert!(md.contains("\\<script\\>"));
-    assert!(md.contains("\\[x\\](javascript:alert(1))"));
-    assert!(md.contains("\\|"));
+    for language in [Language::En, Language::Fi] {
+        let html = render::to_html(&r, language);
+        assert!(!html.contains("<script"));
+        assert!(!html.contains("<img"));
+        assert!(html.contains("&lt;script&gt;alert(1)&lt;/script&gt;"));
+        assert!(html.contains("default-src 'none'"));
+        let md = render::to_markdown(&r, language);
+        assert!(md.contains("\\<script\\>"));
+        assert!(md.contains("\\[x\\](javascript:alert(1))"));
+        assert!(md.contains("\\|"));
+    }
     let json: serde_json::Value = serde_json::from_str(&render::to_json(&r)).expect("valid JSON");
     assert_eq!(
         json["findings"][0]["value"],
         "<script>alert(1)</script> [x](javascript:alert(1)) | `code`"
     );
+}
+
+/// Every text that can come from a document, in every place of the report. The
+/// rules are those whose details are translated, some of them with the hostile
+/// text inside a translated one.
+#[test]
+fn hostile_values_are_escaped_wherever_a_translated_report_has_them() {
+    const HOSTILE: &str = "</p><img src=x onerror=\"a('b')\"> [x](javascript:a) `c` {e}&amp;";
+    let mut r = inspect("demo.docx", &fx::demo_docx().zip());
+    r.document.file_name = HOSTILE.into();
+    r.document.format_label = HOSTILE.into();
+    r.status_detail = Some(format!("The file could not be opened: {HOSTILE}"));
+    let mut values = 3;
+    for check in &mut r.checks {
+        check.notes = vec![
+            HOSTILE.into(),
+            format!("{HOSTILE}: the XML is not well-formed: {HOSTILE}"),
+        ];
+        values += 3;
+    }
+    let template = r.findings[0].clone();
+    r.findings = rules::ALL
+        .iter()
+        .map(|rule| {
+            let mut f = template.clone();
+            f.id = rule.id;
+            f.check = rule.check;
+            f.value = Some(HOSTILE.into());
+            f.items = [
+                (HOSTILE.to_owned(), HOSTILE.to_owned()),
+                (format!("Author: {HOSTILE}"), format!("user id {HOSTILE}")),
+                (
+                    format!("Linked resource ({HOSTILE})"),
+                    format!("the part name is unsafe ({HOSTILE})"),
+                ),
+            ]
+            .map(|(label, value)| Item { label, value })
+            .into();
+            f.locations = vec![HOSTILE.into()];
+            values += 8;
+            f
+        })
+        .collect();
+
+    let english = render::to_html(&r, Language::En);
+    let finnish = render::to_html(&r, Language::Fi);
+    let escaped = "&lt;/p&gt;&lt;img src=x onerror=&quot;a(&#39;b&#39;)&quot;&gt; [x](javascript:a) `c` {e}&amp;amp;";
+    for html in [&english, &finnish] {
+        assert!(!html.contains("<img"));
+        // The file name is in the title, too.
+        assert_eq!(html.matches(escaped).count(), values + 1);
+        assert_eq!(html.matches("onerror").count(), values + 1);
+    }
+    // The same elements in both, so no text has added one.
+    let tags = |html: &str| -> Vec<String> {
+        html.split('<')
+            .skip(1)
+            .filter_map(|s| s.split_once('>').map(|(tag, _)| tag.to_owned()))
+            .filter(|tag| !tag.starts_with("html lang="))
+            .collect()
+    };
+    assert_eq!(tags(&english), tags(&finnish));
+
+    let escaped =
+        "\\</p\\>\\<img src=x onerror=\"a('b')\"\\> \\[x\\](javascript:a) \\`c\\` {e}\\&amp;";
+    for language in [Language::En, Language::Fi] {
+        let md = render::to_markdown(&r, language);
+        let in_code = format!("`{}`", HOSTILE.replace('`', "'"));
+        assert_eq!(md.matches(&in_code).count(), r.findings.len());
+        assert_eq!(
+            md.matches(escaped).count() + r.findings.len(),
+            values,
+            "{language:?}"
+        );
+        assert_eq!(md.matches("onerror").count(), values);
+    }
 }
 
 #[test]
