@@ -8,15 +8,18 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use document_privacy_core::report::ReportStatus;
-use document_privacy_core::{Limits, inspect_path, render};
+use document_privacy_core::{Language, Limits, inspect_path, render};
 
 const USAGE: &str = "\
-Usage: document-privacy-inspect [--format markdown|json|html] [--output FILE [--force]] DOCUMENT
+Usage: document-privacy-inspect [--format markdown|json|html] [--language en|fi]
+                                [--output FILE [--force]] DOCUMENT
 
 Inspects DOCX, XLSX, PPTX and ODT files for privacy-relevant metadata, read-only.
 
 Options:
   --format FORMAT   Report format: markdown (default), json or html
+  --language LANG   Language of a markdown or html report: en (default) or fi.
+                    A json report is always in English
   --output FILE     Write the report to FILE instead of standard output
   --force           Allow --output to replace an existing file
   --help            Show this help
@@ -25,7 +28,7 @@ Options:
 Exit status: 0 inspected (complete or partial), 2 usage or output error,
 3 unsupported format, 4 the file could not be inspected.";
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, PartialEq)]
 enum OutputFormat {
     Markdown,
     Json,
@@ -34,6 +37,7 @@ enum OutputFormat {
 
 struct Args {
     format: OutputFormat,
+    language: Language,
     output: Option<PathBuf>,
     force: bool,
     input: PathBuf,
@@ -41,6 +45,7 @@ struct Args {
 
 fn parse_args() -> Result<Option<Args>, String> {
     let mut format = OutputFormat::Markdown;
+    let mut language = Language::En;
     let mut output = None;
     let mut force = false;
     let mut input = None;
@@ -63,6 +68,12 @@ fn parse_args() -> Result<Option<Args>, String> {
                     _ => return Err("--format needs markdown, json or html".into()),
                 };
             }
+            Some("--language") => {
+                language = args
+                    .next()
+                    .and_then(|s| s.to_str()?.parse().ok())
+                    .ok_or("--language needs en or fi")?;
+            }
             Some("--output" | "-o") => {
                 output = Some(PathBuf::from(
                     args.next().ok_or("--output needs a file name")?,
@@ -83,8 +94,14 @@ fn parse_args() -> Result<Option<Args>, String> {
     if force && output.is_none() {
         return Err("--force only applies to --output".into());
     }
+    if format == OutputFormat::Json && language != Language::En {
+        return Err(
+            "a json report is always in English; use --language with markdown or html".into(),
+        );
+    }
     Ok(Some(Args {
         format,
+        language,
         output,
         force,
         input,
@@ -109,9 +126,9 @@ fn main() -> ExitCode {
     };
     let report = inspect_path(&args.input, &Limits::default());
     let text = match args.format {
-        OutputFormat::Markdown => render::to_markdown(&report),
+        OutputFormat::Markdown => render::to_markdown(&report, args.language),
         OutputFormat::Json => render::to_json(&report),
-        OutputFormat::Html => render::to_html(&report),
+        OutputFormat::Html => render::to_html(&report, args.language),
     };
     match &args.output {
         None => print!("{text}"),

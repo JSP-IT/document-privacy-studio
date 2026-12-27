@@ -6,7 +6,7 @@
 
 use std::path::PathBuf;
 
-use document_privacy_core::{Limits, inspect_bytes, render, rules};
+use document_privacy_core::{Language, Limits, inspect_bytes, render, rules};
 
 fn repo() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..")
@@ -73,14 +73,48 @@ fn demo_documents_and_reports_are_up_to_date() {
             reports.join(format!("{name}.json")),
             render::to_json(&report).as_bytes(),
         );
-        check_file(
-            reports.join(format!("{name}.md")),
-            render::to_markdown(&report).as_bytes(),
-        );
-        check_file(
-            reports.join(format!("{name}.html")),
-            render::to_html(&report).as_bytes(),
-        );
+        for (folder, language) in [
+            (reports.clone(), Language::En),
+            (reports.join("fi"), Language::Fi),
+        ] {
+            check_file(
+                folder.join(format!("{name}.md")),
+                render::to_markdown(&report, language).as_bytes(),
+            );
+            check_file(
+                folder.join(format!("{name}.html")),
+                render::to_html(&report, language).as_bytes(),
+            );
+        }
+    }
+}
+
+/// Nothing of the English report is left in the Finnish one, and what is not a
+/// text is the same.
+#[test]
+fn finnish_reports_have_every_text_in_finnish() {
+    for (name, bytes) in document_privacy_fixtures::demo_documents() {
+        let english = inspect_bytes(name, &bytes, &Limits::default());
+        let finnish = Language::Fi.report(&english);
+        assert_ne!(english.document.format_label, finnish.document.format_label);
+        assert_eq!(english.document.sha256, finnish.document.sha256);
+        for (en, fi) in english.checks.iter().zip(&finnish.checks) {
+            assert_eq!((en.id, en.findings), (fi.id, fi.findings));
+            assert_ne!(en.label, fi.label);
+        }
+        assert_eq!(english.findings.len(), finnish.findings.len());
+        for (en, fi) in english.findings.iter().zip(&finnish.findings) {
+            assert_eq!((en.id, en.count), (fi.id, fi.count));
+            assert_eq!(en.locations, fi.locations);
+            assert_ne!(en.title, fi.title, "{}", en.id);
+            assert_ne!(en.explanation, fi.explanation, "{}", en.id);
+        }
+        for (en, fi) in english.not_inspected.iter().zip(&finnish.not_inspected) {
+            assert_ne!(en.description, fi.description, "{}", en.id);
+        }
+        let html = render::to_html(&english, Language::Fi);
+        assert!(html.contains("<html lang=\"fi\">"));
+        assert!(render::to_html(&english, Language::En).contains("<html lang=\"en\">"));
     }
 }
 
