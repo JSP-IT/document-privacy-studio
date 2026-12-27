@@ -1,8 +1,11 @@
 import "./styles.css";
 import { currentReport, openDocument, saveReport, subscribe } from "./api";
+import { finnishMessage } from "./finnish-report";
+import { LANGUAGES, firstLanguage, isLanguage } from "./language";
 import { announcement } from "./model";
+import { TEXTS, type StaticTexts, type Texts } from "./texts";
 import type { ExportFormat, Report } from "./types";
-import { renderReport } from "./view";
+import { el, renderReport } from "./view";
 
 function byId<T extends HTMLElement>(id: string): T {
   const node = document.getElementById(id);
@@ -17,15 +20,23 @@ const exportButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[
 const content = byId<HTMLElement>("content");
 const empty = byId<HTMLElement>("empty");
 const status = byId<HTMLElement>("status");
+const languageList = byId<HTMLSelectElement>("language");
+
+type Say = (t: Texts) => string;
 
 let busy = false;
+// Follows the system at every start; another choice lasts until the app is closed.
+let language = firstLanguage(navigator.languages);
+let shown: Report | undefined;
+let statusText: Say = () => "";
 
-function setStatus(text: string, kind: "info" | "error" = "info"): void {
-  status.textContent = text;
+function setStatus(text: Say, kind: "info" | "error" = "info"): void {
+  statusText = text;
+  status.textContent = text(TEXTS[language]);
   status.className = `status ${kind}`;
 }
 
-function setBusy(value: boolean, text = ""): void {
+function setBusy(value: boolean, text: Say = () => ""): void {
   busy = value;
   openButton.disabled = value;
   document.body.classList.toggle("busy", value);
@@ -35,33 +46,57 @@ function setBusy(value: boolean, text = ""): void {
 }
 
 function show(report: Report): void {
+  shown = report;
   empty.hidden = true;
-  content.replaceChildren(renderReport(report));
+  content.replaceChildren(renderReport(report, language));
   for (const b of exportButtons) {
     b.disabled = false;
   }
-  setStatus(announcement(report));
+  setStatus((t) => announcement(report, t));
   document.getElementById("report-title")?.focus();
 }
 
-function errorText(e: unknown): string {
-  return typeof e === "string" ? e : e instanceof Error ? e.message : "Unexpected error.";
+/** Shows every text in the chosen language. The open report and the place in it stay. */
+function applyLanguage(): void {
+  const t = TEXTS[language];
+  document.documentElement.lang = language;
+  languageList.value = language;
+  languageList.setAttribute("aria-label", t.language);
+  languageList.title = t.language;
+  for (const node of document.querySelectorAll<HTMLElement>("[data-text]")) {
+    node.textContent = t[node.dataset["text"] as keyof StaticTexts];
+  }
+  if (shown) {
+    const detailsOpen = content.querySelector("details")?.open ?? false;
+    content.replaceChildren(renderReport(shown, language));
+    content.querySelector("details")?.toggleAttribute("open", detailsOpen);
+  }
+  status.textContent = statusText(t);
+}
+
+/** The Rust side sends its messages in English. */
+function showError(e: unknown): void {
+  const text = typeof e === "string" ? e : e instanceof Error ? e.message : undefined;
+  setStatus(
+    (t) => (text === undefined ? t.unexpectedError : language === "fi" ? finnishMessage(text) : text),
+    "error",
+  );
 }
 
 async function open(): Promise<void> {
   if (busy) {
     return;
   }
-  setBusy(true, "Waiting for a file…");
+  setBusy(true, (t) => t.waiting);
   try {
-    const report = await openDocument();
+    const report = await openDocument(language);
     if (report) {
       show(report);
     } else {
-      setStatus("");
+      setStatus(() => "");
     }
   } catch (e) {
-    setStatus(errorText(e), "error");
+    showError(e);
   } finally {
     setBusy(false);
   }
@@ -69,15 +104,25 @@ async function open(): Promise<void> {
 
 async function exportAs(format: ExportFormat): Promise<void> {
   try {
-    const saved = await saveReport(format);
+    const saved = await saveReport(format, language);
     if (saved) {
-      setStatus(`Report saved as ${saved}.`);
+      setStatus((t) => t.saved(saved));
     }
   } catch (e) {
-    setStatus(errorText(e), "error");
+    showError(e);
   }
 }
 
+for (const [value, name] of Object.entries(LANGUAGES)) {
+  languageList.append(el("option", { value }, name));
+}
+applyLanguage();
+languageList.addEventListener("change", () => {
+  if (isLanguage(languageList.value)) {
+    language = languageList.value;
+    applyLanguage();
+  }
+});
 openButton.addEventListener("click", () => void open());
 for (const button of exportButtons) {
   const format = button.dataset["export"] as ExportFormat;
@@ -91,14 +136,14 @@ document.addEventListener("keydown", (e) => {
 });
 
 void subscribe({
-  started: (name) => setBusy(true, `Inspecting ${name}…`),
+  started: (name) => setBusy(true, (t) => t.inspecting(name)),
   finished: (report) => {
     setBusy(false);
     show(report);
   },
   failed: (message) => {
     setBusy(false);
-    setStatus(message, "error");
+    showError(message);
   },
   dragging: (active) => document.body.classList.toggle("dragging", active),
 });
@@ -109,4 +154,4 @@ void currentReport()
       show(report);
     }
   })
-  .catch((e: unknown) => setStatus(errorText(e), "error"));
+  .catch(showError);

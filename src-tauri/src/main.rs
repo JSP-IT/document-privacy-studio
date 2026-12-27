@@ -7,12 +7,16 @@
 //! events; file dialogs are shown from Rust, so the webview never chooses a path
 //! to read or write. Documents are opened read-only by the core; reports are
 //! written only to a path the user picked in a save dialog, never over the
-//! inspected document.
+//! inspected document. The file dialogs are in the language of the webview;
+//! messages and reports are in English, and the webview translates them.
+
+mod language;
 
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 
 use document_privacy_core::{Limits, Report, inspect_path, render};
+use language::Language;
 use tauri::{AppHandle, DragDropEvent, Emitter, Manager, State, WindowEvent};
 use tauri_plugin_dialog::DialogExt;
 
@@ -42,13 +46,15 @@ fn store(state: &AppState, path: PathBuf, report: &Report) {
 async fn open_document(
     app: AppHandle,
     state: State<'_, AppState>,
+    language: Language,
 ) -> Result<Option<Report>, String> {
+    let texts = language.dialog_texts();
     let picked = app
         .dialog()
         .file()
-        .set_title("Open a document to inspect")
-        .add_filter("Office and OpenDocument files", DOCUMENT_EXTENSIONS)
-        .add_filter("All files", &["*"])
+        .set_title(texts.open_title)
+        .add_filter(texts.documents, DOCUMENT_EXTENSIONS)
+        .add_filter(texts.all_files, &["*"])
         .blocking_pick_file();
     let Some(picked) = picked else {
         return Ok(None);
@@ -85,6 +91,7 @@ async fn save_report(
     app: AppHandle,
     state: State<'_, AppState>,
     format: String,
+    language: Language,
 ) -> Result<Option<String>, String> {
     let (doc_path, report) = state
         .current
@@ -92,10 +99,11 @@ async fn save_report(
         .map_err(|_| "The app state is unavailable.".to_owned())?
         .clone()
         .ok_or("Inspect a document first.")?;
+    let texts = language.dialog_texts();
     let (ext, label, text) = match format.as_str() {
-        "json" => ("json", "JSON report", render::to_json(&report)),
-        "html" => ("html", "HTML report", render::to_html(&report)),
-        "markdown" => ("md", "Markdown report", render::to_markdown(&report)),
+        "json" => ("json", texts.json_report, render::to_json(&report)),
+        "html" => ("html", texts.html_report, render::to_html(&report)),
+        "markdown" => ("md", texts.markdown_report, render::to_markdown(&report)),
         _ => return Err("Unknown report format.".into()),
     };
     let stem = doc_path
@@ -105,7 +113,7 @@ async fn save_report(
     let mut dialog = app
         .dialog()
         .file()
-        .set_title("Save inspection report")
+        .set_title(texts.save_title)
         .set_file_name(format!("{stem}.privacy-report.{ext}"))
         .add_filter(label, &[ext]);
     if let Some(dir) = doc_path.parent() {
