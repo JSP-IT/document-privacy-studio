@@ -73,7 +73,7 @@ in [`crates/core/tests/security.rs`](crates/core/tests/security.rs).
 ## Reporting a vulnerability
 
 Please report security issues privately through
-[GitHub private vulnerability reporting](https://github.com/jahau/document-privacy-studio/security/advisories/new)
+[GitHub private vulnerability reporting](https://github.com/JSP-IT/document-privacy-studio/security/advisories/new)
 rather than in a public issue. Include the version or commit and, if possible, a synthetic file
 that reproduces the problem (please do not send real documents). You should get a first answer
 within a week.
