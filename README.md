@@ -15,6 +15,7 @@ paths, hidden sheets and more) before you share it.
   bombs, path traversal and XML entity attacks are stopped by design ([SECURITY.md](SECURITY.md)).
 - **Honest about coverage.** Every report says which checks ran completely, which did not, and
   what this version never looks at. Findings are explained neutrally, without severity scores.
+- **In English and Finnish.** The desktop app starts in the language of your system.
 
 Built with Rust and [Tauri 2](https://tauri.app/); the inspection engine is a separate Rust crate
 with a command-line front end. MIT licensed.
@@ -164,6 +165,13 @@ with" work. The report shows:
 **Export report** saves the report as HTML, Markdown or JSON to a location you choose. The app
 refuses to save over the inspected document.
 
+#### Language
+
+The app is in English and in Finnish. It starts in the first of these that your system prefers, or
+in English. You can change the language in the toolbar at any time: the open report stays. The
+choice lasts until you close the app, because nothing is stored. Exported reports and the
+command-line tool are in English in both languages.
+
 ### Command line
 
 ```console
@@ -216,7 +224,7 @@ documented in [docs/finding-schema.md](docs/finding-schema.md). A shortened exam
 | [`crates/cli`](crates/cli) | `document-privacy-inspect`. |
 | [`crates/fixtures`](crates/fixtures) | Synthetic documents for tests and demos. |
 | [`src-tauri`](src-tauri) | Tauri shell: three commands, Rust-side file dialogs, drag and drop, CSP and capabilities. |
-| [`src`](src) | TypeScript UI (no framework). |
+| [`src`](src) | TypeScript UI (no framework), with its texts in `texts.ts` and the report in Finnish in `finnish-report.ts`. |
 
 ## Development
 
