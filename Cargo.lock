@@ -607,7 +607,7 @@ dependencies = [
 
 [[package]]
 name = "document-privacy-cli"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "document-privacy-core",
  "document-privacy-fixtures",
@@ -615,7 +615,7 @@ dependencies = [
 
 [[package]]
 name = "document-privacy-core"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "document-privacy-fixtures",
  "quick-xml 0.43.0",
@@ -627,14 +627,14 @@ dependencies = [
 
 [[package]]
 name = "document-privacy-fixtures"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "zip",
 ]
 
 [[package]]
 name = "document-privacy-studio"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "document-privacy-core",
  "serde",

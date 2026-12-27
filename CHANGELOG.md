@@ -7,6 +7,8 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-27
+
 ### Added
 
 - Finnish user interface for the desktop app. The app starts in the language of the system, and the language can be changed in
@@ -62,5 +64,6 @@ First release.
   `scripts/third-party-notices.sh` (cargo-about) from the crates and npm packages they contain.
 - Dependabot updates for Cargo, npm and GitHub Actions.
 
-[Unreleased]: https://github.com/JSP-IT/document-privacy-studio/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/JSP-IT/document-privacy-studio/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/JSP-IT/document-privacy-studio/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/JSP-IT/document-privacy-studio/releases/tag/v0.1.0
