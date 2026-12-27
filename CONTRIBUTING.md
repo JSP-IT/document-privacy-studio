@@ -19,6 +19,10 @@ please open an issue first to agree on the approach.
   item is, where it usually comes from and why it can matter, without rating severity or telling the
   reader what to do. Document it in [docs/finding-schema.md](docs/finding-schema.md) (a test
   checks this).
+- **English and Finnish.** The report is in English, because its JSON form is a versioned format. The UI
+  shows it in Finnish with [`src/finnish-report.ts`](src/finnish-report.ts); its own texts are in
+  [`src/texts.ts`](src/texts.ts), and those of the file dialogs in `src-tauri/src/language.rs`. A test
+  reads the Rust sources and fails if a new text has no Finnish one.
 - **Mark what is not inspected.** If a check cannot run completely, record a note
   (`partial`) or a skip (`not_inspected`) instead of silently returning nothing.
 - **Keep the layers apart.** `crates/core` has no UI dependency; `src-tauri` only wires dialogs,

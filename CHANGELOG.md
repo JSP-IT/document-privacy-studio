@@ -7,6 +7,12 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Finnish user interface for the desktop app. The app starts in the language of the system, and the language can be changed in
+  the toolbar without closing the open report. The choice is not stored. The report format, the exported reports and the
+  command-line tool have not changed and are in English.
+
 ### Changed
 
 - The project moved to [JSP-IT](https://github.com/JSP-IT/document-privacy-studio), and the copyright holder and publisher is
