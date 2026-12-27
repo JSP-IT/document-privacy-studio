@@ -76,7 +76,7 @@ describe("the page", () => {
 
     choose("fi");
     expect(document.documentElement.lang).toBe("fi");
-    expect(text("#status")).toBe("demo.docx on tarkistettu. Valmis: kaikki tarkistukset tehtiin, 21 löytöä.");
+    expect(text("#status")).toBe("demo.docx on tarkistettu. Valmis: kaikki tarkistukset tehtiin, 21 havaintoa.");
     expect(text("#report-title")).toBe("demo.docx");
     expect(document.querySelectorAll(".finding").length).toBe(demo.findings.length);
     expect(text("#content")).toContain("Ada Lovelace");

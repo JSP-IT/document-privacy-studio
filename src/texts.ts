@@ -116,7 +116,7 @@ const fi: Texts = {
     partial: "Osittain tarkistettu",
     not_inspected: "Ei tarkistettu",
   },
-  findings: (count) => (count === 0 ? "Ei löytöjä" : `${count} ${count === 1 ? "löytö" : "löytöä"}`),
+  findings: (count) => (count === 0 ? "Ei havaintoja" : `${count} ${count === 1 ? "havainto" : "havaintoa"}`),
   partly: (found) => `${found} (osittain tarkistettu)`,
   instances: (count) => (count === 1 ? "1 kohta" : `${count} kohtaa`),
   bytes: (count) => (count === 1 ? "1 tavu" : `${count} tavua`),
@@ -124,7 +124,7 @@ const fi: Texts = {
   decimalSeparator: ",",
   notAvailable: "ei saatavilla",
   announcement: (fileName, status, findings) =>
-    `${fileName} on tarkistettu. ${status}, ${findings === 0 ? "ei löytöjä" : `${findings} ${findings === 1 ? "löytö" : "löytöä"}`}.`,
+    `${fileName} on tarkistettu. ${status}, ${findings === 0 ? "ei havaintoja" : `${findings} ${findings === 1 ? "havainto" : "havaintoa"}`}.`,
   format: "Tiedostomuoto",
   size: "Koko",
   status: "Tila",

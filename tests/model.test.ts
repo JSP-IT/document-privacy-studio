@@ -39,10 +39,10 @@ describe("checkSummary", () => {
   });
 
   it("uses the Finnish singular and plural", () => {
-    expect(checkSummary({ id: "comments", label: "Comments", status: "inspected", findings: 0 }, fi)).toBe("Ei löytöjä");
-    expect(checkSummary({ id: "comments", label: "Comments", status: "inspected", findings: 1 }, fi)).toBe("1 löytö");
+    expect(checkSummary({ id: "comments", label: "Comments", status: "inspected", findings: 0 }, fi)).toBe("Ei havaintoja");
+    expect(checkSummary({ id: "comments", label: "Comments", status: "inspected", findings: 1 }, fi)).toBe("1 havainto");
     expect(checkSummary({ id: "comments", label: "Comments", status: "partial", findings: 2 }, fi)).toBe(
-      "2 löytöä (osittain tarkistettu)",
+      "2 havaintoa (osittain tarkistettu)",
     );
   });
 });
@@ -67,7 +67,7 @@ describe("example reports", () => {
 
   it("announces the result", () => {
     expect(announcement(example("demo.odt"), en)).toMatch(/^Inspected demo\.odt: Complete: every check ran, \d+ findings\.$/);
-    expect(announcement(example("demo.odt"), fi)).toMatch(/^demo\.odt on tarkistettu\. Valmis: .*, \d+ löytöä\.$/);
+    expect(announcement(example("demo.odt"), fi)).toMatch(/^demo\.odt on tarkistettu\. Valmis: .*, \d+ havaintoa\.$/);
   });
 });
 
