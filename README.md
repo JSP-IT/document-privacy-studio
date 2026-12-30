@@ -3,6 +3,9 @@
 [![CI](https://github.com/JSP-IT/document-privacy-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/JSP-IT/document-privacy-studio/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/JSP-IT/document-privacy-studio)](https://github.com/JSP-IT/document-privacy-studio/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Rust](https://img.shields.io/badge/Rust-2024%20edition-b7410e)
+![Tauri 2](https://img.shields.io/badge/Tauri-2-24c8db)
+![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6)
 
 A local-first desktop app that shows what a Word, Excel, PowerPoint or OpenDocument text file
 reveals besides its visible content (author names, comments, tracked changes, links to local
