@@ -40,8 +40,26 @@ kopion. Sovellukset ovat erillisiä, ja voit käyttää kumpaakin myös yksin. M
 - Jos joku tarvitsee raportin, voit peittää siitä kohtia Local Redact Studiossa, koska HTML-, Markdown- ja JSON-raportit ovat
   tekstitiedostoja. Lisää nimet siellä omiksi hakuehdoiksi, sillä ilman niitä sovellus ehdottaa peitettäväksi vain
   sähköpostiosoitteita ja muita sellaisia tietoja.
-- Jos käytät [Security Audit Toolkitia](https://github.com/JSP-IT/security-audit-toolkit), voit lisätä raportin siihen
-  todisteeksi.
+- Jos jonkun tarvitsee vain tietää, että asiakirja on tarkistettu, anna hänelle tietosuojayhteenveto.
+
+## Tietosuojayhteenveto
+
+Tietosuojayhteenvedossa on havaintojen lajit ja määrät: esimerkiksi se, että kommentteja oli kaksi, mutta ei sitä, kuka ne
+kirjoitti tai mitä niissä lukee. Siinä ei ole nimiä, arvoja, polkuja eikä tarkistetta, ei edes asiakirjan tiedostonimeä. Se ei
+todista, ettei asiakirjassa ole henkilötietoja.
+
+Voit viedä sen [Security Audit Toolkitiin](https://github.com/JSP-IT/security-audit-toolkit) tukevaksi näytöksi. Siihen
+tarvitaan uudempi versio kuin 0.2.1.
+
+1. Tarkista se asiakirja, jonka aiot jakaa, ja valitse työkaluriviltä **Tietosuojayhteenveto**. Komentorivillä se on
+   `--format summary`.
+2. Käytä ehdotettua tiedostonimeä `privacy-summary.json` tai valitse muu nimi, joka ei kerro asiakirjasta mitään. Security
+   Audit Toolkit näkee tiedoston nimen.
+3. Katso tiedosto halutessasi läpi. Se on lyhyt tekstitiedosto.
+4. Tuo tiedosto Security Audit Toolkitin sivulla **Tuonnit**.
+5. Kirjoita sinne itse, mitä asiakirjaa yhteenveto koskee, jos sen voi kertoa. Yhteenveto ei kerro sitä.
+
+Mitään ei lähetetä itsestään: sovellukset eivät ota yhteyttä toisiinsa, vaan siirrät tiedoston itse.
 
 Mitä kuvissa ja lokeissa kannattaa katsoa, on kerrottu
 [Local Redact Studion ohjeessa](https://github.com/JSP-IT/local-redact-studio/blob/main/docs/fi/safe-sharing.md).

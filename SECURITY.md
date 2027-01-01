@@ -32,6 +32,9 @@ Document Privacy Studio treats every document as untrusted input and as someone 
   commands (`open_document`, `current_report`, `save_report`), and the file dialogs are shown from
   Rust. External links in documents are shown as text, never opened or resolved. No telemetry.
 - **No paths in reports.** Reports contain the file name, not the directory.
+- **Nothing from the document in a privacy summary.** It is a separate type that takes only ids, statuses
+  and counts from the report, and every text in it is a constant of the program. The app suggests a file
+  name that does not have the name of the document.
 - **Untrusted values are neutralised.** Values from documents have control, bidirectional and
   invisible characters made visible as `[U+XXXX]` and are shortened. The UI sets them with
   `textContent` only (a lint rule forbids `innerHTML`); HTML reports escape every value, contain no

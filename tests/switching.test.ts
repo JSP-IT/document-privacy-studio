@@ -147,6 +147,32 @@ describe("the page", () => {
     expect(api.saveReport).toHaveBeenCalledWith("html", "fi");
   });
 
+  it("saves the privacy summary and says what it does not have", async () => {
+    await start(["en"], null);
+    const button = document.querySelector<HTMLButtonElement>('[data-export="summary"]');
+    const note = document.querySelector<HTMLElement>("#summary-note");
+    expect(button?.disabled).toBe(true);
+    expect(note?.hidden).toBe(true);
+
+    await start(["en"], demo);
+    const enabled = document.querySelector<HTMLButtonElement>('[data-export="summary"]');
+    expect(enabled?.disabled).toBe(false);
+    expect(enabled?.getAttribute("aria-describedby")).toBe("summary-note");
+    expect(document.querySelector<HTMLElement>("#summary-note")?.hidden).toBe(false);
+    expect(text("#summary-note")).toContain("no names, values or file name. It does not prove");
+
+    api.saveReport.mockResolvedValue("privacy-summary.json");
+    enabled?.click();
+    await new Promise((resolve) => setTimeout(resolve));
+    expect(api.saveReport).toHaveBeenCalledWith("summary", "en");
+    expect(text("#status")).toBe("Privacy summary saved as privacy-summary.json.");
+
+    choose("fi");
+    expect(text('[data-export="summary"]')).toBe("Tietosuojayhteenveto");
+    expect(text("#summary-note")).toContain("Se ei todista, ettei asiakirjassa ole henkilötietoja.");
+    expect(text("#status")).toBe("Tietosuojayhteenveto on tallennettu nimellä privacy-summary.json.");
+  });
+
   it("stores nothing", async () => {
     await start(["en"], demo);
     choose("fi");

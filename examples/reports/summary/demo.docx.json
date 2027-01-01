@@ -1,0 +1,166 @@
+{
+  "format": "document-privacy-summary",
+  "version": 1,
+  "tool": {
+    "name": "Document Privacy Studio",
+    "version": "0.2.0"
+  },
+  "document": {
+    "format": "docx"
+  },
+  "status": "complete",
+  "checks": [
+    {
+      "check": "people",
+      "status": "inspected"
+    },
+    {
+      "check": "properties",
+      "status": "inspected"
+    },
+    {
+      "check": "comments",
+      "status": "inspected"
+    },
+    {
+      "check": "tracked_changes",
+      "status": "inspected"
+    },
+    {
+      "check": "external_references",
+      "status": "inspected"
+    },
+    {
+      "check": "embedded_objects",
+      "status": "inspected"
+    },
+    {
+      "check": "macros",
+      "status": "inspected"
+    },
+    {
+      "check": "hidden_content",
+      "status": "inspected"
+    },
+    {
+      "check": "archive",
+      "status": "inspected"
+    }
+  ],
+  "findings": [
+    {
+      "rule": "ooxml.core.creator",
+      "check": "people",
+      "count": 1
+    },
+    {
+      "rule": "ooxml.core.last_modified_by",
+      "check": "people",
+      "count": 1
+    },
+    {
+      "rule": "ooxml.app.company",
+      "check": "people",
+      "count": 1
+    },
+    {
+      "rule": "ooxml.app.manager",
+      "check": "people",
+      "count": 1
+    },
+    {
+      "rule": "ooxml.people.list",
+      "check": "people",
+      "count": 2
+    },
+    {
+      "rule": "ooxml.core.revision",
+      "check": "properties",
+      "count": 1
+    },
+    {
+      "rule": "ooxml.core.dates",
+      "check": "properties",
+      "count": 3
+    },
+    {
+      "rule": "ooxml.core.descriptive",
+      "check": "properties",
+      "count": 3
+    },
+    {
+      "rule": "ooxml.app.application",
+      "check": "properties",
+      "count": 1
+    },
+    {
+      "rule": "ooxml.app.template",
+      "check": "properties",
+      "count": 1
+    },
+    {
+      "rule": "ooxml.app.total_editing_time",
+      "check": "properties",
+      "count": 1
+    },
+    {
+      "rule": "ooxml.custom.properties",
+      "check": "properties",
+      "count": 2
+    },
+    {
+      "rule": "ooxml.docx.revision_save_ids",
+      "check": "properties",
+      "count": 3
+    },
+    {
+      "rule": "ooxml.comments",
+      "check": "comments",
+      "count": 2
+    },
+    {
+      "rule": "ooxml.docx.tracked_changes",
+      "check": "tracked_changes",
+      "count": 3
+    },
+    {
+      "rule": "ooxml.docx.track_changes_on",
+      "check": "tracked_changes",
+      "count": 1
+    },
+    {
+      "rule": "ooxml.rels.hyperlinks",
+      "check": "external_references",
+      "count": 1
+    },
+    {
+      "rule": "ooxml.rels.external_resources",
+      "check": "external_references",
+      "count": 1
+    },
+    {
+      "rule": "ooxml.rels.file_paths",
+      "check": "external_references",
+      "count": 1
+    },
+    {
+      "rule": "ooxml.thumbnail",
+      "check": "hidden_content",
+      "count": 1
+    },
+    {
+      "rule": "ooxml.docx.hidden_text",
+      "check": "hidden_content",
+      "count": 1
+    }
+  ],
+  "notInspected": [
+    "body_text",
+    "image_metadata",
+    "embedded_object_contents",
+    "macro_code",
+    "binary_parts",
+    "encrypted_documents",
+    "cached_values"
+  ]
+}

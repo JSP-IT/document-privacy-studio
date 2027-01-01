@@ -21,6 +21,7 @@ mod ooxml;
 pub mod render;
 pub mod report;
 pub mod rules;
+pub mod summary;
 pub mod text;
 pub mod xml;
 
@@ -28,3 +29,4 @@ pub use inspect::{inspect_bytes, inspect_path};
 pub use language::Language;
 pub use limits::Limits;
 pub use report::Report;
+pub use summary::Summary;

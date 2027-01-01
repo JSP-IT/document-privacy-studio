@@ -19,6 +19,7 @@ const exportButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[
 const content = byId<HTMLElement>("content");
 const empty = byId<HTMLElement>("empty");
 const status = byId<HTMLElement>("status");
+const summaryNote = byId<HTMLElement>("summary-note");
 const languageList = byId<HTMLSelectElement>("language");
 
 type Say = (t: Texts, language: Language) => string;
@@ -47,6 +48,7 @@ function setBusy(value: boolean, text: Say = () => ""): void {
 function show(reports: Reports): void {
   shown = reports;
   empty.hidden = true;
+  summaryNote.hidden = false;
   content.replaceChildren(renderReport(reports[language], language));
   for (const b of exportButtons) {
     b.disabled = false;
@@ -106,7 +108,7 @@ async function exportAs(format: ExportFormat): Promise<void> {
   try {
     const saved = await saveReport(format, language);
     if (saved) {
-      setStatus((t) => t.saved(saved));
+      setStatus((t) => (format === "summary" ? t.savedSummary(saved) : t.saved(saved)));
     }
   } catch (e) {
     showError(e);

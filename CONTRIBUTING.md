@@ -74,6 +74,11 @@ Follow [docs/finding-schema.md](docs/finding-schema.md): minor schema versions o
 properties, enum values and rule ids; anything else is a new major version and a new schema file.
 Update `schemas/`, `src/types.ts` and the CHANGELOG together.
 
+The privacy summary ([`crates/core/src/summary.rs`](crates/core/src/summary.rs)) is a format that another
+application reads. Never put anything read from a document in it: its texts are `&'static str` for that
+reason. A new rule needs a place in the marked documents
+([`crates/fixtures/src/marked.rs`](crates/fixtures/src/marked.rs)); a test fails without one.
+
 ## Commits and pull requests
 
 Small, focused commits with a conventional prefix (`feat:`, `fix:`, `docs:`, `test:`, `build:`,

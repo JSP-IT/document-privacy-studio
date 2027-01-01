@@ -1,0 +1,151 @@
+{
+  "format": "document-privacy-summary",
+  "version": 1,
+  "tool": {
+    "name": "Document Privacy Studio",
+    "version": "0.2.0"
+  },
+  "document": {
+    "format": "odt"
+  },
+  "status": "complete",
+  "checks": [
+    {
+      "check": "people",
+      "status": "inspected"
+    },
+    {
+      "check": "properties",
+      "status": "inspected"
+    },
+    {
+      "check": "comments",
+      "status": "inspected"
+    },
+    {
+      "check": "tracked_changes",
+      "status": "inspected"
+    },
+    {
+      "check": "external_references",
+      "status": "inspected"
+    },
+    {
+      "check": "embedded_objects",
+      "status": "inspected"
+    },
+    {
+      "check": "macros",
+      "status": "inspected"
+    },
+    {
+      "check": "hidden_content",
+      "status": "inspected"
+    },
+    {
+      "check": "archive",
+      "status": "inspected"
+    }
+  ],
+  "findings": [
+    {
+      "rule": "odf.meta.initial_creator",
+      "check": "people",
+      "count": 1
+    },
+    {
+      "rule": "odf.meta.creator",
+      "check": "people",
+      "count": 1
+    },
+    {
+      "rule": "odf.meta.printed_by",
+      "check": "people",
+      "count": 1
+    },
+    {
+      "rule": "odf.meta.generator",
+      "check": "properties",
+      "count": 1
+    },
+    {
+      "rule": "odf.meta.dates",
+      "check": "properties",
+      "count": 3
+    },
+    {
+      "rule": "odf.meta.editing_statistics",
+      "check": "properties",
+      "count": 2
+    },
+    {
+      "rule": "odf.meta.descriptive",
+      "check": "properties",
+      "count": 3
+    },
+    {
+      "rule": "odf.meta.user_defined",
+      "check": "properties",
+      "count": 1
+    },
+    {
+      "rule": "odf.settings.printer_name",
+      "check": "properties",
+      "count": 1
+    },
+    {
+      "rule": "odf.annotations",
+      "check": "comments",
+      "count": 2
+    },
+    {
+      "rule": "odf.settings.record_changes",
+      "check": "tracked_changes",
+      "count": 1
+    },
+    {
+      "rule": "odf.tracked_changes",
+      "check": "tracked_changes",
+      "count": 2
+    },
+    {
+      "rule": "odf.meta.template",
+      "check": "external_references",
+      "count": 1
+    },
+    {
+      "rule": "odf.links.hyperlinks",
+      "check": "external_references",
+      "count": 1
+    },
+    {
+      "rule": "odf.links.external_resources",
+      "check": "external_references",
+      "count": 1
+    },
+    {
+      "rule": "odf.links.file_paths",
+      "check": "external_references",
+      "count": 2
+    },
+    {
+      "rule": "odf.hidden.text",
+      "check": "hidden_content",
+      "count": 1
+    },
+    {
+      "rule": "odf.thumbnail",
+      "check": "hidden_content",
+      "count": 1
+    }
+  ],
+  "notInspected": [
+    "body_text",
+    "image_metadata",
+    "embedded_object_contents",
+    "macro_code",
+    "binary_parts",
+    "encrypted_documents",
+    "cached_values"
+  ]
+}

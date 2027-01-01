@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import Ajv2020 from "ajv/dist/2020.js";
 import { describe, expect, it } from "vitest";
+import type { Report } from "../src/types";
 
 const root = new URL("../", import.meta.url);
 const schema = JSON.parse(readFileSync(new URL("schemas/inspection-report-v1.schema.json", root), "utf8")) as object;
@@ -27,5 +28,53 @@ describe("inspection report schema", () => {
       unknown
     >;
     expect(validate({ ...report, status: "safe" })).toBe(false);
+  });
+});
+
+describe("privacy summary schema", () => {
+  const ajv = new Ajv2020({ allErrors: true, strict: true });
+  const read = (path: string): Record<string, unknown> =>
+    JSON.parse(readFileSync(new URL(path, root), "utf8")) as Record<string, unknown>;
+  const validate = ajv.compile(read("schemas/privacy-summary-v1.schema.json"));
+  const folder = "examples/reports/summary/";
+  const summaries = readdirSync(new URL(folder, root));
+
+  it("has an example for every example report", () => {
+    expect(summaries.sort()).toEqual([...reports].sort());
+  });
+
+  it.each(summaries)("%s matches the schema", (file) => {
+    validate(read(folder + file));
+    expect(validate.errors ?? []).toEqual([]);
+  });
+
+  it("knows the rules, checks and ids of the report", () => {
+    const report = read("examples/reports/demo.docx.json") as unknown as Report;
+    const summary = read(`${folder}demo.docx.json`);
+    const rules = Array.from(
+      readFileSync(new URL("crates/core/src/rules.rs", root), "utf8").matchAll(/^ {4}\w+ = \("([^"]+)"/gm),
+      (m) => ({ rule: m[1], check: "people", count: 1 }),
+    );
+    expect(rules.length).toBeGreaterThan(50);
+    expect(validate({ ...summary, findings: rules })).toBe(true);
+    expect(summary["checks"]).toEqual(report.checks.map((c) => ({ check: c.id, status: c.status })));
+    expect(summary["notInspected"]).toEqual(report.not_inspected.map((n) => n.id));
+  });
+
+  it.each([
+    { file_name: "demo.docx" },
+    { status_detail: "text" },
+    { document: { format: "docx", sha256: "0".repeat(64) } },
+    { checks: [{ check: "people", status: "inspected", notes: ["text"] }] },
+    { findings: [{ rule: "ooxml.comments", check: "comments", count: 1, value: "text" }] },
+    { findings: [{ rule: "ooxml.comments", check: "comments", count: 0 }] },
+    { findings: [{ rule: "Ada Lovelace", check: "people", count: 1 }] },
+    { version: 2 },
+  ])("rejects %j", (change) => {
+    expect(validate({ ...read(`${folder}demo.docx.json`), ...change })).toBe(false);
+  });
+
+  it("rejects a full report", () => {
+    expect(validate(read("examples/reports/demo.docx.json"))).toBe(false);
   });
 });

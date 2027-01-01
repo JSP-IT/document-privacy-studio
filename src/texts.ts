@@ -14,6 +14,10 @@ export interface StaticTexts {
   exportReport: string;
   /** The button for the report that is always in English. */
   json: string;
+  /** The button for the export without values from the document. */
+  summary: string;
+  /** What that export does not have, and what it does not prove. */
+  summaryNote: string;
   emptyTitle: string;
   dropBefore: string;
   dropAfter: string;
@@ -25,6 +29,7 @@ export interface Texts extends StaticTexts {
   waiting: string;
   inspecting: (fileName: string) => string;
   saved: (fileName: string) => string;
+  savedSummary: (fileName: string) => string;
   unexpectedError: string;
   disclaimer: string;
   reportStatus: Record<ReportStatus, string>;
@@ -52,6 +57,9 @@ const en: Texts = {
   open: "Open document…",
   exportReport: "Export report:",
   json: "JSON",
+  summary: "Privacy summary",
+  summaryNote:
+    "The privacy summary has only the kinds and numbers of findings: no names, values or file name. It does not prove that the document is free of personal data.",
   emptyTitle: "Inspect a document before you share it",
   dropBefore: "Drop a DOCX, XLSX, PPTX or ODT file on this window, or choose",
   dropAfter: "(Ctrl+O).",
@@ -61,6 +69,7 @@ const en: Texts = {
   waiting: "Waiting for a file…",
   inspecting: (fileName) => `Inspecting ${fileName}…`,
   saved: (fileName) => `Report saved as ${fileName}.`,
+  savedSummary: (fileName) => `Privacy summary saved as ${fileName}.`,
   unexpectedError: "Unexpected error.",
   disclaimer:
     "This inspection lists metadata and structures the app recognises. It is not a guarantee that a document is anonymous or free of personal data: visible text, images and embedded files are not analysed. Review the document itself before sharing it.",
@@ -99,6 +108,9 @@ const fi: Texts = {
   open: "Avaa asiakirja…",
   exportReport: "Tallenna raportti:",
   json: "JSON (englanniksi)",
+  summary: "Tietosuojayhteenveto",
+  summaryNote:
+    "Tietosuojayhteenvedossa on vain havaintojen lajit ja määrät, ei nimiä, arvoja eikä tiedoston nimeä. Se ei todista, ettei asiakirjassa ole henkilötietoja.",
   emptyTitle: "Tarkista asiakirja, ennen kuin jaat sen",
   dropBefore: "Pudota DOCX-, XLSX-, PPTX- tai ODT-tiedosto tähän ikkunaan tai valitse",
   dropAfter: "(Ctrl+O).",
@@ -108,6 +120,7 @@ const fi: Texts = {
   waiting: "Valitse tiedosto…",
   inspecting: (fileName) => `Tarkistetaan tiedostoa ${fileName}…`,
   saved: (fileName) => `Raportti on tallennettu nimellä ${fileName}.`,
+  savedSummary: (fileName) => `Tietosuojayhteenveto on tallennettu nimellä ${fileName}.`,
   unexpectedError: "Odottamaton virhe.",
   disclaimer:
     "Tarkistus luettelee ne metatiedot ja rakenteet, jotka sovellus tunnistaa. Se ei takaa, että asiakirja on nimetön tai ettei siinä ole henkilötietoja: näkyvää tekstiä, kuvia ja upotettuja tiedostoja ei tutkita. Käy itse asiakirja läpi, ennen kuin jaat sen.",

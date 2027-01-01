@@ -7,6 +7,14 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Privacy summary: a JSON file with the kinds and numbers of findings, and nothing from the document. It has no file name,
+  hash, path, name, value, note or time. The app saves it with **Privacy summary** next to the report formats, and the
+  command-line tool with `--format summary`. The format is version 1 of `document-privacy-summary`
+  (`schemas/privacy-summary-v1.schema.json`), and Security Audit Toolkit can import it in a version after 0.2.1. The summary
+  does not prove that a document is free of personal data. The reports have not changed.
+
 ## [0.2.0] - 2026-12-27
 
 ### Added

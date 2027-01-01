@@ -46,6 +46,8 @@ pub struct DialogTexts {
     pub json_report: &'static str,
     pub html_report: &'static str,
     pub markdown_report: &'static str,
+    pub save_summary_title: &'static str,
+    pub privacy_summary: &'static str,
 }
 
 pub fn dialog_texts(language: Language) -> &'static DialogTexts {
@@ -58,6 +60,8 @@ pub fn dialog_texts(language: Language) -> &'static DialogTexts {
             json_report: "JSON report",
             html_report: "HTML report",
             markdown_report: "Markdown report",
+            save_summary_title: "Save privacy summary",
+            privacy_summary: "Privacy summary",
         },
         Language::Fi => &DialogTexts {
             open_title: "Avaa tarkistettava asiakirja",
@@ -67,6 +71,8 @@ pub fn dialog_texts(language: Language) -> &'static DialogTexts {
             json_report: "JSON-raportti (englanniksi)",
             html_report: "HTML-raportti",
             markdown_report: "Markdown-raportti",
+            save_summary_title: "Tallenna tietosuojayhteenveto",
+            privacy_summary: "Tietosuojayhteenveto",
         },
     }
 }
