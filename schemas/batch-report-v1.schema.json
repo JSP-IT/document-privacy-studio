@@ -129,6 +129,7 @@
               "xlsx",
               "pptx",
               "odt",
+              "pdf",
               "unsupported",
               "unknown"
             ]
@@ -188,7 +189,7 @@
               "properties": {
                 "rule": {
                   "type": "string",
-                  "pattern": "^(ooxml|odf|archive)(\\.[a-z0-9_]+)+$"
+                  "pattern": "^(ooxml|odf|pdf|archive)(\\.[a-z0-9_]+)+$"
                 },
                 "check": {
                   "$ref": "#/$defs/checkId"
@@ -218,7 +219,7 @@
         "properties": {
           "rule": {
             "type": "string",
-            "pattern": "^(ooxml|odf|archive)(\\.[a-z0-9_]+)+$"
+            "pattern": "^(ooxml|odf|pdf|archive)(\\.[a-z0-9_]+)+$"
           },
           "check": {
             "$ref": "#/$defs/checkId"

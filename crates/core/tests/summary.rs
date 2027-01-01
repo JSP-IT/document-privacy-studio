@@ -4,7 +4,9 @@
 
 use std::collections::BTreeSet;
 
-use document_privacy_core::report::{CheckId, ReportStatus, never_inspected};
+use document_privacy_core::report::{
+    CheckId, ReportStatus, never_inspected, never_inspected_in_pdf,
+};
 use document_privacy_core::summary::{SUMMARY_FORMAT, SUMMARY_TOOL_NAME};
 use document_privacy_core::{Limits, Report, Summary, inspect_bytes, inspect_path, render, rules};
 use document_privacy_fixtures::{self as fx, MARKER, marked_documents};
@@ -71,6 +73,7 @@ fn assert_nothing_from_the_document(report: &Report) -> Value {
         "xlsx",
         "pptx",
         "odt",
+        "pdf",
         "unsupported",
         "unknown",
         "complete",
@@ -83,6 +86,7 @@ fn assert_nothing_from_the_document(report: &Report) -> Value {
     known.extend(CheckId::ALL.iter().map(|c| c.as_str()));
     known.extend(rules::ALL.iter().map(|r| r.id));
     known.extend(never_inspected().iter().map(|n| n.id));
+    known.extend(never_inspected_in_pdf().iter().map(|n| n.id));
     for text in &texts {
         assert!(known.contains(text.as_str()), "unexpected text {text:?}");
     }
@@ -106,17 +110,18 @@ fn a_summary_has_nothing_from_a_marked_document() {
         let full = render::to_json(&report);
         let mut marks = vec![
             "author",
-            "last-modified-by",
             "title",
             "subject",
             "created",
             "modified",
             "application",
-            "link-target-path",
             "property-name",
             "property-value",
             "file-name",
         ];
+        if !name.ends_with(".pdf") {
+            marks.extend(["last-modified-by", "link-target-path"]);
+        }
         marks.extend(match name.rsplit('.').next() {
             Some("docm") => vec![
                 "company",
@@ -139,6 +144,22 @@ fn a_summary_has_nothing_from_a_marked_document() {
                 "revision-author",
             ],
             Some("pptx") => vec!["company", "embedded"],
+            Some("pdf") => vec![
+                "comment-author",
+                "signer",
+                "reason",
+                "producer",
+                "document-id",
+                "history",
+                "hyperlink",
+                "linked-file",
+                "attachment",
+                "field-name",
+                "field-value",
+                "password-field",
+                "layer",
+                "application-data",
+            ],
             _ => vec![
                 "printed-by",
                 "printer",
@@ -196,8 +217,8 @@ fn a_summary_of_an_incomplete_inspection_has_no_reasons() {
     );
 
     let summary = assert_nothing_from_the_document(&inspect("ZQMARK.pdf", b"%PDF-1.7 ZQMARK"));
-    assert_eq!(summary["status"], "unsupported");
-    assert_eq!(summary["document"], json!({"format": "unsupported"}));
+    assert_eq!(summary["status"], "failed");
+    assert_eq!(summary["document"], json!({"format": "unknown"}));
     assert_eq!(summary["findings"], json!([]));
 
     let missing = std::path::Path::new("no-such-folder/ZQMARK.docx");

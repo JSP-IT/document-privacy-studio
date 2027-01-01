@@ -67,7 +67,7 @@
   "reasons": {
     "unreadable": "Tiedostoa tai kansiota ei voitu avata tai lukea.",
     "too_large": "Tiedosto on suurempi kuin suurin sallittu koko.",
-    "legacy_or_encrypted": "Vanhanmuotoinen Office-tiedosto (.doc, .xls, .ppt) tai salasanalla suojattu Office-asiakirja.",
+    "legacy_or_encrypted": "Vanhanmuotoinen Office-tiedosto (.doc, .xls, .ppt) tai salattu tai salasanalla suojattu asiakirja.",
     "unsupported_type": "Tätä tiedostotyyppiä ei tueta.",
     "damaged": "Tiedosto on vioittunut tai ylittää tarkistuksen rajan.",
     "stopped": "Tämän tiedoston tarkistus keskeytyi odottamatta."
@@ -79,7 +79,10 @@
     "macro_code": "Makroista ja komentosarjoista kerrotaan vain, että niitä on. Niiden koodia ei lueta, suoriteta eikä tutkita.",
     "binary_parts": "Binaariset osat (tulostinasetukset, vanhanmuotoiset binaaritiedot ja fontit) enintään luetellaan. Niiden sisältöä ei tulkita.",
     "encrypted_documents": "Salasanalla suojattua asiakirjaa ei voi tarkistaa ilman salasanaa, eikä tämä sovellus kysy sitä koskaan.",
-    "cached_values": "Välimuistiin tallennettuja arvoja (esimerkiksi linkitetyistä työkirjoista tai pivot-taulukoista kopioituja lukuja) ei tutkita."
+    "cached_values": "Välimuistiin tallennettuja arvoja (esimerkiksi linkitetyistä työkirjoista tai pivot-taulukoista kopioituja lukuja) ei tutkita.",
+    "pdf_pictures": "Sivuja, jotka ovat kuvia, kuten skannattuja papereita, ei lueta. Tekstintunnistusta (OCR) ei ole.",
+    "pdf_covered_text": "Tekstiä, joka on laatikon tai kuvan alla tai taustansa värinen, ei etsitä. Sen voi yleensä yhä kopioida PDF-tiedostosta.",
+    "pdf_other_contents": "PDF-tiedoston aiemmat versiot, tasot, kirjanmerkit, kuvien vaihtoehtoiset tekstit, allekirjoitukset ja XFA-lomakkeet enintään lasketaan tai nimetään. Niiden sisältöä ei lueta eikä allekirjoitusten pätevyyttä tarkisteta."
   },
   "rules": {
     "ooxml.core.creator": {
@@ -310,6 +313,110 @@
       "title": "Pikkukuva",
       "explanation": "Ensimmäisen sivun esikatselukuva, joka on tallennettu asiakirjan viimeisen tallennuksen yhteydessä. Se ei välttämättä vastaa nykyistä sisältöä."
     },
+    "pdf.info.author": {
+      "title": "Tekijä",
+      "explanation": "Asiakirjan tietojen tekijäkenttä. Se täyttyy yleensä käyttäjänimestä tai siitä asiakirjasta, josta PDF on tehty."
+    },
+    "pdf.xmp.creator": {
+      "title": "Tekijä XMP-metatiedoissa",
+      "explanation": "XMP-metatietojen tekijä. Samanlaiset tiedot ovat PDF-tiedostossa kahdessa paikassa, ja tekijä voi olla niissä eri."
+    },
+    "pdf.signatures": {
+      "title": "Digitaaliset allekirjoitukset",
+      "explanation": "Digitaalisia allekirjoituksia tai aikaleimoja sekä niiden yhteyteen kirjattu nimi, syy, paikka ja aika. Allekirjoitus sisältää yleensä allekirjoittajan varmenteen, josta henkilö tai organisaatio voidaan tunnistaa. Varmennetta ei lueta eikä allekirjoituksen pätevyyttä tarkisteta."
+    },
+    "pdf.info.dates": {
+      "title": "Luonti- ja muokkausajat",
+      "explanation": "Asiakirjan tietojen aikaleimat, joissa on yleensä myös aikavyöhyke."
+    },
+    "pdf.info.descriptive": {
+      "title": "Otsikko, aihe ja avainsanat",
+      "explanation": "Asiakirjan tietojen kuvailukenttiä. Otsikko on usein sen asiakirjan tiedostonimi tai otsikko, josta PDF on tehty."
+    },
+    "pdf.info.application": {
+      "title": "Sovellus ja sen versio",
+      "explanation": "Sovellus, jolla asiakirja on kirjoitettu, ja sovellus, joka on tehnyt PDF-tiedoston. Mukana on usein tarkka versio ja käyttöjärjestelmä."
+    },
+    "pdf.info.custom": {
+      "title": "Mukautetut ominaisuudet",
+      "explanation": "Asiakirjan tietojen kenttiä, jotka eivät kuulu PDF-muotoon. Sovellukset, mallit ja asiakirjanhallintajärjestelmät lisäävät niitä, ja niissä voi olla yritysten nimiä, tiedostopolkuja tai sisäisiä tunnisteita."
+    },
+    "pdf.xmp.properties": {
+      "title": "XMP-metatiedot",
+      "explanation": "Asiakirjan XMP-metatietojen muut arvot: aikoja, sovelluksia, otsikoita ja tunnisteita, joista voi päätellä, että kaksi asiakirjaa on saman asiakirjan versioita."
+    },
+    "pdf.xmp.history": {
+      "title": "Muokkaushistoria XMP-metatiedoissa",
+      "explanation": "Sovellusten kirjaama luettelo siitä, milloin ja millä sovelluksella asiakirja on tallennettu tai muunnettu."
+    },
+    "pdf.xmp.other": {
+      "title": "Sivujen, kuvien tai muiden osien metatiedot",
+      "explanation": "Asiakirjan yksittäisten osien, kuten kuvien, XMP-metatietoja. Niissä voi olla kameran tietoja, paikkoja ja muokkaushistoriaa. Ne lasketaan, mutta niitä ei lueta."
+    },
+    "pdf.annotations": {
+      "title": "Kommentit ja merkinnät",
+      "explanation": "Sivujen päälle lisättyjä muistilappuja, korostuksia, leimoja, piirroksia ja muita merkintöjä sekä niiden tekijät. Merkintöjen tekstit ovat tiedostossa silloinkin, kun merkintöjä ei näytetä."
+    },
+    "pdf.earlier_versions": {
+      "title": "Aiempia versioita tiedostossa",
+      "explanation": "Tiedostoon on lisätty tietoja sen tekemisen jälkeen kirjoittamatta sitä uudelleen. Muutettu tai poistettu sisältö voi silloin olla yhä tiedostossa. Näin käy myös, kun asiakirja allekirjoitetaan tai lomake täytetään. Määrä kertoo, montako kertaa tiedostoon on sen omien tietojen mukaan lisätty jotain. Aiempia versioita ei lueta."
+    },
+    "pdf.links.hyperlinks": {
+      "title": "Linkit",
+      "explanation": "Linkkejä ulkoisiin osoitteisiin. Kohteissa voi olla seurantaparametreja, sisäisiä osoitteita tai tiedostopolkuja. Linkkejä ei avata."
+    },
+    "pdf.links.external_resources": {
+      "title": "Muut tiedostot ja osoitteet",
+      "explanation": "Viittauksia muihin tiedostoihin, ohjelmia, joita asiakirja pyytää avaamaan, ja osoitteita, joihin lomake lähetetään. Niitä ei avata."
+    },
+    "pdf.links.file_paths": {
+      "title": "Paikalliset tai verkon tiedostopolut",
+      "explanation": "Viittauksia paikalliselle levylle, verkkolevylle tai file-osoitteeseen. Poluissa on usein käyttäjänimiä, kansiorakenteita tai palvelinten nimiä."
+    },
+    "pdf.attachments": {
+      "title": "Liitetiedostot",
+      "explanation": "PDF-tiedoston sisään tallennettuja muita tiedostoja. Niissä voi olla omaa sisältöä ja omia metatietoja. Tämä sovellus ei avaa niitä."
+    },
+    "pdf.embedded_media": {
+      "title": "Upotettu media",
+      "explanation": "Sivuilla olevia videoita, ääniä, 3D-malleja tai muuta mediaa. Niitä ei avata."
+    },
+    "pdf.javascript": {
+      "title": "JavaScript",
+      "explanation": "PDF sisältää JavaScript-koodia, jota jotkin PDF-lukijat suorittavat. Se lasketaan, mutta sitä ei lueta eikä suoriteta."
+    },
+    "pdf.automatic_actions": {
+      "title": "Automaattiset toiminnot",
+      "explanation": "Toimintoja, jotka käynnistyvät itsestään esimerkiksi, kun asiakirja avataan tai tulostetaan tai sivu näytetään. Ne lasketaan, mutta niitä ei suoriteta."
+    },
+    "pdf.form_fields": {
+      "title": "Täytetyt lomakekentät",
+      "explanation": "Lomakkeen kenttiä, joissa on arvo. Arvot tallennetaan erillään sivuista, ja ne voivat olla tiedostossa, vaikka ne eivät näkyisi."
+    },
+    "pdf.hidden_annotations": {
+      "title": "Piilotetut merkinnät ja kentät",
+      "explanation": "Kommentteja, lomakekenttiä tai muita merkintöjä, jotka on asetettu piiloon. Niiden sisältö on tiedostossa."
+    },
+    "pdf.hidden_layers": {
+      "title": "Piilotetut tasot",
+      "explanation": "Tasoja, joita ei näytetä, kun asiakirja avataan. Niiden sisältö on tiedostossa, ja monet PDF-lukijat voivat näyttää ne."
+    },
+    "pdf.invisible_text": {
+      "title": "Näkymätön teksti",
+      "explanation": "Sivuja, joilla on tekstiä, joka on asetettu näkymättömäksi. Tekstintunnistus lisää tällaisen tekstin skannatun kuvan alle, joten kuvasta peitetty kohta voi yhä olla tekstissä."
+    },
+    "pdf.pages_without_text": {
+      "title": "Sivut, joilla ei ole tekstiä",
+      "explanation": "Sivuja, joilta ei löytynyt tekstiä. Ne voivat olla skannattuja papereita, muita kuvia tai tyhjiä. Kuvien sisältöä ei ole tarkistettu."
+    },
+    "pdf.application_data": {
+      "title": "Sovellusten omat tiedot",
+      "explanation": "Tietoja, jotka sovellus on tallentanut itseään varten, esimerkiksi piirroksen koko muokattava versio. Ne eivät näy sivuilla, eikä niitä lueta."
+    },
+    "pdf.thumbnails": {
+      "title": "Sivujen esikatselukuvat",
+      "explanation": "Sivujen pieniä esikatselukuvia. Ne eivät välttämättä vastaa nykyisiä sivuja."
+    },
     "archive.unsafe_entry_names": {
       "title": "Vaaralliset tiedostonimet paketissa",
       "explanation": "Paketin tiedostoja, joiden nimi on absoluuttinen polku tai sisältää `..`-osia, asematunnuksia, kenoviivoja tai ohjausmerkkejä. Office-sovellukset eivät tee tällaisia nimiä. Näitä tiedostoja ei luettu."
@@ -420,7 +527,20 @@
     "Hidden sections": "Piilotetut osat",
     "Conditionally hidden sections": "Ehdollisesti piilotetut osat",
     "listed more than once": "paketissa useammin kuin kerran",
-    "encrypted": "salattu"
+    "encrypted": "salattu",
+    "Application": "Sovellus",
+    "PDF producer": "PDF-tiedoston tehnyt sovellus",
+    "Pages": "Sivut",
+    "Action that opens a file": "Toiminto, joka avaa tiedoston",
+    "Link to another file": "Linkki toiseen tiedostoon",
+    "Address where the form is sent": "Osoite, johon lomake lähetetään",
+    "File of form data": "Lomaketietojen tiedosto",
+    "External data": "Ulkoinen data",
+    "attached file": "liitetiedosto",
+    "application data": "sovelluksen tietoja",
+    "signature": "allekirjoitus",
+    "long text": "pitkä teksti",
+    "password, not shown here": "salasana, jota ei näytetä tässä"
   },
   "messages": {
     "{incomplete} of {all} checks did not run completely; see the notes of each check.": "Tarkistuksista jäi kesken {incomplete}/{all}. Syyt ovat kunkin tarkistuksen huomautuksissa.",
@@ -430,8 +550,7 @@
     "The file could not be read.": "Tiedostoa ei voitu lukea.",
     "The file is {size} bytes, larger than the limit of {limit} bytes.": "Tiedoston koko on {size} tavua, ja suurin sallittu koko on {limit} tavua.",
     "This is an OLE compound file: either a legacy binary Office document (.doc, .xls, .ppt) or a password-protected (encrypted) Office document. Neither is supported; nothing was inspected.": "Tämä on joko vanhanmuotoinen Office-tiedosto (.doc, .xls, .ppt) tai salasanalla suojattu Office-asiakirja. Kumpaakaan ei tueta, joten mitään ei tarkistettu.",
-    "PDF files are not supported in this version; nothing was inspected.": "Tämä versio ei tue PDF-tiedostoja, joten mitään ei tarkistettu.",
-    "The file is not a ZIP-based document (DOCX, XLSX, PPTX or ODT); nothing was inspected.": "Tiedosto ei ole DOCX-, XLSX-, PPTX- eikä ODT-asiakirja, joten mitään ei tarkistettu.",
+    "The file is not a DOCX, XLSX, PPTX, ODT or PDF document; nothing was inspected.": "Tiedosto ei ole DOCX-, XLSX-, PPTX-, ODT- eikä PDF-asiakirja, joten mitään ei tarkistettu.",
     "The file is a ZIP archive but not an Office Open XML or OpenDocument package; nothing was inspected.": "Tiedosto on ZIP-paketti mutta ei Office- eikä OpenDocument-asiakirja, joten mitään ei tarkistettu.",
     "Inspection stopped: {e}.": "Tarkistus keskeytyi: {e}.",
     "[Content_Types].xml could not be read: {e}.": "Osaa [Content_Types].xml ei voitu lukea: {e}.",
@@ -468,6 +587,20 @@
     "the name contains a backslash": "nimessä on kenoviiva",
     "the name is an absolute path": "nimi on absoluuttinen polku",
     "the name starts with a drive letter": "nimi alkaa asematunnuksella",
-    "the name contains a `..` segment (path traversal)": "nimessä on `..`-osa, joka johtaa pois paketista"
+    "the name contains a `..` segment (path traversal)": "nimessä on `..`-osa, joka johtaa pois paketista",
+    "The PDF is encrypted, so nothing was inspected. This is also so if it opens without a password but, for example, printing it is restricted.": "PDF on salattu, joten mitään ei tarkistettu. Näin on myös, jos se avautuu ilman salasanaa mutta esimerkiksi sen tulostamista on rajoitettu.",
+    "The PDF is damaged: its objects were not where its tables say, and they were searched for.": "PDF on vioittunut: sen osat eivät olleet siellä, missä taulukot kertovat, joten ne etsittiin.",
+    "The PDF is damaged: {n} of its objects could not be read.": "PDF on vioittunut: osia, joita ei voitu lukea, on {n}.",
+    "Earlier versions could not be looked for, because the PDF is damaged.": "Aiempia versioita ei voitu etsiä, koska PDF on vioittunut.",
+    "The inspection was not finished: {e}.": "Tarkistus jäi kesken: {e}.",
+    "The PDF has an XFA form, which is not supported. What is filled in it is not read.": "PDF sisältää XFA-lomakkeen, jota ei tueta. Siihen täytettyjä tietoja ei lueta.",
+    "Text was looked for only on the first {n} pages.": "Tekstiä etsittiin vain ensimmäisiltä sivuilta. Niitä oli {n}.",
+    "Some pages could not be read, so it is not known if they have text.": "Joitakin sivuja ei voitu lukea, joten ei tiedetä, onko niillä tekstiä.",
+    "the PDF is damaged": "PDF on vioittunut",
+    "the PDF has more objects than the limit of {limit}": "PDF-tiedostossa on enemmän osia kuin sallittu {limit}",
+    "the streams of the PDF are more than the limit of {limit} bytes uncompressed": "PDF-tiedoston sisältö on purettuna suurempi kuin sallittu {limit} tavua",
+    "a stream is more than the limit of {limit} bytes uncompressed": "tiedoston osa on purettuna suurempi kuin sallittu {limit} tavua",
+    "the inspection took more than the limit of {limit} seconds": "tarkistus kesti kauemmin kuin sallitut {limit} sekuntia",
+    "a stream is compressed in a way that is not supported": "tiedoston osa on pakattu tavalla, jota ei tueta"
   }
 }

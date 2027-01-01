@@ -618,6 +618,7 @@ name = "document-privacy-core"
 version = "0.2.0"
 dependencies = [
  "document-privacy-fixtures",
+ "flate2",
  "quick-xml 0.43.0",
  "serde",
  "serde_json",
@@ -629,6 +630,7 @@ dependencies = [
 name = "document-privacy-fixtures"
 version = "0.2.0"
 dependencies = [
+ "flate2",
  "zip",
 ]
 

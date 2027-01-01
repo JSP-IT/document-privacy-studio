@@ -37,6 +37,19 @@ This is a project-level review, not legal advice.
 | `serde`, `serde_json` | 1 | MIT OR Apache-2.0 | Report model and JSON output. |
 | `sha2` | 0.11 | MIT OR Apache-2.0 | SHA-256 of the inspected file. |
 
+### PDF files
+
+On 2027-01-01 these libraries were looked at for reading PDF files. None was added. PDF files are read by this project's own
+code (`crates/core/src/pdf_file.rs`), which needs only `flate2`. That was already in the lock file through `zip`, with the same
+features.
+
+| Crate | Licence and maintenance | Why not |
+| --- | --- | --- |
+| `lopdf` 0.48 | MIT, a new version about every month, no `unsafe` | Reads every object into memory before anything can be counted. It limits the size of one stream, but not the total size or the time. Objects that it cannot read are skipped and only logged, so the report could not tell about them. Brings encryption and font code that is not needed. |
+| `hayro-syntax` 0.10 | Apache-2.0 OR MIT, maintained | Reads objects when they are needed, but has no limit for decompression. |
+| `pdf` 0.10 | MIT, few releases | Not studied further. |
+| `pdf-extract` 0.12 | MIT | Only for getting the text. |
+
 The CLI adds no dependencies. The fixtures crate (tests and demo generation only) uses `zip` for
 writing.
 

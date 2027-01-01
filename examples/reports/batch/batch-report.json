@@ -7,8 +7,8 @@
   },
   "cancelled": false,
   "totals": {
-    "selected": 4,
-    "complete": 4,
+    "selected": 5,
+    "complete": 5,
     "partial": 0,
     "unsupported": 0,
     "failed": 0,
@@ -305,6 +305,132 @@
     },
     {
       "number": 3,
+      "fileName": "demo.pdf",
+      "format": "pdf",
+      "status": "complete",
+      "checks": [
+        {
+          "check": "people",
+          "status": "inspected"
+        },
+        {
+          "check": "properties",
+          "status": "inspected"
+        },
+        {
+          "check": "comments",
+          "status": "inspected"
+        },
+        {
+          "check": "tracked_changes",
+          "status": "inspected"
+        },
+        {
+          "check": "external_references",
+          "status": "inspected"
+        },
+        {
+          "check": "embedded_objects",
+          "status": "inspected"
+        },
+        {
+          "check": "macros",
+          "status": "inspected"
+        },
+        {
+          "check": "hidden_content",
+          "status": "inspected"
+        },
+        {
+          "check": "archive",
+          "status": "inspected"
+        }
+      ],
+      "findings": [
+        {
+          "rule": "pdf.info.author",
+          "check": "people",
+          "count": 1
+        },
+        {
+          "rule": "pdf.xmp.creator",
+          "check": "people",
+          "count": 1
+        },
+        {
+          "rule": "pdf.info.dates",
+          "check": "properties",
+          "count": 2
+        },
+        {
+          "rule": "pdf.info.descriptive",
+          "check": "properties",
+          "count": 3
+        },
+        {
+          "rule": "pdf.info.application",
+          "check": "properties",
+          "count": 2
+        },
+        {
+          "rule": "pdf.info.custom",
+          "check": "properties",
+          "count": 1
+        },
+        {
+          "rule": "pdf.xmp.properties",
+          "check": "properties",
+          "count": 3
+        },
+        {
+          "rule": "pdf.xmp.history",
+          "check": "properties",
+          "count": 2
+        },
+        {
+          "rule": "pdf.annotations",
+          "check": "comments",
+          "count": 1
+        },
+        {
+          "rule": "pdf.earlier_versions",
+          "check": "tracked_changes",
+          "count": 1
+        },
+        {
+          "rule": "pdf.links.hyperlinks",
+          "check": "external_references",
+          "count": 1
+        },
+        {
+          "rule": "pdf.attachments",
+          "check": "embedded_objects",
+          "count": 1
+        },
+        {
+          "rule": "pdf.hidden_layers",
+          "check": "hidden_content",
+          "count": 1
+        },
+        {
+          "rule": "pdf.pages_without_text",
+          "check": "hidden_content",
+          "count": 1
+        },
+        {
+          "rule": "pdf.invisible_text",
+          "check": "hidden_content",
+          "count": 1
+        },
+        {
+          "rule": "pdf.form_fields",
+          "check": "hidden_content",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "number": 4,
       "fileName": "demo.pptx",
       "format": "pptx",
       "status": "complete",
@@ -425,7 +551,7 @@
       ]
     },
     {
-      "number": 4,
+      "number": 5,
       "fileName": "demo.xlsx",
       "format": "xlsx",
       "status": "complete",
@@ -576,6 +702,18 @@
       "count": 4
     },
     {
+      "rule": "pdf.info.author",
+      "check": "people",
+      "documents": 1,
+      "count": 1
+    },
+    {
+      "rule": "pdf.xmp.creator",
+      "check": "people",
+      "documents": 1,
+      "count": 1
+    },
+    {
       "rule": "odf.meta.dates",
       "check": "properties",
       "documents": 1,
@@ -660,6 +798,42 @@
       "count": 3
     },
     {
+      "rule": "pdf.info.application",
+      "check": "properties",
+      "documents": 1,
+      "count": 2
+    },
+    {
+      "rule": "pdf.info.custom",
+      "check": "properties",
+      "documents": 1,
+      "count": 1
+    },
+    {
+      "rule": "pdf.info.dates",
+      "check": "properties",
+      "documents": 1,
+      "count": 2
+    },
+    {
+      "rule": "pdf.info.descriptive",
+      "check": "properties",
+      "documents": 1,
+      "count": 3
+    },
+    {
+      "rule": "pdf.xmp.history",
+      "check": "properties",
+      "documents": 1,
+      "count": 2
+    },
+    {
+      "rule": "pdf.xmp.properties",
+      "check": "properties",
+      "documents": 1,
+      "count": 3
+    },
+    {
       "rule": "odf.annotations",
       "check": "comments",
       "documents": 1,
@@ -670,6 +844,12 @@
       "check": "comments",
       "documents": 3,
       "count": 7
+    },
+    {
+      "rule": "pdf.annotations",
+      "check": "comments",
+      "documents": 1,
+      "count": 1
     },
     {
       "rule": "odf.settings.record_changes",
@@ -694,6 +874,12 @@
       "check": "tracked_changes",
       "documents": 1,
       "count": 3
+    },
+    {
+      "rule": "pdf.earlier_versions",
+      "check": "tracked_changes",
+      "documents": 1,
+      "count": 1
     },
     {
       "rule": "odf.links.external_resources",
@@ -738,7 +924,19 @@
       "count": 1
     },
     {
+      "rule": "pdf.links.hyperlinks",
+      "check": "external_references",
+      "documents": 1,
+      "count": 1
+    },
+    {
       "rule": "ooxml.embedded.objects",
+      "check": "embedded_objects",
+      "documents": 1,
+      "count": 1
+    },
+    {
+      "rule": "pdf.attachments",
       "check": "embedded_objects",
       "documents": 1,
       "count": 1
@@ -784,6 +982,30 @@
       "check": "hidden_content",
       "documents": 1,
       "count": 2
+    },
+    {
+      "rule": "pdf.form_fields",
+      "check": "hidden_content",
+      "documents": 1,
+      "count": 1
+    },
+    {
+      "rule": "pdf.hidden_layers",
+      "check": "hidden_content",
+      "documents": 1,
+      "count": 1
+    },
+    {
+      "rule": "pdf.invisible_text",
+      "check": "hidden_content",
+      "documents": 1,
+      "count": 1
+    },
+    {
+      "rule": "pdf.pages_without_text",
+      "check": "hidden_content",
+      "documents": 1,
+      "count": 1
     }
   ],
   "notInspected": [
@@ -793,6 +1015,9 @@
     "macro_code",
     "binary_parts",
     "encrypted_documents",
-    "cached_values"
+    "cached_values",
+    "pdf_pictures",
+    "pdf_covered_text",
+    "pdf_other_contents"
   ]
 }

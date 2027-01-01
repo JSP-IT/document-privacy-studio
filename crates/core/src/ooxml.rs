@@ -787,7 +787,7 @@ fn file_name(part: &str) -> &str {
     part.rsplit('/').next().unwrap_or(part)
 }
 
-fn size_text(bytes: u64) -> String {
+pub(crate) fn size_text(bytes: u64) -> String {
     if bytes < 1024 {
         format!("{bytes} bytes")
     } else if bytes < 1024 * 1024 {

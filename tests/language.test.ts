@@ -78,9 +78,11 @@ describe("the texts of the Finnish report", () => {
   });
 
   it("have every check, every uninspected thing and every format", () => {
+    // The report of a PDF has the most of them.
+    const uninspected = examples.map((report) => report.not_inspected.map((n) => n.id));
+    expect(uninspected).toContainEqual(Object.keys(finnish.not_inspected));
     for (const report of examples) {
       expect(Object.keys(finnish.checks)).toEqual(report.checks.map((c) => c.id));
-      expect(Object.keys(finnish.not_inspected)).toEqual(report.not_inspected.map((n) => n.id));
       expect(Object.keys(finnish.formats)).toContain(report.document.format_label);
     }
   });
@@ -89,11 +91,15 @@ describe("the texts of the Finnish report", () => {
   it("have every other text of the core", () => {
     const normal = (text: string): string => text.replace(/\{[^}]*\}/g, "{}");
     const known = new Set([finnish.formats, finnish.items, finnish.messages].flatMap((table) => Object.keys(table)).map(normal));
-    const files = ["archive", "inspect", "odf", "ooxml", "xml"].map((name) => `crates/core/src/${name}.rs`);
+    const files = ["archive", "inspect", "odf", "ooxml", "pdf", "pdf_file", "xml"].map((name) => `crates/core/src/${name}.rs`);
     // Put together from numbers and names, and translated by the code; or never shown.
     const handled = new Set(
       ["{n} {}", "{app} {v}", "{bytes} bytes", "{:.1} KiB", "{:.1} MiB", "just pushed"].map(normal),
     );
+    // Names that the PDF format has.
+    for (const name of ["Catalog", "Form", "Launch", "Metadata", "Page", "Sig", "Widget"]) {
+      handled.add(name);
+    }
     const missing: string[] = [];
     const used = new Set<string>();
     for (const file of files) {

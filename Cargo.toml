@@ -15,6 +15,8 @@ repository = "https://github.com/JSP-IT/document-privacy-studio"
 [workspace.dependencies]
 document-privacy-core = { path = "crates/core" }
 document-privacy-fixtures = { path = "crates/fixtures" }
+# The same features as `zip` uses.
+flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
 quick-xml = "0.43"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

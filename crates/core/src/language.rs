@@ -18,7 +18,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::report::{
     Check, CheckId, CheckStatus, Finding, Item, NotInspected, Reason, Report, ReportStatus,
-    never_inspected,
+    never_inspected, never_inspected_in_pdf,
 };
 use crate::rules;
 
@@ -75,6 +75,7 @@ impl Language {
                 .collect(),
             not_inspected: never_inspected()
                 .iter()
+                .chain(&never_inspected_in_pdf())
                 .map(|n| pick(|f| &f.not_inspected, n.id, n.description))
                 .collect(),
         }
@@ -344,7 +345,17 @@ impl Finnish {
             | "ooxml.rels.file_paths"
             | "odf.links.external_resources"
             | "odf.links.file_paths"
-            | "odf.hidden.text" => *label = self.own(label),
+            | "odf.hidden.text"
+            | "pdf.info.dates"
+            | "pdf.info.descriptive"
+            | "pdf.info.application"
+            | "pdf.links.hyperlinks"
+            | "pdf.invisible_text"
+            | "pdf.pages_without_text" => *label = self.own(label),
+            "pdf.links.external_resources" | "pdf.links.file_paths" => {
+                *label = self.own(label);
+                *value = self.name(value);
+            }
             "odf.macros.event_listeners" => {
                 if label == "event" || label == "Link to a macro" {
                     *label = self.own(label);
@@ -362,12 +373,33 @@ impl Finnish {
             | "ooxml.xlsx.hidden_sheets"
             | "ooxml.pptx.hidden_slides"
             | "odf.embedded.objects"
+            | "pdf.annotations"
+            | "pdf.application_data"
+            | "pdf.hidden_layers"
             | "odf.macros.basic"
             | "odf.macros.scripts"
             | "archive.duplicate_entry_names"
             | "archive.encrypted_entries" => {
                 *label = self.name(label);
                 *value = self.own(value);
+            }
+            "pdf.signatures" | "pdf.form_fields" => {
+                *label = self.name(label);
+                // The rest is from the document.
+                if matches!(
+                    value.as_str(),
+                    "signature" | "long text" | "password, not shown here"
+                ) {
+                    *value = self.own(value);
+                }
+            }
+            "pdf.attachments" => {
+                *label = self.name(label);
+                *value = if value == "attached file" {
+                    self.own(value)
+                } else {
+                    self.size(value)
+                };
             }
             "archive.unsafe_entry_names" => *value = self.message(value),
             "ooxml.embedded.objects" | "ooxml.macros.vba_project" | "ooxml.thumbnail" => {

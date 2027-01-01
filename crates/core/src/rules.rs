@@ -143,7 +143,61 @@ rules! {
     ODF_THUMBNAIL = ("odf.thumbnail", HiddenContent, "Thumbnail image",
         "A preview image of the first page, saved when the document was last saved. It may not match the current content.");
 
-    // --- Archive structure (all formats) ------------------------------------------------------
+    // --- PDF ----------------------------------------------------------------------------------
+    PDF_AUTHOR = ("pdf.info.author", People, "Author",
+        "The author field in the document information. It is usually filled from the user name or from the document that the PDF was made of.");
+    PDF_XMP_CREATOR = ("pdf.xmp.creator", People, "Author in the XMP metadata",
+        "The author in the XMP metadata, a second place for the same kind of information. It can differ from the author field.");
+    PDF_SIGNATURES = ("pdf.signatures", People, "Digital signatures",
+        "Digital signatures or time stamps, with the name, reason, place and time that are written beside them. Signatures normally embed the signer's certificate, which identifies a person or organisation. The certificate is not read and the signature is not validated.");
+    PDF_DATES = ("pdf.info.dates", Properties, "Creation and modification dates",
+        "Timestamps in the document information, usually with the time zone.");
+    PDF_DESCRIPTIVE = ("pdf.info.descriptive", Properties, "Title, subject and keywords",
+        "Descriptive fields of the document information. The title is often the file name or the title of the document that the PDF was made of.");
+    PDF_APPLICATION = ("pdf.info.application", Properties, "Application and version",
+        "The application that the document was written with and the one that made the PDF, often with exact versions and the operating system.");
+    PDF_CUSTOM = ("pdf.info.custom", Properties, "Custom properties",
+        "Fields of the document information that are not part of the PDF format. Applications, templates and document management systems add them, and they can include company names, file paths or internal identifiers.");
+    PDF_XMP_PROPERTIES = ("pdf.xmp.properties", Properties, "XMP metadata",
+        "Other values of the XMP metadata of the document: dates, applications, titles and identifiers that can connect two versions of the same document.");
+    PDF_XMP_HISTORY = ("pdf.xmp.history", Properties, "Editing history in the XMP metadata",
+        "A list of the times when the document was saved or converted, with the applications, as the applications have recorded it.");
+    PDF_OTHER_METADATA = ("pdf.xmp.other", Properties, "Metadata of pages, pictures or other parts",
+        "XMP metadata of single parts of the document, such as its pictures. It can include camera details, places and editing history. It is counted but not read.");
+    PDF_COMMENTS = ("pdf.annotations", Comments, "Comments and markings",
+        "Notes, highlights, stamps, drawings and other markings that people add on top of the pages, with their authors. Their texts are stored in the file also when the markings are not shown.");
+    PDF_VERSIONS = ("pdf.earlier_versions", TrackedChanges, "Earlier versions in the file",
+        "The file has been added to after it was first made, without writing it again. What was changed or taken away can then still be in the file. Signing and filling in a form also do this. The number is how many times the file tells that it has been added to. The earlier versions are not read.");
+    PDF_HYPERLINKS = ("pdf.links.hyperlinks", ExternalReferences, "Hyperlinks",
+        "Links to external addresses. Their targets can include tracking parameters, internal addresses or file paths. They are not opened.");
+    PDF_EXTERNAL = ("pdf.links.external_resources", ExternalReferences, "Other files and addresses",
+        "References to other files, programs that the document asks to open, and addresses where a form is sent. They are not opened.");
+    PDF_FILE_PATHS = ("pdf.links.file_paths", ExternalReferences, "Local or network file paths",
+        "References that point to a local drive, a network share or a file URL. Such paths often contain user names, folder structures or server names.");
+    PDF_ATTACHMENTS = ("pdf.attachments", EmbeddedObjects, "Attached files",
+        "Other files stored inside the PDF. They can carry their own content and metadata, which this tool does not open.");
+    PDF_MEDIA = ("pdf.embedded_media", EmbeddedObjects, "Embedded media",
+        "Video, sound, 3D models or other media on the pages. They are not opened.");
+    PDF_JAVASCRIPT = ("pdf.javascript", Macros, "JavaScript",
+        "The PDF contains JavaScript, which some PDF readers run. It is counted but never read or run.");
+    PDF_AUTOMATIC_ACTIONS = ("pdf.automatic_actions", Macros, "Automatic actions",
+        "Actions that start by themselves, for example when the document is opened, printed or a page is shown. They are counted but never run.");
+    PDF_FORM_FIELDS = ("pdf.form_fields", HiddenContent, "Filled form fields",
+        "Fields of a form that have a value. The values are stored separately from the pages, and can stay in the file also when they are not seen.");
+    PDF_HIDDEN_ANNOTATIONS = ("pdf.hidden_annotations", HiddenContent, "Hidden markings and fields",
+        "Comments, form fields or other markings that are set not to be shown. Their content is stored in the file.");
+    PDF_HIDDEN_LAYERS = ("pdf.hidden_layers", HiddenContent, "Hidden layers",
+        "Layers that are not shown when the document is opened. Their content is stored in the file, and many PDF readers can show them.");
+    PDF_INVISIBLE_TEXT = ("pdf.invisible_text", HiddenContent, "Invisible text",
+        "Pages with text that is set not to be drawn. Text recognition puts such text under a scanned picture, so what is hidden in the picture can still be in the text.");
+    PDF_PAGES_WITHOUT_TEXT = ("pdf.pages_without_text", HiddenContent, "Pages without text",
+        "Pages on which no text was found. They can be scanned papers or other pictures, or empty. What a picture shows was not inspected.");
+    PDF_APPLICATION_DATA = ("pdf.application_data", HiddenContent, "Data of applications",
+        "Data that an application has stored for itself, for example a whole editable copy of a drawing. It is not seen on the pages and is not read.");
+    PDF_THUMBNAILS = ("pdf.thumbnails", HiddenContent, "Preview images of pages",
+        "Small preview images of pages. They may not match the current pages.");
+
+    // --- Archive structure (all except PDF) ------------------------------------------------------
     ARCHIVE_UNSAFE_NAMES = ("archive.unsafe_entry_names", Archive, "Unsafe entry names",
         "Entries whose names are absolute paths, contain `..` segments, drive letters, backslashes or control characters. Office applications do not create such names. These entries were not read.");
     ARCHIVE_DUPLICATES = ("archive.duplicate_entry_names", Archive, "Duplicate entry names",

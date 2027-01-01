@@ -1,4 +1,4 @@
-//! Synthetic office documents with known metadata, built in code.
+//! Synthetic office documents and PDF files with known metadata, built in code.
 //!
 //! Everything here is invented: the people are historical figures used as
 //! obviously fictional sample data, organisations and hosts use reserved
@@ -13,8 +13,10 @@ use zip::write::SimpleFileOptions;
 use zip::{CompressionMethod, DateTime, ZipWriter};
 
 mod marked;
+mod pdf;
 
 pub use marked::{MARKER, marked_documents};
+pub use pdf::{Pdf, deflate, demo_pdf, minimal_pdf, stream};
 
 /// An ordered list of package parts that can be modified before zipping.
 #[derive(Debug, Clone, Default)]
@@ -559,5 +561,6 @@ pub fn demo_documents() -> Vec<(&'static str, Vec<u8>)> {
         ("demo.xlsx", demo_xlsx().zip_stored()),
         ("demo.pptx", demo_pptx().zip_stored()),
         ("demo.odt", demo_odt().zip_stored()),
+        ("demo.pdf", demo_pdf().write()),
     ]
 }

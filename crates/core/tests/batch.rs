@@ -203,7 +203,7 @@ fn outputs_have_nothing_from_marked_documents() {
 
     let chosen = choose(&[dir]);
     let batch = inspect(&chosen);
-    assert_eq!(batch.documents.len(), 6);
+    assert_eq!(batch.documents.len(), 7);
     for filter in [
         Filter::All,
         Filter::Incomplete,
@@ -307,7 +307,8 @@ fn names_are_escaped_and_every_text_is_in_finnish() {
     ] {
         assert!(en.keys().eq(fi.keys()));
         for (id, text) in en {
-            assert_ne!(text, &fi[id], "{id}");
+            // A name that is the same in both.
+            assert!(text != &fi[id] || *id == "pdf.javascript", "{id}");
         }
     }
     assert_eq!(en.reasons.len(), Reason::ALL.len());

@@ -23,8 +23,8 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
 <main>
 <h1>Privacy inspection of several documents</h1>
 <dl class="meta">
-<dt>Documents chosen</dt><dd>4</dd>
-<dt>Complete: every check ran</dt><dd>4</dd>
+<dt>Documents chosen</dt><dd>5</dd>
+<dt>Complete: every check ran</dt><dd>5</dd>
 <dt>Tool</dt><dd>Document Privacy Studio 0.2.0</dd>
 </dl>
 <p class="disclaimer">This report has the names of the files and the kinds and numbers of findings, but not the values that were found. It is not a guarantee that a document is anonymous or free of personal data: visible text, images and embedded files are not analysed. Review the documents themselves before sharing them.</p>
@@ -34,8 +34,9 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
 <tbody>
 <tr><td>1</td><td>demo.docx</td><td>DOCX</td><td class="status-complete">Complete: every check ran</td><td>People and identities: 5; Document properties: 8; Comments: 1; Tracked changes: 2; External references: 3; Hidden and easily overlooked content: 2</td></tr>
 <tr><td>2</td><td>demo.odt</td><td>ODT</td><td class="status-complete">Complete: every check ran</td><td>People and identities: 3; Document properties: 6; Comments: 1; Tracked changes: 2; External references: 4; Hidden and easily overlooked content: 2</td></tr>
-<tr><td>3</td><td>demo.pptx</td><td>PPTX</td><td class="status-complete">Complete: every check ran</td><td>People and identities: 4; Document properties: 5; Comments: 1; External references: 2; Embedded objects: 1; Hidden and easily overlooked content: 2</td></tr>
-<tr><td>4</td><td>demo.xlsx</td><td>XLSX</td><td class="status-complete">Complete: every check ran</td><td>People and identities: 3; Document properties: 4; Comments: 1; External references: 2; Hidden and easily overlooked content: 1</td></tr>
+<tr><td>3</td><td>demo.pdf</td><td>PDF</td><td class="status-complete">Complete: every check ran</td><td>People and identities: 2; Document properties: 6; Comments: 1; Tracked changes: 1; External references: 1; Embedded objects: 1; Hidden and easily overlooked content: 4</td></tr>
+<tr><td>4</td><td>demo.pptx</td><td>PPTX</td><td class="status-complete">Complete: every check ran</td><td>People and identities: 4; Document properties: 5; Comments: 1; External references: 2; Embedded objects: 1; Hidden and easily overlooked content: 2</td></tr>
+<tr><td>5</td><td>demo.xlsx</td><td>XLSX</td><td class="status-complete">Complete: every check ran</td><td>People and identities: 3; Document properties: 4; Comments: 1; External references: 2; Hidden and easily overlooked content: 1</td></tr>
 </tbody>
 </table>
 <h2>Findings in all these documents</h2>
@@ -50,6 +51,8 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
 <tr><td>Author (<code>ooxml.core.creator</code>)</td><td>3</td><td>3</td></tr>
 <tr><td>Last modified by (<code>ooxml.core.last_modified_by</code>)</td><td>3</td><td>3</td></tr>
 <tr><td>People list (<code>ooxml.people.list</code>)</td><td>2</td><td>4</td></tr>
+<tr><td>Author (<code>pdf.info.author</code>)</td><td>1</td><td>1</td></tr>
+<tr><td>Author in the XMP metadata (<code>pdf.xmp.creator</code>)</td><td>1</td><td>1</td></tr>
 <tr><td>Creation, modification and print dates (<code>odf.meta.dates</code>)</td><td>1</td><td>3</td></tr>
 <tr><td>Title, subject and other descriptive metadata (<code>odf.meta.descriptive</code>)</td><td>1</td><td>3</td></tr>
 <tr><td>Editing cycles and duration (<code>odf.meta.editing_statistics</code>)</td><td>1</td><td>2</td></tr>
@@ -64,12 +67,20 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
 <tr><td>Revision number (<code>ooxml.core.revision</code>)</td><td>3</td><td>3</td></tr>
 <tr><td>Custom properties (<code>ooxml.custom.properties</code>)</td><td>1</td><td>2</td></tr>
 <tr><td>Revision save identifiers (<code>ooxml.docx.revision_save_ids</code>)</td><td>1</td><td>3</td></tr>
+<tr><td>Application and version (<code>pdf.info.application</code>)</td><td>1</td><td>2</td></tr>
+<tr><td>Custom properties (<code>pdf.info.custom</code>)</td><td>1</td><td>1</td></tr>
+<tr><td>Creation and modification dates (<code>pdf.info.dates</code>)</td><td>1</td><td>2</td></tr>
+<tr><td>Title, subject and keywords (<code>pdf.info.descriptive</code>)</td><td>1</td><td>3</td></tr>
+<tr><td>Editing history in the XMP metadata (<code>pdf.xmp.history</code>)</td><td>1</td><td>2</td></tr>
+<tr><td>XMP metadata (<code>pdf.xmp.properties</code>)</td><td>1</td><td>3</td></tr>
 <tr><td>Comments (<code>odf.annotations</code>)</td><td>1</td><td>2</td></tr>
 <tr><td>Comments (<code>ooxml.comments</code>)</td><td>3</td><td>7</td></tr>
+<tr><td>Comments and markings (<code>pdf.annotations</code>)</td><td>1</td><td>1</td></tr>
 <tr><td>Change recording is switched on (<code>odf.settings.record_changes</code>)</td><td>1</td><td>1</td></tr>
 <tr><td>Tracked changes (<code>odf.tracked_changes</code>)</td><td>1</td><td>2</td></tr>
 <tr><td>Change tracking is switched on (<code>ooxml.docx.track_changes_on</code>)</td><td>1</td><td>1</td></tr>
 <tr><td>Tracked changes (<code>ooxml.docx.tracked_changes</code>)</td><td>1</td><td>3</td></tr>
+<tr><td>Earlier versions in the file (<code>pdf.earlier_versions</code>)</td><td>1</td><td>1</td></tr>
 <tr><td>External resources (<code>odf.links.external_resources</code>)</td><td>1</td><td>1</td></tr>
 <tr><td>Local or network file paths (<code>odf.links.file_paths</code>)</td><td>1</td><td>2</td></tr>
 <tr><td>Hyperlinks (<code>odf.links.hyperlinks</code>)</td><td>1</td><td>1</td></tr>
@@ -77,7 +88,9 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
 <tr><td>External resources (<code>ooxml.rels.external_resources</code>)</td><td>3</td><td>3</td></tr>
 <tr><td>Local or network file paths (<code>ooxml.rels.file_paths</code>)</td><td>3</td><td>3</td></tr>
 <tr><td>Hyperlinks (<code>ooxml.rels.hyperlinks</code>)</td><td>1</td><td>1</td></tr>
+<tr><td>Hyperlinks (<code>pdf.links.hyperlinks</code>)</td><td>1</td><td>1</td></tr>
 <tr><td>Embedded objects and files (<code>ooxml.embedded.objects</code>)</td><td>1</td><td>1</td></tr>
+<tr><td>Attached files (<code>pdf.attachments</code>)</td><td>1</td><td>1</td></tr>
 <tr><td>Hidden text, paragraphs and sections (<code>odf.hidden.text</code>)</td><td>1</td><td>1</td></tr>
 <tr><td>Thumbnail image (<code>odf.thumbnail</code>)</td><td>1</td><td>1</td></tr>
 <tr><td>Hidden text (<code>ooxml.docx.hidden_text</code>)</td><td>1</td><td>1</td></tr>
@@ -85,6 +98,10 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
 <tr><td>Speaker notes (<code>ooxml.pptx.speaker_notes</code>)</td><td>1</td><td>1</td></tr>
 <tr><td>Thumbnail image (<code>ooxml.thumbnail</code>)</td><td>1</td><td>1</td></tr>
 <tr><td>Hidden worksheets (<code>ooxml.xlsx.hidden_sheets</code>)</td><td>1</td><td>2</td></tr>
+<tr><td>Filled form fields (<code>pdf.form_fields</code>)</td><td>1</td><td>1</td></tr>
+<tr><td>Hidden layers (<code>pdf.hidden_layers</code>)</td><td>1</td><td>1</td></tr>
+<tr><td>Invisible text (<code>pdf.invisible_text</code>)</td><td>1</td><td>1</td></tr>
+<tr><td>Pages without text (<code>pdf.pages_without_text</code>)</td><td>1</td><td>1</td></tr>
 </tbody>
 </table>
 <h2>Not inspected by this version</h2>
@@ -96,6 +113,9 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
 <li>Binary parts (printer settings, legacy binary data, fonts) are listed at most; their contents are not decoded.</li>
 <li>Password-protected documents cannot be inspected without the password, which this tool never asks for.</li>
 <li>Cached values (for example spreadsheet values copied from linked workbooks or pivot caches) are not examined.</li>
+<li>Pages that are pictures, such as scanned papers, are not read: there is no text recognition (OCR).</li>
+<li>Text that is under a box or a picture, or that has the colour of its background, is not looked for. It can usually still be copied from the PDF.</li>
+<li>Earlier versions of a PDF, layers, bookmarks, alternative texts of pictures, signatures and XFA forms are at most counted or named. What is in them is not read, and signatures are not validated.</li>
 </ul>
 </main>
 </body>

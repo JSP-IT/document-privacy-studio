@@ -17,6 +17,7 @@ const FORMATS: Record<Format, string> = {
   xlsx: "XLSX",
   pptx: "PPTX",
   odt: "ODT",
+  pdf: "PDF",
   unsupported: "–",
   unknown: "–",
 };

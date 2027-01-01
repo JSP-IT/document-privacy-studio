@@ -11,11 +11,11 @@ use crate::archive::{Archive, PartError};
 use crate::limits::Limits;
 use crate::report::{
     Check, CheckId, CheckStatus, DocumentInfo, Finding, Format, Item, Reason, Report, ReportStatus,
-    SCHEMA_ID, SCHEMA_VERSION, TOOL_NAME, Tool, never_inspected,
+    SCHEMA_ID, SCHEMA_VERSION, TOOL_NAME, Tool, never_inspected, never_inspected_in_pdf,
 };
 use crate::rules::{self, Rule};
 use crate::text::clean_value;
-use crate::{odf, ooxml};
+use crate::{odf, ooxml, pdf};
 
 /// Inspects a file. The file is opened read-only and never modified; the
 /// report contains the file name but not the directory.
@@ -135,10 +135,11 @@ fn hex(bytes: &[u8]) -> String {
     })
 }
 
-/// What a format inspector concluded about the package.
+/// What a format inspector concluded about the document.
 pub(crate) enum Outcome {
     Inspected { format: Format, label: String },
     Unsupported { label: String, reason: String },
+    Encrypted { label: String, reason: String },
     Failed { label: String, reason: String },
 }
 
@@ -171,14 +172,8 @@ fn inspect_reader<R: Read + Seek>(
             "This is an OLE compound file: either a legacy binary Office document (.doc, .xls, .ppt) or a password-protected (encrypted) Office document. Neither is supported; nothing was inspected.",
         );
     }
-    if magic.starts_with(b"%PDF") {
-        return unsupported(
-            "PDF document",
-            Reason::UnsupportedType,
-            "PDF files are not supported in this version; nothing was inspected.",
-        );
-    }
-    if !(magic.starts_with(b"PK\x03\x04") || magic.starts_with(b"PK\x05\x06")) {
+    let is_pdf = magic.starts_with(b"%PDF-");
+    if !is_pdf && !(magic.starts_with(b"PK\x03\x04") || magic.starts_with(b"PK\x05\x06")) {
         return empty_report(
             file_name,
             size,
@@ -187,7 +182,7 @@ fn inspect_reader<R: Read + Seek>(
             "Unknown",
             ReportStatus::Unsupported,
             Reason::UnsupportedType,
-            "The file is not a ZIP-based document (DOCX, XLSX, PPTX or ODT); nothing was inspected."
+            "The file is not a DOCX, XLSX, PPTX, ODT or PDF document; nothing was inspected."
                 .into(),
         );
     }
@@ -203,32 +198,65 @@ fn inspect_reader<R: Read + Seek>(
             "The file could not be read.".into(),
         );
     }
-    let mut archive = match Archive::open(reader, limits) {
-        Ok(a) => a,
-        Err(e) => {
+    let mut c = Collector::new(*limits);
+    let outcome = if is_pdf {
+        if size > limits.max_pdf_bytes {
             return empty_report(
                 file_name,
                 size,
                 sha256,
                 Format::Unknown,
-                "ZIP archive",
+                "PDF document",
                 ReportStatus::Failed,
-                Reason::Damaged,
-                format!("Inspection stopped: {e}."),
+                Reason::TooLarge,
+                format!(
+                    "The file is {size} bytes, larger than the limit of {} bytes.",
+                    limits.max_pdf_bytes
+                ),
             );
         }
-    };
-
-    let mut c = Collector::new(*limits);
-    archive_checks(&archive, &mut c);
-    let outcome = if archive.contains("[Content_Types].xml") {
-        ooxml::inspect(&mut archive, &mut c)
-    } else if archive.contains("mimetype") {
-        odf::inspect(&mut archive, &mut c)
+        let mut data = Vec::new();
+        // The file can have grown after its size was read.
+        if let Err(e) = reader.take(limits.max_pdf_bytes).read_to_end(&mut data) {
+            return empty_report(
+                file_name,
+                size,
+                sha256,
+                Format::Unknown,
+                "PDF document",
+                ReportStatus::Failed,
+                Reason::Unreadable,
+                format!("The file could not be read: {e}"),
+            );
+        }
+        pdf::inspect(&data, &mut c)
     } else {
-        Outcome::Unsupported {
-            label: "ZIP archive".into(),
-            reason: "The file is a ZIP archive but not an Office Open XML or OpenDocument package; nothing was inspected.".into(),
+        let mut archive = match Archive::open(reader, limits) {
+            Ok(a) => a,
+            Err(e) => {
+                return empty_report(
+                    file_name,
+                    size,
+                    sha256,
+                    Format::Unknown,
+                    "ZIP archive",
+                    ReportStatus::Failed,
+                    Reason::Damaged,
+                    format!("Inspection stopped: {e}."),
+                );
+            }
+        };
+
+        archive_checks(&archive, &mut c);
+        if archive.contains("[Content_Types].xml") {
+            ooxml::inspect(&mut archive, &mut c)
+        } else if archive.contains("mimetype") {
+            odf::inspect(&mut archive, &mut c)
+        } else {
+            Outcome::Unsupported {
+                label: "ZIP archive".into(),
+                reason: "The file is a ZIP archive but not an Office Open XML or OpenDocument package; nothing was inspected.".into(),
+            }
         }
     };
     match outcome {
@@ -247,6 +275,16 @@ fn inspect_reader<R: Read + Seek>(
             &label,
             ReportStatus::Unsupported,
             Reason::UnsupportedType,
+            reason,
+        ),
+        Outcome::Encrypted { label, reason } => empty_report(
+            file_name,
+            size,
+            sha256,
+            Format::Unsupported,
+            &label,
+            ReportStatus::Unsupported,
+            Reason::LegacyOrEncrypted,
             reason,
         ),
         Outcome::Failed { label, reason } => empty_report(
@@ -533,6 +571,10 @@ impl Collector {
                 )),
             )
         };
+        let mut not_inspected = never_inspected();
+        if document.format == Format::Pdf {
+            not_inspected.extend(never_inspected_in_pdf());
+        }
         Report {
             schema: SCHEMA_ID,
             schema_version: SCHEMA_VERSION,
@@ -543,7 +585,7 @@ impl Collector {
             reason: None,
             checks,
             findings: self.findings,
-            not_inspected: never_inspected(),
+            not_inspected,
         }
     }
 }

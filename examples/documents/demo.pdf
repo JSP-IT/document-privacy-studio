@@ -1,0 +1,150 @@
+%PDF-1.7
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 3 0 R /Metadata 7 0 R /Names << /EmbeddedFiles << /Names [(budget.csv) 14 0 R] >> >> /AcroForm << /Fields [16 0 R] >> /OCProperties << /OCGs [17 0 R 18 0 R] /D << /OFF [18 0 R] >> >> >>
+endobj
+3 0 obj
+<< /Type /Pages /Kids [4 0 R 8 0 R 9 0 R] /Count 3 >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 300 200] /Contents 5 0 R /Resources << /Font << /F1 6 0 R >> /Properties << /L1 17 0 R /L2 18 0 R >> >> /Annots [12 0 R 13 0 R 16 0 R] >>
+endobj
+5 0 obj
+<<  /Length 132 >>
+stream
+/OC /L1 BDC BT /F1 14 Tf 20 150 Td (A page with text.) Tj ET EMC
+/OC /L2 BDC BT /F1 14 Tf 20 120 Td (A note of the draft.) Tj ET EMC
+endstream
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Title (Report \(demo\)) /Author (Ada Lovelace) /Subject (Synthetic demo document) /Keywords (demo, synthetic) /Creator (ExampleWriter 1.0) /Producer (ExamplePDF 2.3) /CreationDate (D:20260401090000Z) /ModDate (D:20260402103000Z) /Company (Example Engines Ltd) >>
+endobj
+7 0 obj
+<< /Type /Metadata /Subtype /XML /Length 1004 >>
+stream
+<?xpacket begin="" id="W5M0MpCehiHzreSzNTczkc9d"?>
+<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xmp="http://ns.adobe.com/xap/1.0/" xmlns:xmpMM="http://ns.adobe.com/xap/1.0/mm/" xmlns:stEvt="http://ns.adobe.com/xap/1.0/sType/ResourceEvent#" xmp:CreatorTool="ExampleWriter 1.0">
+<dc:creator><rdf:Seq><rdf:li>Ada Lovelace</rdf:li></rdf:Seq></dc:creator>
+<dc:title><rdf:Alt><rdf:li xml:lang="x-default">Report (demo)</rdf:li></rdf:Alt></dc:title>
+<xmpMM:DocumentID>uuid:00000000-0000-4000-8000-000000000042</xmpMM:DocumentID>
+<xmpMM:History><rdf:Seq>
+<rdf:li stEvt:action="created" stEvt:when="2026-04-01T09:00:00Z" stEvt:softwareAgent="ExampleWriter 1.0"/>
+<rdf:li rdf:parseType="Resource"><stEvt:action>converted</stEvt:action><stEvt:when>2026-04-02T10:30:00Z</stEvt:when></rdf:li>
+</rdf:Seq></xmpMM:History>
+</rdf:Description></rdf:RDF></x:xmpmeta>
+<?xpacket end="w"?>
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 300 200] /Contents 10 0 R /Resources << /XObject << /Im1 19 0 R >> >> >>
+endobj
+9 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 300 200] /Contents 11 0 R /Resources << /Font << /F1 6 0 R >> /XObject << /Im1 19 0 R >> >> >>
+endobj
+10 0 obj
+<<  /Length 32 >>
+stream
+q 260 0 0 160 20 20 cm /Im1 Do Q
+endstream
+endobj
+11 0 obj
+<<  /Length 84 >>
+stream
+q 260 0 0 160 20 20 cm /Im1 Do Q BT 3 Tr /F1 14 Tf 20 150 Td (Recognised text) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Annot /Subtype /Text /Rect [250 160 270 180] /T (Charles Babbage) /Contents (Is this number right?) /M (D:20260402100000Z) >>
+endobj
+13 0 obj
+<< /Type /Annot /Subtype /Link /Rect [20 140 150 170] /Border [0 0 0] /A << /S /URI /URI (https://example.org/report) >> >>
+endobj
+14 0 obj
+<< /Type /Filespec /F (budget.csv) /UF (budget.csv) /EF << /F 15 0 R >> >>
+endobj
+15 0 obj
+<< /Type /EmbeddedFile /Subtype /text#2Fcsv /Params << /Size 18 >> /Length 18 >>
+stream
+item,sum
+paper,12
+
+endstream
+endobj
+16 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Tx /T (reviewer) /V (Mary Somerville) /DA (/F1 10 Tf 0 g) /Rect [20 20 150 40] /P 4 0 R >>
+endobj
+17 0 obj
+<< /Type /OCG /Name (Text) >>
+endobj
+18 0 obj
+<< /Type /OCG /Name (Draft notes) >>
+endobj
+19 0 obj
+<< /Type /XObject /Subtype /Image /Width 2 /Height 2 /BitsPerComponent 8 /ColorSpace /DeviceGray /Length 4 >>
+stream
+@¿¿@
+endstream
+endobj
+xref
+0 1
+0000000000 65535 f 
+1 1
+0000000015 00000 n 
+3 1
+0000000241 00000 n 
+4 1
+0000000310 00000 n 
+5 1
+0000000507 00000 n 
+6 1
+0000000691 00000 n 
+2 1
+0000000761 00000 n 
+7 1
+0000001043 00000 n 
+8 1
+0000002129 00000 n 
+9 1
+0000002261 00000 n 
+10 1
+0000002415 00000 n 
+11 1
+0000002499 00000 n 
+12 1
+0000002635 00000 n 
+13 1
+0000002787 00000 n 
+14 1
+0000002927 00000 n 
+15 1
+0000003018 00000 n 
+16 1
+0000003151 00000 n 
+17 1
+0000003296 00000 n 
+18 1
+0000003342 00000 n 
+19 1
+0000003395 00000 n 
+trailer
+<< /Size 20 /Root 1 0 R /Info 2 0 R >>
+startxref
+3543
+%%EOF
+2 0 obj
+<< /Title (Report \(demo\)) /Author (Ada Lovelace) /Subject (Synthetic demo document) /Keywords (demo, synthetic) /Creator (ExampleWriter 1.0) /Producer (ExamplePDF 2.3) /CreationDate (D:20260401090000Z) /ModDate (D:20260403081500Z) /Company (Example Engines Ltd) >>
+endobj
+xref
+0 1
+0000000000 65535 f 
+2 1
+0000004106 00000 n 
+trailer
+<< /Size 20 /Root 1 0 R /Info 2 0 R /Prev 3543 >>
+startxref
+4388
+%%EOF
