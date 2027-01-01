@@ -25,21 +25,37 @@ cat > "$work/take.sh" <<'EOF'
 set -euo pipefail
 export HOME=/tmp/home LANG=$1 LC_ALL=$1 DISPLAY=:7 GDK_SCALE=2
 out=$2
-mkdir -p "$HOME/.config/openbox"
+# The folder that is inspected is the home folder: the programs keep their own files elsewhere.
+export XDG_CONFIG_HOME=/tmp/xdg/config XDG_CACHE_HOME=/tmp/xdg/cache XDG_DATA_HOME=/tmp/xdg/data XDG_STATE_HOME=/tmp/xdg/state
+mkdir -p "$HOME" "$XDG_CONFIG_HOME/openbox"
 # Windows without a frame: the pictures show the app, not the desktop.
-cat > "$HOME/.config/openbox/rc.xml" <<'XML'
+cat > "$XDG_CONFIG_HOME/openbox/rc.xml" <<'XML'
 <openbox_config xmlns="http://openbox.org/3.4/rc"><applications><application class="*"><decor>no</decor></application></applications></openbox_config>
 XML
 Xvfb :7 -screen 0 2400x2000x24 >/dev/null 2>&1 &
 sleep 1
 openbox >/dev/null 2>&1 &
-# picture <name> <document> <width> <height> [how many times Page Down]
+# picture <name> <document, or - for the whole folder> <width> <height> [how many times Page Down]
 picture() {
-  document-privacy-studio "/documents/$2" >/tmp/log 2>&1 &
-  local app=$! window
+  local arguments=("/documents/$2") app window
+  if [ "$2" = - ]; then arguments=(); fi
+  document-privacy-studio "${arguments[@]}" >/tmp/log 2>&1 &
+  app=$!
   window=$(timeout 30 xdotool search --sync --onlyvisible --name 'Document Privacy Studio' | tail -1)
   xdotool windowsize --sync "$window" "$3" "$4" || true
   sleep 6
+  if [ "$2" = - ]; then
+    # The third button after the name of the app. In the window for choosing a folder Alt+Home goes to the home folder.
+    cp /documents/* "$HOME/"
+    xdotool mousemove --window "$window" 200 50 click 1
+    for _ in 1 2 3; do xdotool key Tab; sleep 0.3; done
+    xdotool key Return
+    sleep 3
+    xdotool key alt+Home
+    sleep 2
+    xdotool key Return
+    sleep 5
+  fi
   if [ "${5:-0}" -gt 0 ]; then
     xdotool mousemove --window "$window" $(($3 / 2)) $(($4 * 2 / 3)) click 1
     for _ in $(seq "$5"); do xdotool key Next; sleep 0.6; done
@@ -54,6 +70,8 @@ picture() {
 picture overview demo.docx 2200 1560
 picture findings demo.docx 2200 1560 5
 picture narrow-window demo.odt 1040 1640
+picture pdf demo.pdf 2200 1560 3
+picture folder - 2200 1560
 EOF
 mkdir -p docs/screenshots/fi
 take() {

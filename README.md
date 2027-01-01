@@ -39,6 +39,10 @@ with a command-line front end. MIT licensed.
 
 ![Findings for demo.docx: comments and tracked changes per author, each with a neutral explanation, the rule id and the part it was found in](docs/screenshots/findings.png)
 
+![Findings for demo.pdf: the metadata and the editing history of the PDF file and a comment with its author](docs/screenshots/pdf.png)
+
+![Five documents of a folder in one list, each with its status and the number of findings of each kind](docs/screenshots/folder.png)
+
 ![The same app in a narrow window: the toolbar and the summary stack vertically](docs/screenshots/narrow-window.png)
 
 </details>
