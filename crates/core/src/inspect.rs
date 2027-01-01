@@ -10,7 +10,7 @@ use sha2::{Digest, Sha256};
 use crate::archive::{Archive, PartError};
 use crate::limits::Limits;
 use crate::report::{
-    Check, CheckId, CheckStatus, DocumentInfo, Finding, Format, Item, Report, ReportStatus,
+    Check, CheckId, CheckStatus, DocumentInfo, Finding, Format, Item, Reason, Report, ReportStatus,
     SCHEMA_ID, SCHEMA_VERSION, TOOL_NAME, Tool, never_inspected,
 };
 use crate::rules::{self, Rule};
@@ -25,7 +25,7 @@ pub fn inspect_path(path: &Path, limits: &Limits) -> Report {
         .map(|n| n.to_string_lossy().into_owned())
         .unwrap_or_default();
     let file_name = clean_value(&file_name, limits.max_value_chars);
-    let failed = |size: u64, detail: String| {
+    let failed = |size: u64, reason: Reason, detail: String| {
         empty_report(
             &file_name,
             size,
@@ -33,22 +33,42 @@ pub fn inspect_path(path: &Path, limits: &Limits) -> Report {
             Format::Unknown,
             "Unknown",
             ReportStatus::Failed,
+            reason,
             detail,
         )
     };
     // `File::open` opens for reading only.
     let file = match File::open(path) {
         Ok(f) => f,
-        Err(e) => return failed(0, format!("The file could not be opened: {e}")),
+        Err(e) => {
+            return failed(
+                0,
+                Reason::Unreadable,
+                format!("The file could not be opened: {e}"),
+            );
+        }
     };
     let size = match file.metadata() {
         Ok(m) if m.is_file() => m.len(),
-        Ok(_) => return failed(0, "The path is not a regular file.".into()),
-        Err(e) => return failed(0, format!("The file could not be read: {e}")),
+        Ok(_) => {
+            return failed(
+                0,
+                Reason::Unreadable,
+                "The path is not a regular file.".into(),
+            );
+        }
+        Err(e) => {
+            return failed(
+                0,
+                Reason::Unreadable,
+                format!("The file could not be read: {e}"),
+            );
+        }
     };
     if size > limits.max_file_bytes {
         return failed(
             size,
+            Reason::TooLarge,
             format!(
                 "The file is {size} bytes, larger than the limit of {} bytes.",
                 limits.max_file_bytes
@@ -58,7 +78,13 @@ pub fn inspect_path(path: &Path, limits: &Limits) -> Report {
     let mut reader = BufReader::new(file);
     let sha256 = match sha256_of(&mut reader) {
         Ok(h) => h,
-        Err(e) => return failed(size, format!("The file could not be read: {e}")),
+        Err(e) => {
+            return failed(
+                size,
+                Reason::Unreadable,
+                format!("The file could not be read: {e}"),
+            );
+        }
     };
     inspect_reader(&file_name, reader, size, Some(sha256), limits)
 }
@@ -76,6 +102,7 @@ pub fn inspect_bytes(file_name: &str, bytes: &[u8], limits: &Limits) -> Report {
             Format::Unknown,
             "Unknown",
             ReportStatus::Failed,
+            Reason::TooLarge,
             format!(
                 "The file is {size} bytes, larger than the limit of {} bytes.",
                 limits.max_file_bytes
@@ -125,7 +152,7 @@ fn inspect_reader<R: Read + Seek>(
     let mut magic = [0u8; 8];
     let got = read_up_to(&mut reader, &mut magic).unwrap_or(0);
     let magic = &magic[..got];
-    let unsupported = |label: &str, detail: &str| {
+    let unsupported = |label: &str, reason: Reason, detail: &str| {
         empty_report(
             file_name,
             size,
@@ -133,18 +160,21 @@ fn inspect_reader<R: Read + Seek>(
             Format::Unsupported,
             label,
             ReportStatus::Unsupported,
+            reason,
             detail.to_owned(),
         )
     };
     if magic.starts_with(&[0xD0, 0xCF, 0x11, 0xE0, 0xA1, 0xB1, 0x1A, 0xE1]) {
         return unsupported(
             "Compound file (legacy Office or encrypted document)",
+            Reason::LegacyOrEncrypted,
             "This is an OLE compound file: either a legacy binary Office document (.doc, .xls, .ppt) or a password-protected (encrypted) Office document. Neither is supported; nothing was inspected.",
         );
     }
     if magic.starts_with(b"%PDF") {
         return unsupported(
             "PDF document",
+            Reason::UnsupportedType,
             "PDF files are not supported in this version; nothing was inspected.",
         );
     }
@@ -156,6 +186,7 @@ fn inspect_reader<R: Read + Seek>(
             Format::Unknown,
             "Unknown",
             ReportStatus::Unsupported,
+            Reason::UnsupportedType,
             "The file is not a ZIP-based document (DOCX, XLSX, PPTX or ODT); nothing was inspected."
                 .into(),
         );
@@ -168,6 +199,7 @@ fn inspect_reader<R: Read + Seek>(
             Format::Unknown,
             "Unknown",
             ReportStatus::Failed,
+            Reason::Unreadable,
             "The file could not be read.".into(),
         );
     }
@@ -181,6 +213,7 @@ fn inspect_reader<R: Read + Seek>(
                 Format::Unknown,
                 "ZIP archive",
                 ReportStatus::Failed,
+                Reason::Damaged,
                 format!("Inspection stopped: {e}."),
             );
         }
@@ -213,6 +246,7 @@ fn inspect_reader<R: Read + Seek>(
             Format::Unsupported,
             &label,
             ReportStatus::Unsupported,
+            Reason::UnsupportedType,
             reason,
         ),
         Outcome::Failed { label, reason } => empty_report(
@@ -222,6 +256,7 @@ fn inspect_reader<R: Read + Seek>(
             Format::Unknown,
             &label,
             ReportStatus::Failed,
+            Reason::Damaged,
             reason,
         ),
     }
@@ -292,6 +327,7 @@ fn archive_checks<R: Read + Seek>(archive: &Archive<R>, c: &mut Collector) {
     }
 }
 
+#[allow(clippy::too_many_arguments)]
 fn empty_report(
     file_name: &str,
     size: u64,
@@ -299,6 +335,7 @@ fn empty_report(
     format: Format,
     label: &str,
     status: ReportStatus,
+    reason: Reason,
     detail: String,
 ) -> Report {
     Report {
@@ -314,6 +351,7 @@ fn empty_report(
         },
         status,
         status_detail: Some(detail),
+        reason: Some(reason),
         checks: CheckId::ALL
             .iter()
             .map(|&id| Check {
@@ -327,6 +365,21 @@ fn empty_report(
         findings: vec![],
         not_inspected: never_inspected(),
     }
+}
+
+/// What a batch says about a document whose inspection stopped because of a fault
+/// in this program.
+pub(crate) fn stopped_report(file_name: &str) -> Report {
+    empty_report(
+        file_name,
+        0,
+        None,
+        Format::Unknown,
+        "Unknown",
+        ReportStatus::Failed,
+        Reason::Stopped,
+        Reason::Stopped.text().to_owned(),
+    )
 }
 
 fn tool() -> Tool {
@@ -487,6 +540,7 @@ impl Collector {
             document,
             status,
             status_detail,
+            reason: None,
             checks,
             findings: self.findings,
             not_inspected: never_inspected(),

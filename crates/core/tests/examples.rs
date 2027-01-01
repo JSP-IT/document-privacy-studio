@@ -6,6 +6,7 @@
 
 use std::path::PathBuf;
 
+use document_privacy_core::batch::{Filter, inspect_batch, select};
 use document_privacy_core::{Language, Limits, inspect_bytes, render, rules};
 
 fn repo() -> PathBuf {
@@ -90,6 +91,39 @@ fn demo_documents_and_reports_are_up_to_date() {
                 render::to_html(&report, language).as_bytes(),
             );
         }
+    }
+}
+
+/// One report and one summary of all the demo documents, as the command-line
+/// tool makes them of the folder.
+#[test]
+fn the_batch_examples_are_up_to_date() {
+    let limits = Limits::default();
+    let folder = repo().join("examples/documents");
+    let selection = select(&[folder], &limits, || true).expect("documents");
+    let batch = inspect_batch(&selection, &limits, |_| std::ops::ControlFlow::Continue(()));
+    let examples = repo().join("examples/reports/batch");
+    for (name, text) in [
+        ("batch-report.json", batch.to_json(Filter::All)),
+        (
+            "batch-report.md",
+            batch.to_markdown(Filter::All, Language::En),
+        ),
+        (
+            "batch-report.html",
+            batch.to_html(Filter::All, Language::En),
+        ),
+        (
+            "fi/batch-report.md",
+            batch.to_markdown(Filter::All, Language::Fi),
+        ),
+        (
+            "fi/batch-report.html",
+            batch.to_html(Filter::All, Language::Fi),
+        ),
+        ("batch-summary.json", batch.to_summary()),
+    ] {
+        check_file(examples.join(name), text.as_bytes());
     }
 }
 

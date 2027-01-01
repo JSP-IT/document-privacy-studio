@@ -79,10 +79,7 @@ impl Summary {
         Summary {
             format: SUMMARY_FORMAT,
             version: SUMMARY_VERSION,
-            tool: Tool {
-                name: SUMMARY_TOOL_NAME,
-                version: report.tool.version,
-            },
+            tool: tool(),
             document: SummaryDocument {
                 format: report.document.format,
             },
@@ -98,6 +95,13 @@ impl Summary {
             findings,
             not_inspected: report.not_inspected.iter().map(|n| n.id).collect(),
         }
+    }
+}
+
+pub(crate) fn tool() -> Tool {
+    Tool {
+        name: SUMMARY_TOOL_NAME,
+        version: env!("CARGO_PKG_VERSION"),
     }
 }
 

@@ -191,6 +191,9 @@ jobs:
             "$BINARY" --format summary "$f" | cmp - "examples/reports/summary/$name.json"
             test "$before" = "$(git hash-object "$f")"
           done
+          "$BINARY" --format json --quiet examples/documents | cmp - examples/reports/batch/batch-report.json
+          "$BINARY" --format html --language fi --quiet examples/documents | cmp - examples/reports/batch/fi/batch-report.html
+          "$BINARY" --format summary --quiet examples/documents | cmp - examples/reports/batch/batch-summary.json
           git diff --exit-code -- examples/
       - name: Check that the C runtime is linked statically (no vcruntime140.dll needed)
         if: runner.os == 'Windows'

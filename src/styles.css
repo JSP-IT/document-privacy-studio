@@ -127,6 +127,68 @@ button:disabled {
   color: var(--bad);
 }
 
+button.link {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--accent);
+  text-align: start;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+#back {
+  margin-top: 0.75rem;
+}
+
+.progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  padding: 0.5rem 1.25rem 0;
+  overflow-wrap: anywhere;
+}
+
+.progress[hidden] {
+  display: none;
+}
+
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.table {
+  overflow-x: auto;
+}
+
+.table table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.table th,
+.table td {
+  text-align: start;
+  vertical-align: top;
+  padding: 0.35rem 0.6rem 0.35rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.table ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.table .name {
+  min-width: 10rem;
+}
+
 /* About one of the export buttons, right under the toolbar. */
 .summary-note {
   margin: 0;

@@ -26,6 +26,10 @@ pub struct Report {
     /// Why the status is not `complete`, in plain language.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub status_detail: Option<String>,
+    /// The same as an id, when nothing was inspected. Unlike `status_detail` it
+    /// never has anything from the document. Not a part of the JSON report.
+    #[serde(skip)]
+    pub reason: Option<Reason>,
     /// One entry per check, in a fixed order, so a reader can tell "inspected,
     /// nothing found" from "not inspected".
     pub checks: Vec<Check>,
@@ -77,6 +81,53 @@ pub enum ReportStatus {
     Unsupported,
     /// The file could not be read as an archive (malformed, or over a limit).
     Failed,
+}
+
+/// Why nothing was inspected (`unsupported` and `failed`).
+#[derive(Debug, Clone, Copy, Serialize, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[serde(rename_all = "snake_case")]
+pub enum Reason {
+    Unreadable,
+    TooLarge,
+    LegacyOrEncrypted,
+    UnsupportedType,
+    Damaged,
+    Stopped,
+}
+
+impl Reason {
+    pub const ALL: [Reason; 6] = [
+        Reason::Unreadable,
+        Reason::TooLarge,
+        Reason::LegacyOrEncrypted,
+        Reason::UnsupportedType,
+        Reason::Damaged,
+        Reason::Stopped,
+    ];
+
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Reason::Unreadable => "unreadable",
+            Reason::TooLarge => "too_large",
+            Reason::LegacyOrEncrypted => "legacy_or_encrypted",
+            Reason::UnsupportedType => "unsupported_type",
+            Reason::Damaged => "damaged",
+            Reason::Stopped => "stopped",
+        }
+    }
+
+    pub fn text(self) -> &'static str {
+        match self {
+            Reason::Unreadable => "The file or folder could not be opened or read.",
+            Reason::TooLarge => "The file is larger than the limit.",
+            Reason::LegacyOrEncrypted => {
+                "A legacy Office file (.doc, .xls, .ppt) or a password-protected Office document."
+            }
+            Reason::UnsupportedType => "This type of file is not supported.",
+            Reason::Damaged => "The file is damaged, or over a limit of the inspection.",
+            Reason::Stopped => "The inspection of this file stopped unexpectedly.",
+        }
+    }
 }
 
 /// The checks, in report order. Each finding belongs to exactly one check.

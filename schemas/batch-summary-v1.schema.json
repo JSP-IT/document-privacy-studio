@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/JSP-IT/document-privacy-studio/schemas/batch-summary-v1.schema.json",
+  "title": "Document Privacy Studio batch summary",
+  "description": "Version 1. The privacy summaries of several documents, without file names; see docs/finding-schema.md.",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "tool",
+    "cancelled",
+    "totals",
+    "documents"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "document-privacy-batch-summary"
+    },
+    "version": {
+      "const": 1
+    },
+    "tool": {
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "const": "Document Privacy Studio"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$"
+        }
+      }
+    },
+    "cancelled": {
+      "type": "boolean"
+    },
+    "totals": {
+      "type": "object",
+      "description": "About all documents, also when a filter is set.",
+      "required": [
+        "selected",
+        "complete",
+        "partial",
+        "unsupported",
+        "failed",
+        "notStarted",
+        "otherFiles"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "selected": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "complete": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "partial": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unsupported": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "notStarted": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "otherFiles": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "documents": {
+      "type": "array",
+      "description": "The privacy summary of each inspected document, in the order of the batch report.",
+      "items": {
+        "$ref": "https://github.com/JSP-IT/document-privacy-studio/schemas/privacy-summary-v1.schema.json"
+      }
+    }
+  }
+}

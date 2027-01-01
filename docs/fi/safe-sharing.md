@@ -40,6 +40,8 @@ kopion. Sovellukset ovat erillisiä, ja voit käyttää kumpaakin myös yksin. M
 - Jos joku tarvitsee raportin, voit peittää siitä kohtia Local Redact Studiossa, koska HTML-, Markdown- ja JSON-raportit ovat
   tekstitiedostoja. Lisää nimet siellä omiksi hakuehdoiksi, sillä ilman niitä sovellus ehdottaa peitettäväksi vain
   sähköpostiosoitteita ja muita sellaisia tietoja.
+- Usean asiakirjan raportissa ovat tiedostojen nimet mutta eivät löydetyt arvot. Myös tiedoston nimi voi kertoa jotain
+  henkilöstä.
 - Jos jonkun tarvitsee vain tietää, että asiakirja on tarkistettu, anna hänelle tietosuojayhteenveto.
 
 ## Tietosuojayhteenveto
@@ -58,6 +60,9 @@ tarvitaan uudempi versio kuin 0.2.1.
 3. Katso tiedosto halutessasi läpi. Se on lyhyt tekstitiedosto.
 4. Tuo tiedosto Security Audit Toolkitin sivulla **Tuonnit**.
 5. Kirjoita sinne itse, mitä asiakirjaa yhteenveto koskee, jos sen voi kertoa. Yhteenveto ei kerro sitä.
+
+Usean asiakirjan yhteenveto on erilainen tiedosto, eikä Security Audit Toolkit tuo sitä. Avaa asiakirjat luettelosta yksi
+kerrallaan ja tallenna kunkin yhteenveto.
 
 Mitään ei lähetetä itsestään: sovellukset eivät ota yhteyttä toisiinsa, vaan siirrät tiedoston itse.
 

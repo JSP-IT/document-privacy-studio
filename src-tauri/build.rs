@@ -5,6 +5,11 @@ fn main() {
         "open_document",
         "current_report",
         "save_report",
+        "open_batch",
+        "cancel_batch",
+        "batch_report",
+        "open_batch_document",
+        "save_batch",
     ]);
     tauri_build::try_build(tauri_build::Attributes::new().app_manifest(manifest))
         .expect("failed to run tauri-build");

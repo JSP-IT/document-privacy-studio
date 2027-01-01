@@ -16,7 +16,11 @@ use std::sync::LazyLock;
 
 use serde::{Deserialize, Serialize};
 
-use crate::report::{Check, CheckStatus, Finding, Item, NotInspected, Report, ReportStatus};
+use crate::report::{
+    Check, CheckId, CheckStatus, Finding, Item, NotInspected, Reason, Report, ReportStatus,
+    never_inspected,
+};
+use crate::rules;
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -44,12 +48,54 @@ impl Language {
         }
     }
 
+    /// What ids are called, for showing a batch, which has only ids.
+    pub fn labels(self) -> Labels {
+        let fi = (self == Language::Fi).then_some(&*FINNISH);
+        let pick = |table: fn(&Finnish) -> &BTreeMap<&'static str, &'static str>,
+                    id: &'static str,
+                    english: &'static str| {
+            let text = fi.and_then(|f| table(f).get(id).copied());
+            (id, text.unwrap_or(english))
+        };
+        Labels {
+            checks: CheckId::ALL
+                .iter()
+                .map(|c| pick(|f| &f.checks, c.as_str(), c.label()))
+                .collect(),
+            rules: rules::ALL
+                .iter()
+                .map(|r| {
+                    let text = fi.and_then(|f| f.rules.get(r.id)).map(|t| t.title);
+                    (r.id, text.unwrap_or(r.title))
+                })
+                .collect(),
+            reasons: Reason::ALL
+                .iter()
+                .map(|r| pick(|f| &f.reasons, r.as_str(), r.text()))
+                .collect(),
+            not_inspected: never_inspected()
+                .iter()
+                .map(|n| pick(|f| &f.not_inspected, n.id, n.description))
+                .collect(),
+        }
+    }
+
     pub(crate) fn words(self) -> &'static Words {
         match self {
             Language::En => &ENGLISH,
             Language::Fi => &FINNISH.words,
         }
     }
+}
+
+/// The names of checks and rules and the texts of reasons and uninspected things, by id.
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Labels {
+    pub checks: BTreeMap<&'static str, &'static str>,
+    pub rules: BTreeMap<&'static str, &'static str>,
+    pub reasons: BTreeMap<&'static str, &'static str>,
+    pub not_inspected: BTreeMap<&'static str, &'static str>,
 }
 
 impl FromStr for Language {
@@ -91,6 +137,28 @@ pub(crate) struct Words {
     pub not_inspected: &'static str,
     pub report_status: ReportStatusWords,
     pub check_status: CheckStatusWords,
+    pub batch: BatchWords,
+}
+
+/// What a report of several documents says.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct BatchWords {
+    pub title: &'static str,
+    pub disclaimer: &'static str,
+    pub cancelled: &'static str,
+    /// Before the name of a check, when the report is not about all documents.
+    pub only: &'static str,
+    pub only_incomplete: &'static str,
+    pub selected: &'static str,
+    pub not_started: &'static str,
+    pub other_files: &'static str,
+    pub documents: &'static str,
+    pub file: &'static str,
+    pub nothing_found: &'static str,
+    pub nothing_to_show: &'static str,
+    pub by_rule: &'static str,
+    pub items: &'static str,
 }
 
 #[derive(Deserialize)]
@@ -163,6 +231,22 @@ static ENGLISH: Words = Words {
         partial: "Partly inspected",
         not_inspected: "Not inspected",
     },
+    batch: BatchWords {
+        title: "Privacy inspection of several documents",
+        disclaimer: "This report has the names of the files and the kinds and numbers of findings, but not the values that were found. It is not a guarantee that a document is anonymous or free of personal data: visible text, images and embedded files are not analysed. Review the documents themselves before sharing them.",
+        cancelled: "The inspection was cancelled before every document was inspected.",
+        only: "Only documents with findings in this check, or in which it did not run completely",
+        only_incomplete: "Only documents that were not inspected completely",
+        selected: "Documents chosen",
+        not_started: "Not started",
+        other_files: "Other files in the folders, not inspected",
+        documents: "Documents",
+        file: "File",
+        nothing_found: "Nothing found",
+        nothing_to_show: "No documents.",
+        by_rule: "Findings in all these documents",
+        items: "Items",
+    },
 };
 
 static FINNISH: LazyLock<Finnish> = LazyLock::new(|| {
@@ -179,6 +263,8 @@ struct Finnish {
     units: [&'static str; 3],
     /// By check id.
     checks: BTreeMap<&'static str, &'static str>,
+    /// Why a document of a batch was not inspected, by id.
+    reasons: BTreeMap<&'static str, &'static str>,
     /// By the id of the uninspected thing.
     not_inspected: BTreeMap<&'static str, &'static str>,
     /// By rule id.
