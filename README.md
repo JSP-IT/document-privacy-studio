@@ -43,7 +43,7 @@ with a command-line front end. MIT licensed.
 
 </details>
 
-The pictures are from version 0.2.0 on Linux, inspecting the synthetic demo documents in
+The pictures are from version 0.3.0 on Linux, inspecting the synthetic demo documents in
 [`examples/documents/`](examples/documents). The same pictures in Finnish are in
 [`docs/screenshots/fi/`](docs/screenshots/fi), and `scripts/screenshots.sh` takes them all again.
 

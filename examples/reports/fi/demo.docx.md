@@ -4,7 +4,7 @@
 - **Koko:** 10270 tavua
 - **SHA-256:** `fe7e2b0f7aa522c456910f147559cf85a292f140ac998152be44a97bcb6c1fc1`
 - **Tila:** Valmis: kaikki tarkistukset tehtiin
-- **Työkalu:** document-privacy-studio 0.2.0 (raportin muoto 1.0)
+- **Työkalu:** document-privacy-studio 0.3.0 (raportin muoto 1.0)
 
 > Tämä raportti luettelee ne metatiedot ja rakenteet, jotka Document Privacy Studio tunnistaa. Se ei takaa, että asiakirja on nimetön tai ettei siinä ole henkilötietoja: näkyvää tekstiä, kuvia ja upotettuja tiedostoja ei tutkita, ja tiedostomuodot muuttuvat. Käy itse asiakirja läpi, ennen kuin jaat sen.
 

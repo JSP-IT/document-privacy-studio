@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Takes the pictures of the README in both languages from a Linux package of the app and the demo documents.
-#   scripts/screenshots.sh document-privacy-studio-0.2.0-linux-x64.deb
+#   scripts/screenshots.sh document-privacy-studio-0.3.0-linux-x64.deb
 # Needs Docker. The app runs in a container without a network, on a screen of its own in memory. English goes to
 # docs/screenshots/ and Finnish to docs/screenshots/fi/.
 set -euo pipefail

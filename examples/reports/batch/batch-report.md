@@ -2,7 +2,7 @@
 
 - **Documents chosen:** 5
 - **Complete: every check ran:** 5
-- **Tool:** Document Privacy Studio 0.2.0
+- **Tool:** Document Privacy Studio 0.3.0
 
 > This report has the names of the files and the kinds and numbers of findings, but not the values that were found. It is not a guarantee that a document is anonymous or free of personal data: visible text, images and embedded files are not analysed. Review the documents themselves before sharing them.
 

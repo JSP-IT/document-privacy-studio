@@ -2,7 +2,7 @@
 
 - **Valittuja asiakirjoja:** 5
 - **Valmis: kaikki tarkistukset tehtiin:** 5
-- **Työkalu:** Document Privacy Studio 0.2.0
+- **Työkalu:** Document Privacy Studio 0.3.0
 
 > Tässä raportissa ovat tiedostojen nimet sekä havaintojen lajit ja määrät, mutta ei löydettyjä arvoja. Se ei takaa, että asiakirja on nimetön tai ettei siinä ole henkilötietoja: näkyvää tekstiä, kuvia ja upotettuja tiedostoja ei tutkita. Käy itse asiakirjat läpi, ennen kuin jaat ne.
 

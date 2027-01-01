@@ -4,7 +4,7 @@
 - **Size:** 25417 bytes
 - **SHA-256:** `76235e0fddf3f7d88f170f6945705ebcdc5f9ec951bcae9d07b14adf43ce7440`
 - **Status:** Complete: every check ran
-- **Tool:** document-privacy-studio 0.2.0 (report schema 1.0)
+- **Tool:** document-privacy-studio 0.3.0 (report schema 1.0)
 
 > This report lists metadata and structures that Document Privacy Studio recognises. It is not a guarantee that a document is anonymous or free of personal data: visible text, images and embedded files are not analysed, and formats change. Review the document itself before sharing it.
 
