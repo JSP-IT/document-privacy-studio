@@ -20,6 +20,8 @@ paths, hidden sheets and more) before you share it.
   what this version never looks at. Findings are explained neutrally, without severity scores.
 - **A summary you can hand over.** The [privacy summary](docs/finding-schema.md#privacy-summary) has the
   kinds and numbers of findings, and no name, value or file name from the document.
+- **One document or a whole folder.** Several documents are inspected one after another, each with its own
+  row in the result. A damaged or unsupported one does not stop the others.
 - **In English and Finnish.** The desktop app starts in the language of your system, and the HTML and
   Markdown reports can be saved in both languages.
 
@@ -98,6 +100,10 @@ Exported reports contain the metadata they describe (names, paths, property valu
 folder the document was in. Treat a report like the document it came from. The privacy summary has none
 of it: only which checks ran, and which rules found something and how many times. It does not prove
 that the document is free of personal data either.
+
+The report of several documents has the names of the files, and of the subfolders they are in, but no values
+that were found. A file name can tell something too. The privacy summary of several documents does not have
+the names.
 
 ## Images and logs
 
@@ -187,6 +193,17 @@ file name from the document. You can give it to
 [Security Audit Toolkit](https://github.com/JSP-IT/security-audit-toolkit) as evidence; see
 [Clean material before sharing](docs/safe-sharing.md#the-privacy-summary).
 
+#### Several documents
+
+Choose **Several…** or **Folder…**, or drop several files or a folder on the window. A folder is inspected with
+its subfolders; links in it are not followed, and files that are not documents are only counted. You see the
+progress, and **Cancel** stops after the document that is being inspected and shows what is ready.
+
+The result has one row for each document: whether it was inspected completely, partly or not at all and why, and
+how many findings each check has. Choose a file name to open its whole report; the document is then inspected
+again. **Show** limits the list to one check, or to documents that were not inspected completely. What you save
+with the export buttons is what the list shows. The privacy summary is always about all the documents.
+
 #### Language
 
 The app is in English and in Finnish. It starts in the first of these that your system prefers, or
@@ -204,13 +221,20 @@ document-privacy-inspect --format json examples/documents/demo.xlsx
 document-privacy-inspect --format html --output report.html demo.pptx  # never overwrites without --force
 document-privacy-inspect --language fi examples/documents/demo.odt     # a report in Finnish
 document-privacy-inspect --format summary --output privacy-summary.json demo.docx  # no names or values
+document-privacy-inspect contracts/                                    # every document of a folder
+document-privacy-inspect --only comments --format html --output report.html *.docx
 ```
 
 `--language` is for Markdown and HTML reports. Without it, and always in JSON, the report is in
 English. The messages of the tool itself are in English.
 
+Several documents, or a folder, make one batch report with a row for each document. `--batch` makes it even of
+one document, for scripts. `--only` shows the documents with findings in one check, and those in which that
+check did not run completely. The progress goes to standard error (`--quiet` hides it). Ctrl+C stops the batch,
+and then no report is written.
+
 Exit status: `0` inspected (complete or partial), `2` usage or output error, `3` unsupported
-format, `4` the file could not be inspected.
+format, `4` the file could not be inspected, `5` some documents of a batch were not inspected.
 
 ### Demo documents
 
@@ -218,7 +242,8 @@ format, `4` the file could not be inspected.
 (`demo.docx`, `demo.xlsx`, `demo.pptx`, `demo.odt`), and
 [`examples/reports/`](examples/reports) their reports in all three formats, with the Finnish ones in
 [`examples/reports/fi/`](examples/reports/fi) and the privacy summaries in
-[`examples/reports/summary/`](examples/reports/summary). They are generated in
+[`examples/reports/summary/`](examples/reports/summary). [`examples/reports/batch/`](examples/reports/batch) has
+the report and the summary of all four together. They are generated in
 code by [`crates/fixtures`](crates/fixtures/src/lib.rs); the people are historical figures used as
 obviously fictional sample data, and organisations and hosts use `example` names. The files are
 minimal packages built for the inspector, stored without compression; office applications may ask to repair some of them.
@@ -251,10 +276,10 @@ documented in [docs/finding-schema.md](docs/finding-schema.md). A shortened exam
 
 | Path | Contents |
 | --- | --- |
-| [`crates/core`](crates/core) | Inspection engine: bounded ZIP access (`archive.rs`), DTD-free bounded XML (`xml.rs`), format inspectors (`ooxml.rs`, `odf.rs`), rule catalogue (`rules.rs`), report model (`report.rs`), privacy summary (`summary.rs`), renderers (`render.rs`) and the Finnish report (`language.rs`, `texts/fi.json`). No UI dependency, no networking. |
+| [`crates/core`](crates/core) | Inspection engine: bounded ZIP access (`archive.rs`), DTD-free bounded XML (`xml.rs`), format inspectors (`ooxml.rs`, `odf.rs`), rule catalogue (`rules.rs`), report model (`report.rs`), privacy summary (`summary.rs`), several documents (`batch.rs`, `batch_report.rs`), renderers (`render.rs`) and the Finnish report (`language.rs`, `texts/fi.json`). No UI dependency, no networking. |
 | [`crates/cli`](crates/cli) | `document-privacy-inspect`. |
 | [`crates/fixtures`](crates/fixtures) | Synthetic documents for tests and demos. |
-| [`src-tauri`](src-tauri) | Tauri shell: three commands, Rust-side file dialogs, drag and drop, CSP and capabilities. |
+| [`src-tauri`](src-tauri) | Tauri shell: the app's commands, Rust-side file dialogs, drag and drop, CSP and capabilities. |
 | [`src`](src) | TypeScript UI (no framework), with its texts in `texts.ts`. |
 
 ## Development

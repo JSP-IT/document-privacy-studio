@@ -13,6 +13,8 @@
       </div>
       <div class="actions">
         <button id="open" type="button" class="primary" aria-keyshortcuts="Control+O" data-text="open"></button>
+        <button id="open-several" type="button" data-text="openSeveral"></button>
+        <button id="open-folder" type="button" data-text="openFolder"></button>
         <div class="export" role="group" aria-labelledby="export-label">
           <span id="export-label" class="export-label" data-text="exportReport"></span>
           <button type="button" data-export="html" disabled>HTML</button>
@@ -30,6 +32,11 @@
       </div>
     </header>
     <p id="summary-note" class="summary-note" data-text="summaryNote" hidden></p>
+    <div id="progress" class="progress" hidden>
+      <progress id="progress-bar" aria-labelledby="progress-text"></progress>
+      <span id="progress-text"></span>
+      <button id="cancel" type="button" data-text="cancel"></button>
+    </div>
     <p id="status" class="status" role="status" aria-live="polite"></p>
     <main>
       <section id="empty" class="drop-zone" aria-labelledby="empty-title">
@@ -37,6 +44,7 @@
         <p>
           <span data-text="dropBefore"></span> <strong data-text="open"></strong> <span data-text="dropAfter"></span>
         </p>
+        <p data-text="severalHint"></p>
         <p data-text="promise"></p>
       </section>
       <div id="content"></div>

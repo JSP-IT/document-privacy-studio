@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-save-batch"
+description = "Enables the save_batch command without any pre-configured scope."
+commands.allow = ["save_batch"]
+
+[[permission]]
+identifier = "deny-save-batch"
+description = "Denies the save_batch command without any pre-configured scope."
+commands.deny = ["save_batch"]

@@ -78,3 +78,25 @@ describe("privacy summary schema", () => {
     expect(validate(read("examples/reports/demo.docx.json"))).toBe(false);
   });
 });
+
+describe("batch schemas", () => {
+  const ajv = new Ajv2020({ allErrors: true, strict: true });
+  const read = (path: string): Record<string, unknown> =>
+    JSON.parse(readFileSync(new URL(path, root), "utf8")) as Record<string, unknown>;
+  ajv.addSchema(read("schemas/privacy-summary-v1.schema.json"));
+
+  it.each(["report", "summary"])("the example batch %s matches its schema", (kind) => {
+    const validate = ajv.compile(read(`schemas/batch-${kind}-v1.schema.json`));
+    const example = read(`examples/reports/batch/batch-${kind}.json`);
+    validate(example);
+    expect(validate.errors ?? []).toEqual([]);
+    const [first] = example["documents"] as object[];
+    expect(validate({ ...example, documents: [{ ...first, value: "text" }] })).toBe(false);
+  });
+
+  it("has the same summary of a document as the document alone", () => {
+    const { documents } = read("examples/reports/batch/batch-summary.json");
+    const names = ["demo.docx", "demo.odt", "demo.pptx", "demo.xlsx"];
+    expect(documents).toEqual(names.map((name) => read(`examples/reports/summary/${name}.json`)));
+  });
+});

@@ -14,6 +14,15 @@ All notable changes are documented here. The format follows
   command-line tool with `--format summary`. The format is version 1 of `document-privacy-summary`
   (`schemas/privacy-summary-v1.schema.json`), and Security Audit Toolkit can import it in a version after 0.2.1. The summary
   does not prove that a document is free of personal data. The reports have not changed.
+- Several documents at once. The command-line tool takes several files and folders, and the app has **Several…** and **Folder…**,
+  and several files or a folder can be dropped on it. Folders are inspected with their subfolders. Every document has its own
+  row, and one that is damaged, not supported or cannot be read does not stop the others. The progress is shown, and the batch
+  can be cancelled; what was inspected before that is kept in the app.
+- The result of a batch can be limited to one check (`--only`) and saved as HTML, Markdown or JSON, in English and Finnish. It
+  has the names of the files and the kinds and numbers of findings, but not the values that were found. The privacy summary of a
+  batch does not have even the names. The formats are `schemas/batch-report-v1.schema.json` and
+  `schemas/batch-summary-v1.schema.json`. The privacy summary of one document has not changed, and it is still the one that
+  Security Audit Toolkit imports.
 
 ## [0.2.0] - 2026-12-27
 

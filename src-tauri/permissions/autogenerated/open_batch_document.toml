@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-open-batch-document"
+description = "Enables the open_batch_document command without any pre-configured scope."
+commands.allow = ["open_batch_document"]
+
+[[permission]]
+identifier = "deny-open-batch-document"
+description = "Denies the open_batch_document command without any pre-configured scope."
+commands.deny = ["open_batch_document"]

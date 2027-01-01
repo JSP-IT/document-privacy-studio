@@ -28,13 +28,18 @@ Document Privacy Studio treats every document as untrusted input and as someone 
   reading stops one byte past a limit.
 - **No network access.** The inspection engine has no networking code. The desktop app has no
   HTTP, shell, file system or updater plugin; its Content-Security-Policy allows only the app's own
-  bundled files and the Tauri IPC channel. The webview cannot read or write files: it calls three
-  commands (`open_document`, `current_report`, `save_report`), and the file dialogs are shown from
-  Rust. External links in documents are shown as text, never opened or resolved. No telemetry.
+  bundled files and the Tauri IPC channel. The webview cannot read or write files: it calls only
+  the commands of the app (listed in `src-tauri/capabilities/main.json`), the file dialogs are shown from
+  Rust, and it names a document of a batch by its number, never by a path. External links in documents
+  are shown as text, never opened or resolved. No telemetry.
 - **No paths in reports.** Reports contain the file name, not the directory.
 - **Nothing from the document in a privacy summary.** It is a separate type that takes only ids, statuses
   and counts from the report, and every text in it is a constant of the program. The app suggests a file
   name that does not have the name of the document.
+- **A batch keeps no values.** Of each document only the name, the reason if it was not inspected and the
+  privacy summary are kept. Every document has the same limits as alone, a batch has at most 10,000
+  documents, links in folders are not followed, and a fault that one document brings out does not stop the
+  others. Cancelling takes effect between two documents.
 - **Untrusted values are neutralised.** Values from documents have control, bidirectional and
   invisible characters made visible as `[U+XXXX]` and are shortened. The UI sets them with
   `textContent` only (a lint rule forbids `innerHTML`); HTML reports escape every value, contain no
@@ -54,6 +59,7 @@ Document Privacy Studio treats every document as untrusted input and as someone 
 | XML events per part | 20,000,000 | Part fails (`partial`). |
 | Parts of one kind read (slides, comment parts, ...) | 5,000 | The rest are skipped with a note (`partial`). |
 | Listed details per finding | 50 | Counts stay complete; the list is marked as truncated. |
+| Documents in a batch | 10,000 | The batch is not started. |
 | Value length in reports | 300 characters | Shortened with `…`. |
 
 The limits are in [`crates/core/src/limits.rs`](crates/core/src/limits.rs) and covered by tests

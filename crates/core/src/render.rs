@@ -29,7 +29,7 @@ pub fn to_summary(report: &Report) -> String {
     pretty(&Summary::of(report))
 }
 
-fn pretty(value: &impl Serialize) -> String {
+pub(crate) fn pretty(value: &impl Serialize) -> String {
     let mut s =
         serde_json::to_string_pretty(value).unwrap_or_else(|e| format!("{{\"error\":\"{e}\"}}"));
     s.push('\n');
@@ -137,7 +137,7 @@ pub fn to_markdown(report: &Report, language: Language) -> String {
 }
 
 /// Escapes Markdown punctuation so values render literally.
-fn md(s: &str) -> String {
+pub(crate) fn md(s: &str) -> String {
     let mut out = String::with_capacity(s.len());
     for ch in s.chars() {
         match ch {
@@ -293,21 +293,29 @@ pub fn to_html(report: &Report, language: Language) -> String {
     }
     body.push_str("</ul>\n");
 
+    page(
+        language,
+        &format!("{}: {}", w.report_title, d.file_name),
+        &body,
+    )
+}
+
+/// A whole HTML page with the styles of a report. `title` is text, `body` is HTML.
+pub(crate) fn page(language: Language, title: &str, body: &str) -> String {
     format!(
         "<!DOCTYPE html>\n<html lang=\"{}\">\n<head>\n<meta charset=\"utf-8\">\n\
 <meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'\">\n\
 <meta name=\"referrer\" content=\"no-referrer\">\n\
 <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\
-<title>{}: {}</title>\n<style>\n{}</style>\n</head>\n<body>\n<main>\n{}</main>\n</body>\n</html>\n",
+<title>{}</title>\n<style>\n{}</style>\n</head>\n<body>\n<main>\n{}</main>\n</body>\n</html>\n",
         language.code(),
-        esc(w.report_title),
-        esc(&d.file_name),
+        esc(title),
         STYLE,
         body
     )
 }
 
-fn status_class(status: ReportStatus) -> &'static str {
+pub(crate) fn status_class(status: ReportStatus) -> &'static str {
     match status {
         ReportStatus::Complete => "complete",
         ReportStatus::Partial => "partial",
@@ -329,7 +337,7 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
 ";
 
 /// Escapes text for HTML element content and attribute values.
-fn esc(s: &str) -> String {
+pub(crate) fn esc(s: &str) -> String {
     let mut out = String::with_capacity(s.len());
     for ch in s.chars() {
         match ch {

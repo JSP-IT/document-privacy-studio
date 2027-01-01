@@ -40,6 +40,8 @@ pub fn failure(en: &str, fi: &str, error: impl Display) -> Message {
 
 pub struct DialogTexts {
     pub open_title: &'static str,
+    pub open_several_title: &'static str,
+    pub open_folder_title: &'static str,
     pub documents: &'static str,
     pub all_files: &'static str,
     pub save_title: &'static str,
@@ -54,6 +56,8 @@ pub fn dialog_texts(language: Language) -> &'static DialogTexts {
     match language {
         Language::En => &DialogTexts {
             open_title: "Open a document to inspect",
+            open_several_title: "Choose the documents to inspect",
+            open_folder_title: "Choose a folder; the documents in its subfolders are inspected too",
             documents: "Office and OpenDocument files",
             all_files: "All files",
             save_title: "Save inspection report",
@@ -65,6 +69,8 @@ pub fn dialog_texts(language: Language) -> &'static DialogTexts {
         },
         Language::Fi => &DialogTexts {
             open_title: "Avaa tarkistettava asiakirja",
+            open_several_title: "Valitse tarkistettavat asiakirjat",
+            open_folder_title: "Valitse kansio. Myös alikansioiden asiakirjat tarkistetaan",
             documents: "Office- ja OpenDocument-tiedostot",
             all_files: "Kaikki tiedostot",
             save_title: "Tallenna tarkistusraportti",

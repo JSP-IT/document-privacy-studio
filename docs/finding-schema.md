@@ -214,3 +214,52 @@ New rule ids and new ids in `notInspected` can come without a new version, and r
 they do not know. Any other change is a new version with a new schema file.
 
 A summary without findings does not prove that a document is free of personal data.
+
+## Several documents
+
+Inspecting several files or a folder gives a batch. It has two JSON formats, and examples of both are in
+[`examples/reports/batch/`](../examples/reports/batch).
+
+### Batch report
+
+[`schemas/batch-report-v1.schema.json`](../schemas/batch-report-v1.schema.json). It names the files and has the
+kinds and numbers of findings. It never has a value that was found, a part name or the detail of an error,
+because those can come from the document. The HTML and Markdown forms have the same content.
+
+| Property | Type | Meaning |
+| --- | --- | --- |
+| `format`, `version` | | `"document-privacy-batch-report"`, `1`. |
+| `tool` | object | As in the privacy summary. |
+| `cancelled` | boolean | True if the batch was stopped before every document was inspected. |
+| `totals` | object | `selected`, `complete`, `partial`, `unsupported`, `failed`, `notStarted` and `otherFiles` (files in the folders that are not documents, and links). Always about all documents. |
+| `filter` | string, optional | The id of a check, or `incomplete`, if the report does not show every document. |
+| `documents` | array | `number` (the place among the chosen documents), `fileName`, `format`, `status`, `reason` if nothing was inspected, `checks` and `findings` as in the privacy summary. |
+| `findings` | array | What a rule found in all the shown documents: `rule`, `check`, `documents` and `count`. |
+| `notInspected` | array | As in the privacy summary. |
+
+`fileName` is the name of a file that was chosen, or the path inside a chosen folder, such as
+`offers/a.docx`. It never tells where the chosen file or folder is.
+
+With a check as the filter, a document is shown if the check found something in it **or did not run
+completely**, because it may then have findings. Only that check is in its `checks` and `findings`.
+
+| `reason` | Meaning |
+| --- | --- |
+| `unreadable` | The file or folder could not be opened or read. |
+| `too_large` | The file is larger than the limit. |
+| `legacy_or_encrypted` | A legacy binary Office file or a password-protected Office document. |
+| `unsupported_type` | The type of the file is not supported. |
+| `damaged` | The file is damaged, or over a limit of the inspection. |
+| `stopped` | The inspection of this file stopped because of a fault in the application. |
+
+The report of the document alone has the exact reason in `status_detail`.
+
+### Batch summary
+
+[`schemas/batch-summary-v1.schema.json`](../schemas/batch-summary-v1.schema.json). It has no file names either:
+`format` (`"document-privacy-batch-summary"`), `version` (`1`), `tool`, `cancelled`, `totals`, and `documents`,
+where each item is exactly the [privacy summary](#privacy-summary) that the document gets alone. They are in the
+order of the numbers of the batch report.
+
+This is another format than `document-privacy-summary`, which has not changed. Security Audit Toolkit imports
+the summary of one document, not the batch summary.

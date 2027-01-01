@@ -13,6 +13,8 @@
 //! ```
 
 pub mod archive;
+pub mod batch;
+pub mod batch_report;
 mod inspect;
 mod language;
 pub mod limits;
@@ -25,8 +27,9 @@ pub mod summary;
 pub mod text;
 pub mod xml;
 
+pub use batch::Batch;
 pub use inspect::{inspect_bytes, inspect_path};
-pub use language::Language;
+pub use language::{Labels, Language};
 pub use limits::Limits;
 pub use report::Report;
 pub use summary::Summary;

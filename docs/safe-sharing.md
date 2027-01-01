@@ -36,6 +36,8 @@ copy. They are separate applications, and you can use either one alone. Both wor
 - A report contains the names, addresses and paths that it found. Do not send it along with the cleaned document.
 - If somebody needs the report, you can redact it in Local Redact Studio, because the HTML, Markdown and JSON reports are plain
   text. Add the names as patterns there, because only email addresses and the like are proposed without them.
+- The report of several documents has the names of the files but not the values that were found. A file name can tell about a
+  person too.
 - If somebody only needs to know that the document was inspected, give them the privacy summary.
 
 ## The privacy summary
@@ -54,6 +56,9 @@ a version after 0.2.1.
 3. Look at the file if you want to be sure: it is short, and plain text.
 4. Import the file on the **Imports** page of Security Audit Toolkit.
 5. Write there yourself which document it is about, if that can be told. The summary does not say it.
+
+The summary of several documents is another kind of file, and Security Audit Toolkit does not import it. Open the documents one
+at a time from the list and save the summary of each.
 
 Nothing is sent by itself: the applications do not connect to each other, and you move the file.
 

@@ -30,6 +30,22 @@
       "inspected": "Tarkistettu",
       "partial": "Osittain tarkistettu",
       "not_inspected": "Ei tarkistettu"
+    },
+    "batch": {
+      "title": "Usean asiakirjan tarkistusraportti",
+      "disclaimer": "Tässä raportissa ovat tiedostojen nimet sekä havaintojen lajit ja määrät, mutta ei löydettyjä arvoja. Se ei takaa, että asiakirja on nimetön tai ettei siinä ole henkilötietoja: näkyvää tekstiä, kuvia ja upotettuja tiedostoja ei tutkita. Käy itse asiakirjat läpi, ennen kuin jaat ne.",
+      "cancelled": "Tarkistus keskeytettiin, ennen kuin kaikki asiakirjat oli tarkistettu.",
+      "only": "Vain asiakirjat, joissa on havaintoja tästä tarkistuksesta tai joissa se jäi kesken",
+      "only_incomplete": "Vain asiakirjat, joita ei tarkistettu kokonaan",
+      "selected": "Valittuja asiakirjoja",
+      "not_started": "Aloittamatta",
+      "other_files": "Muita tiedostoja kansioissa, ei tarkistettu",
+      "documents": "Asiakirjat",
+      "file": "Tiedosto",
+      "nothing_found": "Ei havaintoja",
+      "nothing_to_show": "Ei asiakirjoja.",
+      "by_rule": "Havainnot kaikissa näissä asiakirjoissa",
+      "items": "Kohtia"
     }
   },
   "units": [
@@ -47,6 +63,14 @@
     "macros": "Makrot ja komentosarjat",
     "hidden_content": "Piilotettu ja helposti huomaamatta jäävä sisältö",
     "archive": "Tiedostopaketin rakenne"
+  },
+  "reasons": {
+    "unreadable": "Tiedostoa tai kansiota ei voitu avata tai lukea.",
+    "too_large": "Tiedosto on suurempi kuin suurin sallittu koko.",
+    "legacy_or_encrypted": "Vanhanmuotoinen Office-tiedosto (.doc, .xls, .ppt) tai salasanalla suojattu Office-asiakirja.",
+    "unsupported_type": "Tätä tiedostotyyppiä ei tueta.",
+    "damaged": "Tiedosto on vioittunut tai ylittää tarkistuksen rajan.",
+    "stopped": "Tämän tiedoston tarkistus keskeytyi odottamatta."
   },
   "not_inspected": {
     "body_text": "Näkyvästä tekstistä ei etsitä nimiä, sähköpostiosoitteita, numeroita eikä muita henkilötietoja.",

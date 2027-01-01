@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy inspection of several documents</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;margin:0;color:#1b1f24;background:#fff}
+main{max-width:52rem;margin:0 auto;padding:1.5rem}
+h1{font-size:1.5rem;overflow-wrap:anywhere}h2{font-size:1.2rem;margin-top:2rem;border-bottom:1px solid #d0d7de}h3{font-size:1rem;margin:0 0 .25rem}
+dl.meta{display:grid;grid-template-columns:max-content 1fr;gap:.25rem 1rem}dt{font-weight:600}dd{margin:0;overflow-wrap:anywhere}
+.disclaimer{background:#f6f8fa;border-left:4px solid #57606a;padding:.75rem 1rem}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.3rem .5rem;border-bottom:1px solid #d0d7de}
+article{border:1px solid #d0d7de;border-radius:6px;padding:.75rem 1rem;margin:.75rem 0}
+.value span,li span{font-weight:600}.rule,.note{color:#57606a;font-size:.9rem}li,p{overflow-wrap:anywhere}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+@media (prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}.disclaimer{background:#161b22;border-color:#8b949e}h2,th,td,article{border-color:#30363d}.rule,.note{color:#8b949e}}
+</style>
+</head>
+<body>
+<main>
+<h1>Privacy inspection of several documents</h1>
+<dl class="meta">
+<dt>Documents chosen</dt><dd>4</dd>
+<dt>Complete: every check ran</dt><dd>4</dd>
+<dt>Tool</dt><dd>Document Privacy Studio 0.2.0</dd>
+</dl>
+<p class="disclaimer">This report has the names of the files and the kinds and numbers of findings, but not the values that were found. It is not a guarantee that a document is anonymous or free of personal data: visible text, images and embedded files are not analysed. Review the documents themselves before sharing them.</p>
+<h2>Documents</h2>
+<table>
+<thead><tr><th scope="col">#</th><th scope="col">File</th><th scope="col">Format</th><th scope="col">Status</th><th scope="col">Findings</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>demo.docx</td><td>DOCX</td><td class="status-complete">Complete: every check ran</td><td>People and identities: 5; Document properties: 8; Comments: 1; Tracked changes: 2; External references: 3; Hidden and easily overlooked content: 2</td></tr>
+<tr><td>2</td><td>demo.odt</td><td>ODT</td><td class="status-complete">Complete: every check ran</td><td>People and identities: 3; Document properties: 6; Comments: 1; Tracked changes: 2; External references: 4; Hidden and easily overlooked content: 2</td></tr>
+<tr><td>3</td><td>demo.pptx</td><td>PPTX</td><td class="status-complete">Complete: every check ran</td><td>People and identities: 4; Document properties: 5; Comments: 1; External references: 2; Embedded objects: 1; Hidden and easily overlooked content: 2</td></tr>
+<tr><td>4</td><td>demo.xlsx</td><td>XLSX</td><td class="status-complete">Complete: every check ran</td><td>People and identities: 3; Document properties: 4; Comments: 1; External references: 2; Hidden and easily overlooked content: 1</td></tr>
+</tbody>
+</table>
+<h2>Findings in all these documents</h2>
+<table>
+<thead><tr><th scope="col">Rule</th><th scope="col">Documents</th><th scope="col">Items</th></tr></thead>
+<tbody>
+<tr><td>Last modified by (<code>odf.meta.creator</code>)</td><td>1</td><td>1</td></tr>
+<tr><td>Initial creator (<code>odf.meta.initial_creator</code>)</td><td>1</td><td>1</td></tr>
+<tr><td>Printed by (<code>odf.meta.printed_by</code>)</td><td>1</td><td>1</td></tr>
+<tr><td>Company or organisation (<code>ooxml.app.company</code>)</td><td>3</td><td>3</td></tr>
+<tr><td>Manager (<code>ooxml.app.manager</code>)</td><td>1</td><td>1</td></tr>
+<tr><td>Author (<code>ooxml.core.creator</code>)</td><td>3</td><td>3</td></tr>
+<tr><td>Last modified by (<code>ooxml.core.last_modified_by</code>)</td><td>3</td><td>3</td></tr>
+<tr><td>People list (<code>ooxml.people.list</code>)</td><td>2</td><td>4</td></tr>
+<tr><td>Creation, modification and print dates (<code>odf.meta.dates</code>)</td><td>1</td><td>3</td></tr>
+<tr><td>Title, subject and other descriptive metadata (<code>odf.meta.descriptive</code>)</td><td>1</td><td>3</td></tr>
+<tr><td>Editing cycles and duration (<code>odf.meta.editing_statistics</code>)</td><td>1</td><td>2</td></tr>
+<tr><td>Application and version (<code>odf.meta.generator</code>)</td><td>1</td><td>1</td></tr>
+<tr><td>Custom properties (<code>odf.meta.user_defined</code>)</td><td>1</td><td>1</td></tr>
+<tr><td>Printer name (<code>odf.settings.printer_name</code>)</td><td>1</td><td>1</td></tr>
+<tr><td>Application and version (<code>ooxml.app.application</code>)</td><td>3</td><td>3</td></tr>
+<tr><td>Template name (<code>ooxml.app.template</code>)</td><td>1</td><td>1</td></tr>
+<tr><td>Total editing time (<code>ooxml.app.total_editing_time</code>)</td><td>2</td><td>2</td></tr>
+<tr><td>Creation, modification and print dates (<code>ooxml.core.dates</code>)</td><td>3</td><td>7</td></tr>
+<tr><td>Title, subject and other descriptive properties (<code>ooxml.core.descriptive</code>)</td><td>3</td><td>9</td></tr>
+<tr><td>Revision number (<code>ooxml.core.revision</code>)</td><td>3</td><td>3</td></tr>
+<tr><td>Custom properties (<code>ooxml.custom.properties</code>)</td><td>1</td><td>2</td></tr>
+<tr><td>Revision save identifiers (<code>ooxml.docx.revision_save_ids</code>)</td><td>1</td><td>3</td></tr>
+<tr><td>Comments (<code>odf.annotations</code>)</td><td>1</td><td>2</td></tr>
+<tr><td>Comments (<code>ooxml.comments</code>)</td><td>3</td><td>7</td></tr>
+<tr><td>Change recording is switched on (<code>odf.settings.record_changes</code>)</td><td>1</td><td>1</td></tr>
+<tr><td>Tracked changes (<code>odf.tracked_changes</code>)</td><td>1</td><td>2</td></tr>
+<tr><td>Change tracking is switched on (<code>ooxml.docx.track_changes_on</code>)</td><td>1</td><td>1</td></tr>
+<tr><td>Tracked changes (<code>ooxml.docx.tracked_changes</code>)</td><td>1</td><td>3</td></tr>
+<tr><td>External resources (<code>odf.links.external_resources</code>)</td><td>1</td><td>1</td></tr>
+<tr><td>Local or network file paths (<code>odf.links.file_paths</code>)</td><td>1</td><td>2</td></tr>
+<tr><td>Hyperlinks (<code>odf.links.hyperlinks</code>)</td><td>1</td><td>1</td></tr>
+<tr><td>Template reference (<code>odf.meta.template</code>)</td><td>1</td><td>1</td></tr>
+<tr><td>External resources (<code>ooxml.rels.external_resources</code>)</td><td>3</td><td>3</td></tr>
+<tr><td>Local or network file paths (<code>ooxml.rels.file_paths</code>)</td><td>3</td><td>3</td></tr>
+<tr><td>Hyperlinks (<code>ooxml.rels.hyperlinks</code>)</td><td>1</td><td>1</td></tr>
+<tr><td>Embedded objects and files (<code>ooxml.embedded.objects</code>)</td><td>1</td><td>1</td></tr>
+<tr><td>Hidden text, paragraphs and sections (<code>odf.hidden.text</code>)</td><td>1</td><td>1</td></tr>
+<tr><td>Thumbnail image (<code>odf.thumbnail</code>)</td><td>1</td><td>1</td></tr>
+<tr><td>Hidden text (<code>ooxml.docx.hidden_text</code>)</td><td>1</td><td>1</td></tr>
+<tr><td>Hidden slides (<code>ooxml.pptx.hidden_slides</code>)</td><td>1</td><td>1</td></tr>
+<tr><td>Speaker notes (<code>ooxml.pptx.speaker_notes</code>)</td><td>1</td><td>1</td></tr>
+<tr><td>Thumbnail image (<code>ooxml.thumbnail</code>)</td><td>1</td><td>1</td></tr>
+<tr><td>Hidden worksheets (<code>ooxml.xlsx.hidden_sheets</code>)</td><td>1</td><td>2</td></tr>
+</tbody>
+</table>
+<h2>Not inspected by this version</h2>
+<ul>
+<li>The visible text is not searched for names, e-mail addresses, numbers or other personal data.</li>
+<li>Images inside the document are not opened, so their own metadata (EXIF, GPS location, camera details, editing history) is not inspected.</li>
+<li>Embedded objects and attached files are listed but never opened, executed or parsed; their own metadata is not inspected.</li>
+<li>Macro projects and scripts are detected by presence only; their code is never read, run or analysed.</li>
+<li>Binary parts (printer settings, legacy binary data, fonts) are listed at most; their contents are not decoded.</li>
+<li>Password-protected documents cannot be inspected without the password, which this tool never asks for.</li>
+<li>Cached values (for example spreadsheet values copied from linked workbooks or pivot caches) are not examined.</li>
+</ul>
+</main>
+</body>
+</html>

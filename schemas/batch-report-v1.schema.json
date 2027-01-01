@@ -1,0 +1,260 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/JSP-IT/document-privacy-studio/schemas/batch-report-v1.schema.json",
+  "title": "Document Privacy Studio batch report",
+  "description": "Version 1. Several documents with their file names and the kinds and numbers of findings, without the values found; see docs/finding-schema.md.",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "tool",
+    "cancelled",
+    "totals",
+    "documents",
+    "findings",
+    "notInspected"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "document-privacy-batch-report"
+    },
+    "version": {
+      "const": 1
+    },
+    "tool": {
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "const": "Document Privacy Studio"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$"
+        }
+      }
+    },
+    "cancelled": {
+      "type": "boolean"
+    },
+    "totals": {
+      "type": "object",
+      "description": "About all documents, also when a filter is set.",
+      "required": [
+        "selected",
+        "complete",
+        "partial",
+        "unsupported",
+        "failed",
+        "notStarted",
+        "otherFiles"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "selected": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "complete": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "partial": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unsupported": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "notStarted": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "otherFiles": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "filter": {
+      "description": "Set when documents and findings are not about every document.",
+      "enum": [
+        "people",
+        "properties",
+        "comments",
+        "tracked_changes",
+        "external_references",
+        "embedded_objects",
+        "macros",
+        "hidden_content",
+        "archive",
+        "incomplete"
+      ]
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "number",
+          "fileName",
+          "format",
+          "status",
+          "checks",
+          "findings"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "fileName": {
+            "type": "string",
+            "description": "The file name, or the path inside the chosen folder."
+          },
+          "format": {
+            "enum": [
+              "docx",
+              "xlsx",
+              "pptx",
+              "odt",
+              "unsupported",
+              "unknown"
+            ]
+          },
+          "status": {
+            "enum": [
+              "complete",
+              "partial",
+              "unsupported",
+              "failed"
+            ]
+          },
+          "reason": {
+            "description": "Why nothing was inspected.",
+            "enum": [
+              "unreadable",
+              "too_large",
+              "legacy_or_encrypted",
+              "unsupported_type",
+              "damaged",
+              "stopped"
+            ]
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "check",
+                "status"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "check": {
+                  "$ref": "#/$defs/checkId"
+                },
+                "status": {
+                  "enum": [
+                    "inspected",
+                    "partial",
+                    "not_inspected"
+                  ]
+                }
+              }
+            }
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "rule",
+                "check",
+                "count"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "rule": {
+                  "type": "string",
+                  "pattern": "^(ooxml|odf|archive)(\\.[a-z0-9_]+)+$"
+                },
+                "check": {
+                  "$ref": "#/$defs/checkId"
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "description": "The findings of the documents by rule.",
+      "items": {
+        "type": "object",
+        "required": [
+          "rule",
+          "check",
+          "documents",
+          "count"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "rule": {
+            "type": "string",
+            "pattern": "^(ooxml|odf|archive)(\\.[a-z0-9_]+)+$"
+          },
+          "check": {
+            "$ref": "#/$defs/checkId"
+          },
+          "documents": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "notInspected": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      }
+    }
+  },
+  "$defs": {
+    "checkId": {
+      "enum": [
+        "people",
+        "properties",
+        "comments",
+        "tracked_changes",
+        "external_references",
+        "embedded_objects",
+        "macros",
+        "hidden_content",
+        "archive"
+      ]
+    }
+  }
+}
