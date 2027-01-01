@@ -64,6 +64,7 @@ pub enum Format {
     Xlsx,
     Pptx,
     Odt,
+    Pdf,
     /// Recognised but not supported (legacy binary Office, other OpenDocument types, ...).
     Unsupported,
     /// Not recognised.
@@ -79,7 +80,7 @@ pub enum ReportStatus {
     Partial,
     /// The file is not a supported format; nothing was inspected.
     Unsupported,
-    /// The file could not be read as an archive (malformed, or over a limit).
+    /// The file could not be read (malformed, or over a limit).
     Failed,
 }
 
@@ -121,7 +122,7 @@ impl Reason {
             Reason::Unreadable => "The file or folder could not be opened or read.",
             Reason::TooLarge => "The file is larger than the limit.",
             Reason::LegacyOrEncrypted => {
-                "A legacy Office file (.doc, .xls, .ppt) or a password-protected Office document."
+                "A legacy Office file (.doc, .xls, .ppt), or an encrypted or password-protected document."
             }
             Reason::UnsupportedType => "This type of file is not supported.",
             Reason::Damaged => "The file is damaged, or over a limit of the inspection.",
@@ -248,6 +249,24 @@ pub struct Item {
 pub struct NotInspected {
     pub id: &'static str,
     pub description: &'static str,
+}
+
+/// What the report of a PDF lists in addition to [`never_inspected`].
+pub fn never_inspected_in_pdf() -> Vec<NotInspected> {
+    vec![
+        NotInspected {
+            id: "pdf_pictures",
+            description: "Pages that are pictures, such as scanned papers, are not read: there is no text recognition (OCR).",
+        },
+        NotInspected {
+            id: "pdf_covered_text",
+            description: "Text that is under a box or a picture, or that has the colour of its background, is not looked for. It can usually still be copied from the PDF.",
+        },
+        NotInspected {
+            id: "pdf_other_contents",
+            description: "Earlier versions of a PDF, layers, bookmarks, alternative texts of pictures, signatures and XFA forms are at most counted or named. What is in them is not read, and signatures are not validated.",
+        },
+    ]
 }
 
 /// What every report lists as not inspected by this version.

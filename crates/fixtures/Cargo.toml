@@ -1,6 +1,6 @@
 [package]
 name = "document-privacy-fixtures"
-description = "Synthetic DOCX, XLSX, PPTX and ODT documents with known metadata, for tests and demos"
+description = "Synthetic DOCX, XLSX, PPTX, ODT and PDF documents with known metadata, for tests and demos"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -9,6 +9,7 @@ repository.workspace = true
 publish = false
 
 [dependencies]
+flate2.workspace = true
 zip.workspace = true
 
 [[bin]]

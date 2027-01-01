@@ -33,6 +33,9 @@ fn check_file(path: PathBuf, expected: &[u8]) {
 /// packages, such as a workbook inside a presentation, are expanded the same
 /// way.
 fn entries(bytes: &[u8]) -> Vec<(String, Vec<u8>)> {
+    if bytes.starts_with(b"%PDF") {
+        return vec![("PDF".to_owned(), bytes.to_vec())];
+    }
     let mut zip = zip::ZipArchive::new(std::io::Cursor::new(bytes)).expect("valid zip");
     let mut out = Vec::new();
     for i in 0..zip.len() {

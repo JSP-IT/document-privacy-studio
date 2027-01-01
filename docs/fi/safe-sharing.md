@@ -2,15 +2,16 @@
 
 [In English](../safe-sharing.md)
 
-Document Privacy Studio näyttää, mitä toimistoasiakirja paljastaa näkyvän sisältönsä lisäksi. Se ei muuta mitään.
+Document Privacy Studio näyttää, mitä toimistoasiakirja tai PDF-tiedosto paljastaa näkyvän sisältönsä lisäksi. Se ei muuta mitään.
 [Local Redact Studio](https://github.com/JSP-IT/local-redact-studio) peittää alueita kuvista ja kohtia tekstistä ja tallentaa
 kopion. Sovellukset ovat erillisiä, ja voit käyttää kumpaakin myös yksin. Molemmat toimivat vain omalla tietokoneellasi.
 
 | Aineisto | Sovellus |
 | --- | --- |
 | Word-, Excel- ja PowerPoint-tiedostot sekä OpenDocument-tekstit | Document Privacy Studio |
+| PDF-tiedostot | Document Privacy Studio, vain tarkistus |
 | PNG- ja JPEG-kuvat, lokit ja muut tekstitiedostot | Local Redact Studio |
-| PDF-tiedostot, myös skannatut, sekä äänitteet ja videot | Ei kumpikaan |
+| Skannattujen sivujen teksti, äänitteet ja videot | Ei kumpikaan |
 
 ## Tässä järjestyksessä
 
@@ -28,8 +29,9 @@ kopion. Sovellukset ovat erillisiä, ja voit käyttää kumpaakin myös yksin. M
 
 - Ne eivät löydä nimiä, asiakasnumeroita eivätkä muita henkilötietoja asiakirjan näkyvästä tekstistä.
 - Ne eivät lue kuvissa olevaa tekstiä eivätkä asiakirjan sisällä olevien kuvien metatietoja.
-- Ne eivät avaa PDF-tiedostoja. Jos teet PDF-tiedoston, tee se siistitystä asiakirjasta ja katso sen ominaisuudet
-  PDF-lukijassa.
+- Ne eivät poista eivätkä peitä mitään PDF-tiedostosta. Tee PDF uudelleen siistitystä asiakirjasta ja tarkista uusi tiedosto.
+- Ne eivät huomaa tekstiä, joka on PDF-tiedostossa mustan laatikon alla. Tekstin voi yleensä yhä kopioida tiedostosta. Kokeile
+  valita ja kopioida se PDF-lukijassa.
 - Ne eivät avaa linkkejä, upotettuja tiedostoja eivätkä makroja. Ne eivät ota yhteyttä mihinkään, eivät myöskään toisiinsa.
   Siirrät tiedostot itse.
 - Ne eivät lupaa, että tulos on nimetön. Jos havaintoja ei ole, vain tunnetut paikat olivat tyhjiä.

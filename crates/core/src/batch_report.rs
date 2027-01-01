@@ -9,7 +9,9 @@ use serde::Serialize;
 use crate::batch::{Batch, BatchDocument, Filter, RuleTotal, Totals, by_rule};
 use crate::language::{Labels, Language, Words};
 use crate::render::{esc, md, page, pretty, status_class};
-use crate::report::{CheckStatus, Format, Reason, ReportStatus, Tool, never_inspected};
+use crate::report::{
+    CheckStatus, Format, Reason, ReportStatus, Tool, never_inspected, never_inspected_in_pdf,
+};
 use crate::summary::{Summary, SummaryCheck, SummaryFinding, tool};
 
 /// Name of the format of a batch report.
@@ -78,6 +80,13 @@ struct BatchSummary<'a> {
 impl Batch {
     pub fn report(&self, filter: Filter) -> BatchReport {
         let documents = self.documents(filter);
+        let mut not_inspected = never_inspected();
+        if documents
+            .iter()
+            .any(|d| d.summary.document.format == Format::Pdf)
+        {
+            not_inspected.extend(never_inspected_in_pdf());
+        }
         BatchReport {
             format: BATCH_REPORT_FORMAT,
             version: BATCH_VERSION,
@@ -87,7 +96,7 @@ impl Batch {
             filter: filter.as_str(),
             findings: by_rule(&documents),
             documents: documents.into_iter().map(DocumentRow::from).collect(),
-            not_inspected: never_inspected().iter().map(|n| n.id).collect(),
+            not_inspected: not_inspected.iter().map(|n| n.id).collect(),
         }
     }
 
@@ -280,6 +289,7 @@ fn format_name(format: Format) -> &'static str {
         Format::Xlsx => "XLSX",
         Format::Pptx => "PPTX",
         Format::Odt => "ODT",
+        Format::Pdf => "PDF",
         Format::Unsupported | Format::Unknown => "–",
     }
 }

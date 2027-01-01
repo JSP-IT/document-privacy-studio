@@ -1,7 +1,7 @@
-//! Read-only inspection of privacy-relevant metadata in office documents.
+//! Read-only inspection of privacy-relevant metadata in office documents and PDF files.
 //!
 //! Supported: DOCX, XLSX and PPTX (including template and macro-enabled
-//! variants) and ODT. The inspector never writes to the input, never extracts
+//! variants), ODT and PDF. The inspector never writes to the input, never extracts
 //! files to disk, never executes or parses macros, scripts or embedded objects,
 //! and does no network access. See `SECURITY.md` for the limits it enforces.
 //!
@@ -20,6 +20,8 @@ mod language;
 pub mod limits;
 mod odf;
 mod ooxml;
+mod pdf;
+mod pdf_file;
 pub mod render;
 pub mod report;
 pub mod rules;

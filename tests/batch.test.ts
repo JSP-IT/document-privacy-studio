@@ -28,7 +28,7 @@ const failed = {
 const report: BatchReport = {
   ...example,
   cancelled: true,
-  totals: { ...example.totals, selected: 6, failed: 1, notStarted: 1 },
+  totals: { ...example.totals, selected: 7, failed: 1, notStarted: 1 },
   documents: [first, failed, ...others.map((d) => ({ ...d, number: d.number + 1 }))],
 };
 const finnish: Labels = {
@@ -98,8 +98,8 @@ describe("several documents", () => {
     find("#open-folder").click();
     await settle();
     expect(api.openBatch).toHaveBeenCalledWith(true, "en");
-    expect(text("#status")).toBe("Inspected 4 of 6 documents, completely or partly.");
-    expect(rows().length).toBe(5);
+    expect(text("#status")).toBe("Inspected 5 of 7 documents, completely or partly.");
+    expect(rows().length).toBe(6);
     expect(rows()[0]).toContain("Comments: 1");
     expect(rows()[1]).toContain("The file is damaged.");
     // A name is text, never markup.
@@ -169,7 +169,7 @@ describe("several documents", () => {
     choose("#language", "fi");
     expect(text("#back")).toBe("Takaisin luetteloon");
     find("#back").click();
-    expect(rows().length).toBe(5);
+    expect(rows().length).toBe(6);
     expect(document.activeElement?.getAttribute("data-number")).toBe("1");
     expect(rows()[1]).toContain("Tiedosto on vioittunut");
     expect(text("#content")).toContain("Useita asiakirjoja");

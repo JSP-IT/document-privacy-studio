@@ -1,6 +1,6 @@
 [package]
 name = "document-privacy-core"
-description = "Read-only inspection of privacy-relevant metadata in DOCX, XLSX, PPTX and ODT files"
+description = "Read-only inspection of privacy-relevant metadata in DOCX, XLSX, PPTX, ODT and PDF files"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -9,6 +9,7 @@ repository.workspace = true
 publish = false
 
 [dependencies]
+flate2.workspace = true
 quick-xml.workspace = true
 serde.workspace = true
 serde_json.workspace = true

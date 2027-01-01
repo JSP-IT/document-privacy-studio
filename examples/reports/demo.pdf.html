@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy inspection: demo.pdf</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;margin:0;color:#1b1f24;background:#fff}
+main{max-width:52rem;margin:0 auto;padding:1.5rem}
+h1{font-size:1.5rem;overflow-wrap:anywhere}h2{font-size:1.2rem;margin-top:2rem;border-bottom:1px solid #d0d7de}h3{font-size:1rem;margin:0 0 .25rem}
+dl.meta{display:grid;grid-template-columns:max-content 1fr;gap:.25rem 1rem}dt{font-weight:600}dd{margin:0;overflow-wrap:anywhere}
+.disclaimer{background:#f6f8fa;border-left:4px solid #57606a;padding:.75rem 1rem}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.3rem .5rem;border-bottom:1px solid #d0d7de}
+article{border:1px solid #d0d7de;border-radius:6px;padding:.75rem 1rem;margin:.75rem 0}
+.value span,li span{font-weight:600}.rule,.note{color:#57606a;font-size:.9rem}li,p{overflow-wrap:anywhere}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+@media (prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}.disclaimer{background:#161b22;border-color:#8b949e}h2,th,td,article{border-color:#30363d}.rule,.note{color:#8b949e}}
+</style>
+</head>
+<body>
+<main>
+<h1>Privacy inspection: demo.pdf</h1>
+<dl class="meta">
+<dt>Format</dt><dd>PDF document</dd>
+<dt>Size</dt><dd>4520 bytes</dd>
+<dt>SHA-256</dt><dd><code>1d1f847cf5672ef1d07eea8ce62d2d7a5d627ffd09a7e80c6e4bda97bd9aa059</code></dd>
+<dt>Status</dt><dd class="status-complete">Complete: every check ran</dd>
+<dt>Tool</dt><dd>document-privacy-studio 0.2.0 (report schema 1.0)</dd>
+</dl>
+<p class="disclaimer">This report lists metadata and structures that Document Privacy Studio recognises. It is not a guarantee that a document is anonymous or free of personal data: visible text, images and embedded files are not analysed, and formats change. Review the document itself before sharing it.</p>
+<h2>Checks</h2>
+<table>
+<thead><tr><th scope="col">Check</th><th scope="col">Status</th><th scope="col">Findings</th></tr></thead>
+<tbody>
+<tr><td>People and identities</td><td>Inspected</td><td>2</td></tr>
+<tr><td>Document properties</td><td>Inspected</td><td>6</td></tr>
+<tr><td>Comments</td><td>Inspected</td><td>1</td></tr>
+<tr><td>Tracked changes</td><td>Inspected</td><td>1</td></tr>
+<tr><td>External references</td><td>Inspected</td><td>1</td></tr>
+<tr><td>Embedded objects</td><td>Inspected</td><td>1</td></tr>
+<tr><td>Macros and scripts</td><td>Inspected</td><td>0</td></tr>
+<tr><td>Hidden and easily overlooked content</td><td>Inspected</td><td>4</td></tr>
+<tr><td>Archive structure</td><td>Inspected</td><td>0</td></tr>
+</tbody>
+</table>
+<section>
+<h2>People and identities</h2>
+<article>
+<h3>Author</h3>
+<p class="value"><span>Value:</span> Ada Lovelace</p>
+<p>The author field in the document information. It is usually filled from the user name or from the document that the PDF was made of.</p>
+<p class="rule">Rule <code>pdf.info.author</code> · found in <code>Info</code></p>
+</article>
+<article>
+<h3>Author in the XMP metadata</h3>
+<p class="value"><span>Value:</span> Ada Lovelace</p>
+<p>The author in the XMP metadata, a second place for the same kind of information. It can differ from the author field.</p>
+<p class="rule">Rule <code>pdf.xmp.creator</code> · found in <code>XMP</code></p>
+</article>
+</section>
+<section>
+<h2>Document properties</h2>
+<article>
+<h3>Creation and modification dates</h3>
+<ul>
+<li><span>Created</span>: D:20260401090000Z</li>
+<li><span>Modified</span>: D:20260403081500Z</li>
+</ul>
+<p>Timestamps in the document information, usually with the time zone.</p>
+<p class="rule">Rule <code>pdf.info.dates</code> · found in <code>Info</code></p>
+</article>
+<article>
+<h3>Title, subject and keywords</h3>
+<ul>
+<li><span>Title</span>: Report (demo)</li>
+<li><span>Subject</span>: Synthetic demo document</li>
+<li><span>Keywords</span>: demo, synthetic</li>
+</ul>
+<p>Descriptive fields of the document information. The title is often the file name or the title of the document that the PDF was made of.</p>
+<p class="rule">Rule <code>pdf.info.descriptive</code> · found in <code>Info</code></p>
+</article>
+<article>
+<h3>Application and version</h3>
+<ul>
+<li><span>Application</span>: ExampleWriter 1.0</li>
+<li><span>PDF producer</span>: ExamplePDF 2.3</li>
+</ul>
+<p>The application that the document was written with and the one that made the PDF, often with exact versions and the operating system.</p>
+<p class="rule">Rule <code>pdf.info.application</code> · found in <code>Info</code></p>
+</article>
+<article>
+<h3>Custom properties</h3>
+<ul>
+<li><span>Company</span>: Example Engines Ltd</li>
+</ul>
+<p>Fields of the document information that are not part of the PDF format. Applications, templates and document management systems add them, and they can include company names, file paths or internal identifiers.</p>
+<p class="rule">Rule <code>pdf.info.custom</code> · found in <code>Info</code></p>
+</article>
+<article>
+<h3>XMP metadata</h3>
+<ul>
+<li><span>CreatorTool</span>: ExampleWriter 1.0</li>
+<li><span>title</span>: Report (demo)</li>
+<li><span>DocumentID</span>: uuid:00000000-0000-4000-8000-000000000042</li>
+</ul>
+<p>Other values of the XMP metadata of the document: dates, applications, titles and identifiers that can connect two versions of the same document.</p>
+<p class="rule">Rule <code>pdf.xmp.properties</code> · found in <code>XMP</code></p>
+</article>
+<article>
+<h3>Editing history in the XMP metadata</h3>
+<p class="value"><span>Count:</span> 2</p>
+<ul>
+<li><span>2026-04-01T09:00:00Z</span>: created, ExampleWriter 1.0</li>
+<li><span>2026-04-02T10:30:00Z</span>: converted</li>
+</ul>
+<p>A list of the times when the document was saved or converted, with the applications, as the applications have recorded it.</p>
+<p class="rule">Rule <code>pdf.xmp.history</code> · found in <code>XMP</code></p>
+</article>
+</section>
+<section>
+<h2>Comments</h2>
+<article>
+<h3>Comments and markings</h3>
+<p class="value"><span>Count:</span> 1</p>
+<ul>
+<li><span>Charles Babbage</span>: 1 comment</li>
+</ul>
+<p>Notes, highlights, stamps, drawings and other markings that people add on top of the pages, with their authors. Their texts are stored in the file also when the markings are not shown.</p>
+<p class="rule">Rule <code>pdf.annotations</code> · found in <code>12 0 obj</code></p>
+</article>
+</section>
+<section>
+<h2>Tracked changes</h2>
+<article>
+<h3>Earlier versions in the file</h3>
+<p class="value"><span>Count:</span> 1</p>
+<p>The file has been added to after it was first made, without writing it again. What was changed or taken away can then still be in the file. Signing and filling in a form also do this. The number is how many times the file tells that it has been added to. The earlier versions are not read.</p>
+<p class="rule">Rule <code>pdf.earlier_versions</code></p>
+</article>
+</section>
+<section>
+<h2>External references</h2>
+<article>
+<h3>Hyperlinks</h3>
+<p class="value"><span>Count:</span> 1</p>
+<ul>
+<li><span>Hyperlink</span>: https://example.org/report</li>
+</ul>
+<p>Links to external addresses. Their targets can include tracking parameters, internal addresses or file paths. They are not opened.</p>
+<p class="rule">Rule <code>pdf.links.hyperlinks</code> · found in <code>13 0 obj</code></p>
+</article>
+</section>
+<section>
+<h2>Embedded objects</h2>
+<article>
+<h3>Attached files</h3>
+<p class="value"><span>Count:</span> 1</p>
+<ul>
+<li><span>budget.csv</span>: 18 bytes</li>
+</ul>
+<p>Other files stored inside the PDF. They can carry their own content and metadata, which this tool does not open.</p>
+<p class="rule">Rule <code>pdf.attachments</code> · found in <code>14 0 obj</code></p>
+</article>
+</section>
+<section>
+<h2>Hidden and easily overlooked content</h2>
+<article>
+<h3>Hidden layers</h3>
+<p class="value"><span>Count:</span> 1</p>
+<ul>
+<li><span>Draft notes</span>: hidden</li>
+</ul>
+<p>Layers that are not shown when the document is opened. Their content is stored in the file, and many PDF readers can show them.</p>
+<p class="rule">Rule <code>pdf.hidden_layers</code></p>
+</article>
+<article>
+<h3>Pages without text</h3>
+<p class="value"><span>Count:</span> 1</p>
+<ul>
+<li><span>Pages</span>: 2</li>
+</ul>
+<p>Pages on which no text was found. They can be scanned papers or other pictures, or empty. What a picture shows was not inspected.</p>
+<p class="rule">Rule <code>pdf.pages_without_text</code></p>
+</article>
+<article>
+<h3>Invisible text</h3>
+<p class="value"><span>Count:</span> 1</p>
+<ul>
+<li><span>Pages</span>: 3</li>
+</ul>
+<p>Pages with text that is set not to be drawn. Text recognition puts such text under a scanned picture, so what is hidden in the picture can still be in the text.</p>
+<p class="rule">Rule <code>pdf.invisible_text</code></p>
+</article>
+<article>
+<h3>Filled form fields</h3>
+<p class="value"><span>Count:</span> 1</p>
+<ul>
+<li><span>reviewer</span>: Mary Somerville</li>
+</ul>
+<p>Fields of a form that have a value. The values are stored separately from the pages, and can stay in the file also when they are not seen.</p>
+<p class="rule">Rule <code>pdf.form_fields</code> · found in <code>16 0 obj</code></p>
+</article>
+</section>
+<h2>Not inspected by this version</h2>
+<ul>
+<li>The visible text is not searched for names, e-mail addresses, numbers or other personal data.</li>
+<li>Images inside the document are not opened, so their own metadata (EXIF, GPS location, camera details, editing history) is not inspected.</li>
+<li>Embedded objects and attached files are listed but never opened, executed or parsed; their own metadata is not inspected.</li>
+<li>Macro projects and scripts are detected by presence only; their code is never read, run or analysed.</li>
+<li>Binary parts (printer settings, legacy binary data, fonts) are listed at most; their contents are not decoded.</li>
+<li>Password-protected documents cannot be inspected without the password, which this tool never asks for.</li>
+<li>Cached values (for example spreadsheet values copied from linked workbooks or pivot caches) are not examined.</li>
+<li>Pages that are pictures, such as scanned papers, are not read: there is no text recognition (OCR).</li>
+<li>Text that is under a box or a picture, or that has the colour of its background, is not looked for. It can usually still be copied from the PDF.</li>
+<li>Earlier versions of a PDF, layers, bookmarks, alternative texts of pictures, signatures and XFA forms are at most counted or named. What is in them is not read, and signatures are not validated.</li>
+</ul>
+</main>
+</body>
+</html>

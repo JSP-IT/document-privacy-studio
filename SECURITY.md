@@ -26,6 +26,12 @@ Document Privacy Studio treats every document as untrusted input and as someone 
 - **ZIP bomb limits.** Only XML parts are decompressed, one at a time, into memory. The limits are
   checked against the sizes the archive declares and again against the bytes actually produced;
   reading stops one byte past a limit.
+- **PDF files are only read.** The project's own small reader (`crates/core/src/pdf_file.rs`) reads the objects
+  of a PDF one at a time. JavaScript is counted and not read; actions, links, media and attached files are
+  named and never run, opened or followed. Only text streams that the inspection needs are decompressed:
+  tables, object streams, the XMP metadata and the content of pages. Pictures and attached files are not.
+  Loops, deep nesting and wrong lengths end in a note, and an object that cannot be read makes every check
+  `partial`, so that damage cannot look like a clean result. Encrypted files are not inspected.
 - **No network access.** The inspection engine has no networking code. The desktop app has no
   HTTP, shell, file system or updater plugin; its Content-Security-Policy allows only the app's own
   bundled files and the Tauri IPC channel. The webview cannot read or write files: it calls only
@@ -59,11 +65,19 @@ Document Privacy Studio treats every document as untrusted input and as someone 
 | XML events per part | 20,000,000 | Part fails (`partial`). |
 | Parts of one kind read (slides, comment parts, ...) | 5,000 | The rest are skipped with a note (`partial`). |
 | Listed details per finding | 50 | Counts stay complete; the list is marked as truncated. |
+| PDF file size | 256 MiB | Not inspected (`failed`). A PDF is read into memory. |
+| Objects of a PDF | 1,000,000 | Not inspected (`failed`). |
+| Nesting in a PDF object; values in it | 64; 2,000,000 | The object is not read; every check becomes `partial`. |
+| Uncompressed size of one PDF stream | 64 MiB | Stream not read (`partial`). |
+| Total uncompressed bytes of a PDF | 512 MiB | The inspection ends; every check becomes `partial`. |
+| Time for a PDF | 60 s | The same, or `failed` if the tables were not read by then. Checked between objects and pages. |
+| Pages of a PDF that are looked at for text | 10,000 | The rest are skipped with a note (`partial`). |
 | Documents in a batch | 10,000 | The batch is not started. |
 | Value length in reports | 300 characters | Shortened with `…`. |
 
 The limits are in [`crates/core/src/limits.rs`](crates/core/src/limits.rs) and covered by tests
-in [`crates/core/tests/security.rs`](crates/core/tests/security.rs).
+in [`crates/core/tests/security.rs`](crates/core/tests/security.rs) and
+[`crates/core/tests/pdf.rs`](crates/core/tests/pdf.rs).
 
 ## What it cannot protect against
 
@@ -73,7 +87,8 @@ in [`crates/core/tests/security.rs`](crates/core/tests/security.rs).
 - **Bugs in the parsers.** A crafted file could trigger a bug in `zip`, `quick-xml`, `flate2` or
   `zlib-rs`. They are maintained, memory-safe Rust crates, kept current through Dependabot and
   `cargo deny`; the project itself forbids `unsafe` code. Inspect files from untrusted sources on a
-  copy, in a sandbox if it matters.
+  copy, in a sandbox if it matters. The PDF reader is this project's own code; a fault in it can stop the
+  inspection of a file, but safe Rust keeps it from writing outside its memory.
 - **The operating system's file dialogs and the WebView** (WebView2, WKWebView, WebKitGTK) are
   outside this project; keep the system updated.
 - **Reports contain the metadata they describe.** Author names, paths and comment authors appear in

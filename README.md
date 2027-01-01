@@ -7,7 +7,7 @@
 ![Tauri 2](https://img.shields.io/badge/Tauri-2-24c8db)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6)
 
-A local-first desktop app that shows what a Word, Excel, PowerPoint or OpenDocument text file
+A local-first desktop app that shows what a Word, Excel, PowerPoint, OpenDocument text or PDF file
 reveals besides its visible content (author names, comments, tracked changes, links to local
 paths, hidden sheets and more) before you share it.
 
@@ -73,6 +73,21 @@ Template and macro-enabled variants (`.dotx`, `.docm`, `.xltx`, `.xlsm`, `.potx`
 ...) are supported. The full list of rules, with ids, is in
 [docs/finding-schema.md](docs/finding-schema.md).
 
+### PDF
+
+| Check | What is found |
+| --- | --- |
+| People | Author in the document information and in the XMP metadata, names beside digital signatures |
+| Properties | Dates, title, subject, keywords, applications, custom properties, XMP metadata and editing history; the number of metadata streams of pictures and other parts |
+| Comments | Comments, highlights, stamps, drawings and other markings with their authors |
+| Earlier versions | How many times the file has been added to without writing it again, so that old content can still be in it |
+| References | Links, links to other files, actions that open a file, addresses where a form is sent, local and network paths |
+| Embedded files | Names and sizes of attached files; video, sound and 3D |
+| Scripts | JavaScript and actions that start by themselves (number only) |
+| Hidden content | Filled form fields, hidden markings and layers, invisible text, pages without text (for example scanned papers), data of applications, page previews |
+
+A PDF is only inspected. Nothing is removed or covered in it, and there is no text recognition (OCR).
+
 ## What it does not detect
 
 - **Personal data in the visible text** (names, e-mail addresses, numbers): the text is not
@@ -84,9 +99,12 @@ Template and macro-enabled variants (`.dotx`, `.docm`, `.xltx`, `.xlsm`, `.potx`
 - **Binary parts** such as printer settings are listed, not decoded.
 - **Cached values** copied from linked workbooks, pivot caches and similar.
 - **Unsupported formats**: legacy binary Office files (`.doc`, `.xls`, `.ppt`), password-protected
-  Office files, `.xlsb`, OpenDocument spreadsheets, presentations and drawings, flat XML ODF and
-  PDF. These are reported as *unsupported* and nothing is inspected. Encrypted parts of an ODT are
-  reported as *not inspected*.
+  Office files, encrypted PDF files, `.xlsb`, OpenDocument spreadsheets, presentations and drawings
+  and flat XML ODF. These are reported as *unsupported* and nothing is inspected. Encrypted parts of an
+  ODT are reported as *not inspected*.
+- **In a PDF:** text in pictures and on scanned pages, text that is under a box or has the colour of its
+  background, and what is in earlier versions, XFA forms, layers and signatures. A black box that is drawn
+  over a text does not remove the text, and this tool does not notice it.
 
 ## Privacy limitations
 
@@ -239,11 +257,11 @@ format, `4` the file could not be inspected, `5` some documents of a batch were 
 ### Demo documents
 
 [`examples/documents/`](examples/documents) contains four synthetic documents with known metadata
-(`demo.docx`, `demo.xlsx`, `demo.pptx`, `demo.odt`), and
+(`demo.docx`, `demo.xlsx`, `demo.pptx`, `demo.odt`, `demo.pdf`), and
 [`examples/reports/`](examples/reports) their reports in all three formats, with the Finnish ones in
 [`examples/reports/fi/`](examples/reports/fi) and the privacy summaries in
 [`examples/reports/summary/`](examples/reports/summary). [`examples/reports/batch/`](examples/reports/batch) has
-the report and the summary of all four together. They are generated in
+the report and the summary of all of them together. They are generated in
 code by [`crates/fixtures`](crates/fixtures/src/lib.rs); the people are historical figures used as
 obviously fictional sample data, and organisations and hosts use `example` names. The files are
 minimal packages built for the inspector, stored without compression; office applications may ask to repair some of them.
@@ -276,7 +294,7 @@ documented in [docs/finding-schema.md](docs/finding-schema.md). A shortened exam
 
 | Path | Contents |
 | --- | --- |
-| [`crates/core`](crates/core) | Inspection engine: bounded ZIP access (`archive.rs`), DTD-free bounded XML (`xml.rs`), format inspectors (`ooxml.rs`, `odf.rs`), rule catalogue (`rules.rs`), report model (`report.rs`), privacy summary (`summary.rs`), several documents (`batch.rs`, `batch_report.rs`), renderers (`render.rs`) and the Finnish report (`language.rs`, `texts/fi.json`). No UI dependency, no networking. |
+| [`crates/core`](crates/core) | Inspection engine: bounded ZIP access (`archive.rs`), DTD-free bounded XML (`xml.rs`), format inspectors (`ooxml.rs`, `odf.rs`, `pdf.rs`), bounded reading of PDF objects (`pdf_file.rs`), rule catalogue (`rules.rs`), report model (`report.rs`), privacy summary (`summary.rs`), several documents (`batch.rs`, `batch_report.rs`), renderers (`render.rs`) and the Finnish report (`language.rs`, `texts/fi.json`). No UI dependency, no networking. |
 | [`crates/cli`](crates/cli) | `document-privacy-inspect`. |
 | [`crates/fixtures`](crates/fixtures) | Synthetic documents for tests and demos. |
 | [`src-tauri`](src-tauri) | Tauri shell: the app's commands, Rust-side file dialogs, drag and drop, CSP and capabilities. |

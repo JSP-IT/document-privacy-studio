@@ -1,0 +1,369 @@
+{
+  "$schema": "https://github.com/jahau/document-privacy-studio/schemas/inspection-report-v1.schema.json",
+  "schema_version": "1.0",
+  "tool": {
+    "name": "document-privacy-studio",
+    "version": "0.2.0"
+  },
+  "document": {
+    "file_name": "demo.pdf",
+    "size_bytes": 4520,
+    "sha256": "1d1f847cf5672ef1d07eea8ce62d2d7a5d627ffd09a7e80c6e4bda97bd9aa059",
+    "format": "pdf",
+    "format_label": "PDF document"
+  },
+  "status": "complete",
+  "checks": [
+    {
+      "id": "people",
+      "label": "People and identities",
+      "status": "inspected",
+      "findings": 2
+    },
+    {
+      "id": "properties",
+      "label": "Document properties",
+      "status": "inspected",
+      "findings": 6
+    },
+    {
+      "id": "comments",
+      "label": "Comments",
+      "status": "inspected",
+      "findings": 1
+    },
+    {
+      "id": "tracked_changes",
+      "label": "Tracked changes",
+      "status": "inspected",
+      "findings": 1
+    },
+    {
+      "id": "external_references",
+      "label": "External references",
+      "status": "inspected",
+      "findings": 1
+    },
+    {
+      "id": "embedded_objects",
+      "label": "Embedded objects",
+      "status": "inspected",
+      "findings": 1
+    },
+    {
+      "id": "macros",
+      "label": "Macros and scripts",
+      "status": "inspected",
+      "findings": 0
+    },
+    {
+      "id": "hidden_content",
+      "label": "Hidden and easily overlooked content",
+      "status": "inspected",
+      "findings": 4
+    },
+    {
+      "id": "archive",
+      "label": "Archive structure",
+      "status": "inspected",
+      "findings": 0
+    }
+  ],
+  "findings": [
+    {
+      "id": "pdf.info.author",
+      "check": "people",
+      "title": "Author",
+      "explanation": "The author field in the document information. It is usually filled from the user name or from the document that the PDF was made of.",
+      "value": "Ada Lovelace",
+      "locations": [
+        "Info"
+      ]
+    },
+    {
+      "id": "pdf.xmp.creator",
+      "check": "people",
+      "title": "Author in the XMP metadata",
+      "explanation": "The author in the XMP metadata, a second place for the same kind of information. It can differ from the author field.",
+      "value": "Ada Lovelace",
+      "locations": [
+        "XMP"
+      ]
+    },
+    {
+      "id": "pdf.info.dates",
+      "check": "properties",
+      "title": "Creation and modification dates",
+      "explanation": "Timestamps in the document information, usually with the time zone.",
+      "items": [
+        {
+          "label": "Created",
+          "value": "D:20260401090000Z"
+        },
+        {
+          "label": "Modified",
+          "value": "D:20260403081500Z"
+        }
+      ],
+      "locations": [
+        "Info"
+      ]
+    },
+    {
+      "id": "pdf.info.descriptive",
+      "check": "properties",
+      "title": "Title, subject and keywords",
+      "explanation": "Descriptive fields of the document information. The title is often the file name or the title of the document that the PDF was made of.",
+      "items": [
+        {
+          "label": "Title",
+          "value": "Report (demo)"
+        },
+        {
+          "label": "Subject",
+          "value": "Synthetic demo document"
+        },
+        {
+          "label": "Keywords",
+          "value": "demo, synthetic"
+        }
+      ],
+      "locations": [
+        "Info"
+      ]
+    },
+    {
+      "id": "pdf.info.application",
+      "check": "properties",
+      "title": "Application and version",
+      "explanation": "The application that the document was written with and the one that made the PDF, often with exact versions and the operating system.",
+      "items": [
+        {
+          "label": "Application",
+          "value": "ExampleWriter 1.0"
+        },
+        {
+          "label": "PDF producer",
+          "value": "ExamplePDF 2.3"
+        }
+      ],
+      "locations": [
+        "Info"
+      ]
+    },
+    {
+      "id": "pdf.info.custom",
+      "check": "properties",
+      "title": "Custom properties",
+      "explanation": "Fields of the document information that are not part of the PDF format. Applications, templates and document management systems add them, and they can include company names, file paths or internal identifiers.",
+      "items": [
+        {
+          "label": "Company",
+          "value": "Example Engines Ltd"
+        }
+      ],
+      "locations": [
+        "Info"
+      ]
+    },
+    {
+      "id": "pdf.xmp.properties",
+      "check": "properties",
+      "title": "XMP metadata",
+      "explanation": "Other values of the XMP metadata of the document: dates, applications, titles and identifiers that can connect two versions of the same document.",
+      "items": [
+        {
+          "label": "CreatorTool",
+          "value": "ExampleWriter 1.0"
+        },
+        {
+          "label": "title",
+          "value": "Report (demo)"
+        },
+        {
+          "label": "DocumentID",
+          "value": "uuid:00000000-0000-4000-8000-000000000042"
+        }
+      ],
+      "locations": [
+        "XMP"
+      ]
+    },
+    {
+      "id": "pdf.xmp.history",
+      "check": "properties",
+      "title": "Editing history in the XMP metadata",
+      "explanation": "A list of the times when the document was saved or converted, with the applications, as the applications have recorded it.",
+      "count": 2,
+      "items": [
+        {
+          "label": "2026-04-01T09:00:00Z",
+          "value": "created, ExampleWriter 1.0"
+        },
+        {
+          "label": "2026-04-02T10:30:00Z",
+          "value": "converted"
+        }
+      ],
+      "locations": [
+        "XMP"
+      ]
+    },
+    {
+      "id": "pdf.annotations",
+      "check": "comments",
+      "title": "Comments and markings",
+      "explanation": "Notes, highlights, stamps, drawings and other markings that people add on top of the pages, with their authors. Their texts are stored in the file also when the markings are not shown.",
+      "count": 1,
+      "items": [
+        {
+          "label": "Charles Babbage",
+          "value": "1 comment"
+        }
+      ],
+      "locations": [
+        "12 0 obj"
+      ]
+    },
+    {
+      "id": "pdf.earlier_versions",
+      "check": "tracked_changes",
+      "title": "Earlier versions in the file",
+      "explanation": "The file has been added to after it was first made, without writing it again. What was changed or taken away can then still be in the file. Signing and filling in a form also do this. The number is how many times the file tells that it has been added to. The earlier versions are not read.",
+      "count": 1,
+      "locations": []
+    },
+    {
+      "id": "pdf.links.hyperlinks",
+      "check": "external_references",
+      "title": "Hyperlinks",
+      "explanation": "Links to external addresses. Their targets can include tracking parameters, internal addresses or file paths. They are not opened.",
+      "count": 1,
+      "items": [
+        {
+          "label": "Hyperlink",
+          "value": "https://example.org/report"
+        }
+      ],
+      "locations": [
+        "13 0 obj"
+      ]
+    },
+    {
+      "id": "pdf.attachments",
+      "check": "embedded_objects",
+      "title": "Attached files",
+      "explanation": "Other files stored inside the PDF. They can carry their own content and metadata, which this tool does not open.",
+      "count": 1,
+      "items": [
+        {
+          "label": "budget.csv",
+          "value": "18 bytes"
+        }
+      ],
+      "locations": [
+        "14 0 obj"
+      ]
+    },
+    {
+      "id": "pdf.hidden_layers",
+      "check": "hidden_content",
+      "title": "Hidden layers",
+      "explanation": "Layers that are not shown when the document is opened. Their content is stored in the file, and many PDF readers can show them.",
+      "count": 1,
+      "items": [
+        {
+          "label": "Draft notes",
+          "value": "hidden"
+        }
+      ],
+      "locations": []
+    },
+    {
+      "id": "pdf.pages_without_text",
+      "check": "hidden_content",
+      "title": "Pages without text",
+      "explanation": "Pages on which no text was found. They can be scanned papers or other pictures, or empty. What a picture shows was not inspected.",
+      "count": 1,
+      "items": [
+        {
+          "label": "Pages",
+          "value": "2"
+        }
+      ],
+      "locations": []
+    },
+    {
+      "id": "pdf.invisible_text",
+      "check": "hidden_content",
+      "title": "Invisible text",
+      "explanation": "Pages with text that is set not to be drawn. Text recognition puts such text under a scanned picture, so what is hidden in the picture can still be in the text.",
+      "count": 1,
+      "items": [
+        {
+          "label": "Pages",
+          "value": "3"
+        }
+      ],
+      "locations": []
+    },
+    {
+      "id": "pdf.form_fields",
+      "check": "hidden_content",
+      "title": "Filled form fields",
+      "explanation": "Fields of a form that have a value. The values are stored separately from the pages, and can stay in the file also when they are not seen.",
+      "count": 1,
+      "items": [
+        {
+          "label": "reviewer",
+          "value": "Mary Somerville"
+        }
+      ],
+      "locations": [
+        "16 0 obj"
+      ]
+    }
+  ],
+  "not_inspected": [
+    {
+      "id": "body_text",
+      "description": "The visible text is not searched for names, e-mail addresses, numbers or other personal data."
+    },
+    {
+      "id": "image_metadata",
+      "description": "Images inside the document are not opened, so their own metadata (EXIF, GPS location, camera details, editing history) is not inspected."
+    },
+    {
+      "id": "embedded_object_contents",
+      "description": "Embedded objects and attached files are listed but never opened, executed or parsed; their own metadata is not inspected."
+    },
+    {
+      "id": "macro_code",
+      "description": "Macro projects and scripts are detected by presence only; their code is never read, run or analysed."
+    },
+    {
+      "id": "binary_parts",
+      "description": "Binary parts (printer settings, legacy binary data, fonts) are listed at most; their contents are not decoded."
+    },
+    {
+      "id": "encrypted_documents",
+      "description": "Password-protected documents cannot be inspected without the password, which this tool never asks for."
+    },
+    {
+      "id": "cached_values",
+      "description": "Cached values (for example spreadsheet values copied from linked workbooks or pivot caches) are not examined."
+    },
+    {
+      "id": "pdf_pictures",
+      "description": "Pages that are pictures, such as scanned papers, are not read: there is no text recognition (OCR)."
+    },
+    {
+      "id": "pdf_covered_text",
+      "description": "Text that is under a box or a picture, or that has the colour of its background, is not looked for. It can usually still be copied from the PDF."
+    },
+    {
+      "id": "pdf_other_contents",
+      "description": "Earlier versions of a PDF, layers, bookmarks, alternative texts of pictures, signatures and XFA forms are at most counted or named. What is in them is not read, and signatures are not validated."
+    }
+  ]
+}

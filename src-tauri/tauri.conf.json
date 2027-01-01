@@ -36,7 +36,7 @@
     "publisher": "JSP-IT Solutions",
     "copyright": "Copyright (c) 2026 JSP-IT Solutions",
     "shortDescription": "Inspect document privacy metadata before sharing",
-    "longDescription": "Local-first, read-only inspection of author names, properties, comments, tracked changes, external references, embedded objects and macros in DOCX, XLSX, PPTX and ODT files.",
+    "longDescription": "Local-first, read-only inspection of author names, properties, comments, tracked changes, external references, embedded objects and macros in DOCX, XLSX, PPTX, ODT and PDF files.",
     "license": "MIT",
     "icon": [
       "icons/32x32.png",

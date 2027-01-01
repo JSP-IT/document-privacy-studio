@@ -305,10 +305,9 @@ fn unsupported_inputs_are_marked_and_nothing_is_inspected() {
     let flat_odt = br#"<?xml version="1.0"?><office:document xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0"/>"#;
     let cases: Vec<(&str, Vec<u8>, &str)> = vec![
         ("legacy.doc", cfb.to_vec(), "compound file"),
-        ("file.pdf", b"%PDF-1.7\n".to_vec(), "PDF"),
-        ("empty.docx", Vec::new(), "not a ZIP"),
-        ("random.docx", vec![0x42; 64], "not a ZIP"),
-        ("flat.fodt", flat_odt.to_vec(), "not a ZIP"),
+        ("empty.docx", Vec::new(), "not a DOCX"),
+        ("random.docx", vec![0x42; 64], "not a DOCX"),
+        ("flat.fodt", flat_odt.to_vec(), "not a DOCX"),
         ("sheet.ods", ods, "Only OpenDocument text"),
         ("book.xlsb", xlsb, "not supported"),
         (

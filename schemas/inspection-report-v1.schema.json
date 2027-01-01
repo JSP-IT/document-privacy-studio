@@ -23,7 +23,7 @@
         "file_name": { "type": "string", "description": "File name only, never the directory." },
         "size_bytes": { "type": "integer", "minimum": 0 },
         "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
-        "format": { "enum": ["docx", "xlsx", "pptx", "odt", "unsupported", "unknown"] },
+        "format": { "enum": ["docx", "xlsx", "pptx", "odt", "pdf", "unsupported", "unknown"] },
         "format_label": { "type": "string" }
       }
     },

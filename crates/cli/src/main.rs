@@ -19,7 +19,7 @@ Usage: document-privacy-inspect [--format markdown|json|html|summary]
        document-privacy-inspect [options] [--batch] [--only CHECK] [--quiet]
                                 DOCUMENT|FOLDER...
 
-Inspects DOCX, XLSX, PPTX and ODT files for privacy-relevant metadata, read-only.
+Inspects DOCX, XLSX, PPTX, ODT and PDF files for privacy-relevant metadata, read-only.
 Several documents, or a folder with its subfolders, are a batch: one report that
 has a row for each document, with the kinds and numbers of findings but not the
 values. A document that cannot be inspected does not stop the others.

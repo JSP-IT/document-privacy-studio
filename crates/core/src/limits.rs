@@ -35,6 +35,18 @@ pub struct Limits {
     pub max_items_per_finding: usize,
     /// Longest value shown in a report, in characters.
     pub max_value_chars: usize,
+    /// Largest PDF file, which is read into memory as a whole.
+    pub max_pdf_bytes: u64,
+    /// Most objects in a PDF file.
+    pub max_pdf_objects: usize,
+    /// Most pages of a PDF file that are looked at.
+    pub max_pdf_pages: usize,
+    /// Largest uncompressed size of one stream of a PDF file.
+    pub max_pdf_stream_bytes: u64,
+    /// Total uncompressed bytes of the streams of a PDF file.
+    pub max_pdf_total_bytes: u64,
+    /// Longest time that the inspection of a PDF file may take.
+    pub max_pdf_seconds: u64,
 }
 
 impl Default for Limits {
@@ -52,6 +64,12 @@ impl Default for Limits {
             max_parts_per_kind: 5_000,
             max_items_per_finding: 50,
             max_value_chars: 300,
+            max_pdf_bytes: 256 * MIB,
+            max_pdf_objects: 1_000_000,
+            max_pdf_pages: 10_000,
+            max_pdf_stream_bytes: 64 * MIB,
+            max_pdf_total_bytes: 512 * MIB,
+            max_pdf_seconds: 60,
         }
     }
 }

@@ -23,8 +23,8 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
 <main>
 <h1>Usean asiakirjan tarkistusraportti</h1>
 <dl class="meta">
-<dt>Valittuja asiakirjoja</dt><dd>4</dd>
-<dt>Valmis: kaikki tarkistukset tehtiin</dt><dd>4</dd>
+<dt>Valittuja asiakirjoja</dt><dd>5</dd>
+<dt>Valmis: kaikki tarkistukset tehtiin</dt><dd>5</dd>
 <dt>Työkalu</dt><dd>Document Privacy Studio 0.2.0</dd>
 </dl>
 <p class="disclaimer">Tässä raportissa ovat tiedostojen nimet sekä havaintojen lajit ja määrät, mutta ei löydettyjä arvoja. Se ei takaa, että asiakirja on nimetön tai ettei siinä ole henkilötietoja: näkyvää tekstiä, kuvia ja upotettuja tiedostoja ei tutkita. Käy itse asiakirjat läpi, ennen kuin jaat ne.</p>
@@ -34,8 +34,9 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
 <tbody>
 <tr><td>1</td><td>demo.docx</td><td>DOCX</td><td class="status-complete">Valmis: kaikki tarkistukset tehtiin</td><td>Henkilöt ja tunnisteet: 5; Asiakirjan ominaisuudet: 8; Kommentit: 1; Jäljitetyt muutokset: 2; Viittaukset asiakirjan ulkopuolelle: 3; Piilotettu ja helposti huomaamatta jäävä sisältö: 2</td></tr>
 <tr><td>2</td><td>demo.odt</td><td>ODT</td><td class="status-complete">Valmis: kaikki tarkistukset tehtiin</td><td>Henkilöt ja tunnisteet: 3; Asiakirjan ominaisuudet: 6; Kommentit: 1; Jäljitetyt muutokset: 2; Viittaukset asiakirjan ulkopuolelle: 4; Piilotettu ja helposti huomaamatta jäävä sisältö: 2</td></tr>
-<tr><td>3</td><td>demo.pptx</td><td>PPTX</td><td class="status-complete">Valmis: kaikki tarkistukset tehtiin</td><td>Henkilöt ja tunnisteet: 4; Asiakirjan ominaisuudet: 5; Kommentit: 1; Viittaukset asiakirjan ulkopuolelle: 2; Upotetut objektit: 1; Piilotettu ja helposti huomaamatta jäävä sisältö: 2</td></tr>
-<tr><td>4</td><td>demo.xlsx</td><td>XLSX</td><td class="status-complete">Valmis: kaikki tarkistukset tehtiin</td><td>Henkilöt ja tunnisteet: 3; Asiakirjan ominaisuudet: 4; Kommentit: 1; Viittaukset asiakirjan ulkopuolelle: 2; Piilotettu ja helposti huomaamatta jäävä sisältö: 1</td></tr>
+<tr><td>3</td><td>demo.pdf</td><td>PDF</td><td class="status-complete">Valmis: kaikki tarkistukset tehtiin</td><td>Henkilöt ja tunnisteet: 2; Asiakirjan ominaisuudet: 6; Kommentit: 1; Jäljitetyt muutokset: 1; Viittaukset asiakirjan ulkopuolelle: 1; Upotetut objektit: 1; Piilotettu ja helposti huomaamatta jäävä sisältö: 4</td></tr>
+<tr><td>4</td><td>demo.pptx</td><td>PPTX</td><td class="status-complete">Valmis: kaikki tarkistukset tehtiin</td><td>Henkilöt ja tunnisteet: 4; Asiakirjan ominaisuudet: 5; Kommentit: 1; Viittaukset asiakirjan ulkopuolelle: 2; Upotetut objektit: 1; Piilotettu ja helposti huomaamatta jäävä sisältö: 2</td></tr>
+<tr><td>5</td><td>demo.xlsx</td><td>XLSX</td><td class="status-complete">Valmis: kaikki tarkistukset tehtiin</td><td>Henkilöt ja tunnisteet: 3; Asiakirjan ominaisuudet: 4; Kommentit: 1; Viittaukset asiakirjan ulkopuolelle: 2; Piilotettu ja helposti huomaamatta jäävä sisältö: 1</td></tr>
 </tbody>
 </table>
 <h2>Havainnot kaikissa näissä asiakirjoissa</h2>
@@ -50,6 +51,8 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
 <tr><td>Tekijä (<code>ooxml.core.creator</code>)</td><td>3</td><td>3</td></tr>
 <tr><td>Viimeisin muokkaaja (<code>ooxml.core.last_modified_by</code>)</td><td>3</td><td>3</td></tr>
 <tr><td>Henkilöluettelo (<code>ooxml.people.list</code>)</td><td>2</td><td>4</td></tr>
+<tr><td>Tekijä (<code>pdf.info.author</code>)</td><td>1</td><td>1</td></tr>
+<tr><td>Tekijä XMP-metatiedoissa (<code>pdf.xmp.creator</code>)</td><td>1</td><td>1</td></tr>
 <tr><td>Luonti-, muokkaus- ja tulostusajat (<code>odf.meta.dates</code>)</td><td>1</td><td>3</td></tr>
 <tr><td>Otsikko, aihe ja muut kuvailutiedot (<code>odf.meta.descriptive</code>)</td><td>1</td><td>3</td></tr>
 <tr><td>Muokkauskerrat ja muokkausaika (<code>odf.meta.editing_statistics</code>)</td><td>1</td><td>2</td></tr>
@@ -64,12 +67,20 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
 <tr><td>Versionumero (<code>ooxml.core.revision</code>)</td><td>3</td><td>3</td></tr>
 <tr><td>Mukautetut ominaisuudet (<code>ooxml.custom.properties</code>)</td><td>1</td><td>2</td></tr>
 <tr><td>Muokkauskertojen tunnisteet (<code>ooxml.docx.revision_save_ids</code>)</td><td>1</td><td>3</td></tr>
+<tr><td>Sovellus ja sen versio (<code>pdf.info.application</code>)</td><td>1</td><td>2</td></tr>
+<tr><td>Mukautetut ominaisuudet (<code>pdf.info.custom</code>)</td><td>1</td><td>1</td></tr>
+<tr><td>Luonti- ja muokkausajat (<code>pdf.info.dates</code>)</td><td>1</td><td>2</td></tr>
+<tr><td>Otsikko, aihe ja avainsanat (<code>pdf.info.descriptive</code>)</td><td>1</td><td>3</td></tr>
+<tr><td>Muokkaushistoria XMP-metatiedoissa (<code>pdf.xmp.history</code>)</td><td>1</td><td>2</td></tr>
+<tr><td>XMP-metatiedot (<code>pdf.xmp.properties</code>)</td><td>1</td><td>3</td></tr>
 <tr><td>Kommentit (<code>odf.annotations</code>)</td><td>1</td><td>2</td></tr>
 <tr><td>Kommentit (<code>ooxml.comments</code>)</td><td>3</td><td>7</td></tr>
+<tr><td>Kommentit ja merkinnät (<code>pdf.annotations</code>)</td><td>1</td><td>1</td></tr>
 <tr><td>Muutosten jäljitys on käytössä (<code>odf.settings.record_changes</code>)</td><td>1</td><td>1</td></tr>
 <tr><td>Jäljitetyt muutokset (<code>odf.tracked_changes</code>)</td><td>1</td><td>2</td></tr>
 <tr><td>Muutosten jäljitys on käytössä (<code>ooxml.docx.track_changes_on</code>)</td><td>1</td><td>1</td></tr>
 <tr><td>Jäljitetyt muutokset (<code>ooxml.docx.tracked_changes</code>)</td><td>1</td><td>3</td></tr>
+<tr><td>Aiempia versioita tiedostossa (<code>pdf.earlier_versions</code>)</td><td>1</td><td>1</td></tr>
 <tr><td>Ulkoiset resurssit (<code>odf.links.external_resources</code>)</td><td>1</td><td>1</td></tr>
 <tr><td>Paikalliset polut ja verkkopolut (<code>odf.links.file_paths</code>)</td><td>1</td><td>2</td></tr>
 <tr><td>Linkit (<code>odf.links.hyperlinks</code>)</td><td>1</td><td>1</td></tr>
@@ -77,7 +88,9 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
 <tr><td>Ulkoiset resurssit (<code>ooxml.rels.external_resources</code>)</td><td>3</td><td>3</td></tr>
 <tr><td>Paikalliset polut ja verkkopolut (<code>ooxml.rels.file_paths</code>)</td><td>3</td><td>3</td></tr>
 <tr><td>Linkit (<code>ooxml.rels.hyperlinks</code>)</td><td>1</td><td>1</td></tr>
+<tr><td>Linkit (<code>pdf.links.hyperlinks</code>)</td><td>1</td><td>1</td></tr>
 <tr><td>Upotetut objektit ja tiedostot (<code>ooxml.embedded.objects</code>)</td><td>1</td><td>1</td></tr>
+<tr><td>Liitetiedostot (<code>pdf.attachments</code>)</td><td>1</td><td>1</td></tr>
 <tr><td>Piilotettu teksti, kappaleet ja osat (<code>odf.hidden.text</code>)</td><td>1</td><td>1</td></tr>
 <tr><td>Pikkukuva (<code>odf.thumbnail</code>)</td><td>1</td><td>1</td></tr>
 <tr><td>Piilotettu teksti (<code>ooxml.docx.hidden_text</code>)</td><td>1</td><td>1</td></tr>
@@ -85,6 +98,10 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
 <tr><td>Puhujan muistiinpanot (<code>ooxml.pptx.speaker_notes</code>)</td><td>1</td><td>1</td></tr>
 <tr><td>Pikkukuva (<code>ooxml.thumbnail</code>)</td><td>1</td><td>1</td></tr>
 <tr><td>Piilotetut taulukot (<code>ooxml.xlsx.hidden_sheets</code>)</td><td>1</td><td>2</td></tr>
+<tr><td>Täytetyt lomakekentät (<code>pdf.form_fields</code>)</td><td>1</td><td>1</td></tr>
+<tr><td>Piilotetut tasot (<code>pdf.hidden_layers</code>)</td><td>1</td><td>1</td></tr>
+<tr><td>Näkymätön teksti (<code>pdf.invisible_text</code>)</td><td>1</td><td>1</td></tr>
+<tr><td>Sivut, joilla ei ole tekstiä (<code>pdf.pages_without_text</code>)</td><td>1</td><td>1</td></tr>
 </tbody>
 </table>
 <h2>Mitä tämä versio ei tarkista</h2>
@@ -96,6 +113,9 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
 <li>Binaariset osat (tulostinasetukset, vanhanmuotoiset binaaritiedot ja fontit) enintään luetellaan. Niiden sisältöä ei tulkita.</li>
 <li>Salasanalla suojattua asiakirjaa ei voi tarkistaa ilman salasanaa, eikä tämä sovellus kysy sitä koskaan.</li>
 <li>Välimuistiin tallennettuja arvoja (esimerkiksi linkitetyistä työkirjoista tai pivot-taulukoista kopioituja lukuja) ei tutkita.</li>
+<li>Sivuja, jotka ovat kuvia, kuten skannattuja papereita, ei lueta. Tekstintunnistusta (OCR) ei ole.</li>
+<li>Tekstiä, joka on laatikon tai kuvan alla tai taustansa värinen, ei etsitä. Sen voi yleensä yhä kopioida PDF-tiedostosta.</li>
+<li>PDF-tiedoston aiemmat versiot, tasot, kirjanmerkit, kuvien vaihtoehtoiset tekstit, allekirjoitukset ja XFA-lomakkeet enintään lasketaan tai nimetään. Niiden sisältöä ei lueta eikä allekirjoitusten pätevyyttä tarkisteta.</li>
 </ul>
 </main>
 </body>

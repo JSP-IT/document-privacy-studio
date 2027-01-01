@@ -94,7 +94,7 @@ const en: Texts = {
   summaryNote:
     "The privacy summary has only the kinds and numbers of findings: no names, values or file name. It does not prove that the document is free of personal data.",
   emptyTitle: "Inspect a document before you share it",
-  dropBefore: "Drop a DOCX, XLSX, PPTX or ODT file on this window, or choose",
+  dropBefore: "Drop a DOCX, XLSX, PPTX, ODT or PDF file on this window, or choose",
   dropAfter: "(Ctrl+O).",
   severalHint:
     "You can also choose or drop several files or a folder. Every document gets its own row in the result.",
@@ -178,7 +178,7 @@ const fi: Texts = {
   summaryNote:
     "Tietosuojayhteenvedossa on vain havaintojen lajit ja määrät, ei nimiä, arvoja eikä tiedoston nimeä. Se ei todista, ettei asiakirjassa ole henkilötietoja.",
   emptyTitle: "Tarkista asiakirja, ennen kuin jaat sen",
-  dropBefore: "Pudota DOCX-, XLSX-, PPTX- tai ODT-tiedosto tähän ikkunaan tai valitse",
+  dropBefore: "Pudota DOCX-, XLSX-, PPTX-, ODT- tai PDF-tiedosto tähän ikkunaan tai valitse",
   dropAfter: "(Ctrl+O).",
   severalHint:
     "Voit myös valita tai pudottaa useita tiedostoja tai kansion. Jokainen asiakirja saa tuloksessa oman rivinsä.",

@@ -30,9 +30,9 @@ pub const MAX_DOCUMENTS: usize = 10_000;
 const DOCUMENT_EXTENSIONS: &[&str] = &[
     // Supported
     "docx", "docm", "dotx", "dotm", "xlsx", "xlsm", "xltx", "xltm", "xlam", "pptx", "pptm", "potx",
-    "potm", "ppsx", "ppsm", "odt", "ott", // Not supported
+    "potm", "ppsx", "ppsm", "odt", "ott", "pdf", // Not supported
     "doc", "dot", "xls", "xlt", "xlsb", "ppt", "pps", "pot", "ods", "ots", "odp", "otp", "odg",
-    "fodt", "fods", "fodp", "rtf", "pdf",
+    "fodt", "fods", "fodp", "rtf",
 ];
 
 /// A document to inspect.

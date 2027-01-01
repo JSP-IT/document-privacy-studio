@@ -24,6 +24,16 @@ All notable changes are documented here. The format follows
   `schemas/batch-summary-v1.schema.json`. The privacy summary of one document has not changed, and it is still the one that
   Security Audit Toolkit imports.
 
+- PDF files can be inspected, in the app, on the command line and in a batch. The report shows the author and the other document
+  information, XMP metadata and editing history, comments and markings, links and file paths, attached files, filled form fields,
+  signatures, hidden layers, invisible text, and whether there can be earlier versions in the file. JavaScript and automatic
+  actions are only counted. Nothing is run or opened, and the PDF is never changed.
+- The report of a PDF tells what was not inspected: pages without text (for example scanned papers), XFA forms, objects that could
+  not be read and limits that were reached. Encrypted PDF files are not inspected. PDF files have limits of their own for size,
+  objects, pages, uncompressed bytes and time. There is no text recognition, and text under a black box is not noticed.
+- The report, the privacy summary and the batch formats have the new format `pdf` and the rules `pdf.*`. Nothing else in them has
+  changed.
+
 ## [0.2.0] - 2026-12-27
 
 ### Added

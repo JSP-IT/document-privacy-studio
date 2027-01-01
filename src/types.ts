@@ -1,7 +1,7 @@
 // TypeScript view of the inspection report (schema 1.0).
 // Source of truth: crates/core/src/report.rs and schemas/inspection-report-v1.schema.json.
 
-export type Format = "docx" | "xlsx" | "pptx" | "odt" | "unsupported" | "unknown";
+export type Format = "docx" | "xlsx" | "pptx" | "odt" | "pdf" | "unsupported" | "unknown";
 export type ReportStatus = "complete" | "partial" | "unsupported" | "failed";
 export type CheckStatus = "inspected" | "partial" | "not_inspected";
 export type CheckId =

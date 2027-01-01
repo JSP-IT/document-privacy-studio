@@ -355,6 +355,7 @@ jobs:
           cli="extracted/$prefix/document-privacy-inspect"
           test "$("$cli" --version)" = "document-privacy-inspect $version"
           "$cli" --format json examples/documents/demo.odt | cmp - examples/reports/demo.odt.json
+          "$cli" --format json examples/documents/demo.pdf | cmp - examples/reports/demo.pdf.json
           ls -l dist
       - name: Check that packaging is reproducible
         run: |

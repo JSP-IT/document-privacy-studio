@@ -1,7 +1,8 @@
 //! Documents in which everything that could tell something about a person or
 //! the document has [`MARKER`] in it, for testing that an output has none of it.
 
-use crate::{Package, TINY_PNG, demo_docx, demo_odt, demo_pptx, demo_xlsx};
+use crate::pdf::preview;
+use crate::{Package, TINY_PNG, demo_docx, demo_odt, demo_pdf, demo_pptx, demo_xlsx};
 
 /// In every name, text, date, path, link and part name that a marked document
 /// has of its own. Nothing else in the repository has it.
@@ -15,6 +16,7 @@ pub fn marked_documents() -> Vec<(String, Vec<u8>)> {
         (format!("{MARKER}-file-name.xlsx"), marked_xlsx()),
         (format!("{MARKER}-file-name.pptx"), marked_pptx()),
         (format!("{MARKER}-file-name.odt"), marked_odt()),
+        (format!("{MARKER}-file-name.pdf"), marked_pdf()),
     ]
 }
 
@@ -237,4 +239,67 @@ fn marked_odt() -> Vec<u8> {
     .with("META-INF/documentsignatures.xml", "<ZQMARK/>")
     .with("Thumbnails/thumbnail.png", TINY_PNG)
     .zip()
+}
+
+fn marked_pdf() -> Vec<u8> {
+    [
+        ("Ada Lovelace", "author"),
+        ("Charles Babbage", "comment-author"),
+        ("Mary Somerville", "field-value"),
+        ("reviewer", "field-name"),
+        ("Synthetic demo document", "subject"),
+        ("demo, synthetic", "keywords"),
+        ("ExampleWriter 1.0", "application"),
+        ("ExamplePDF 2.3", "producer"),
+        ("D:20260401090000Z", "created"),
+        ("D:20260402103000Z", "modified"),
+        ("D:20260403081500Z", "modified-later"),
+        ("/Company", "property-name"),
+        ("Example Engines Ltd", "property-value"),
+        ("uuid:00000000-0000-4000-8000-000000000042", "document-id"),
+        ("2026-04-02T10:30:00Z", "history"),
+        ("Is this number right?", "comment-text"),
+        ("https://example.org/report", "hyperlink"),
+        ("budget.csv", "attachment"),
+        ("item,sum", "attached"),
+        ("Draft notes", "layer"),
+        ("A page with text.", "page-text"),
+        ("A note of the draft.", "hidden-text"),
+        ("Recognised text", "invisible-text"),
+    ]
+    .iter()
+    .fold(demo_pdf(), |pdf, (from, what)| {
+        let name = if from.starts_with('/') { "/" } else { "" };
+        pdf.replace(from, &format!("{name}{MARKER}-{what}"))
+    })
+    .replace("Report \\(demo\\)", "ZQMARK-title")
+    .replace("Report (demo)", "ZQMARK-xmp-title")
+    .replace(
+        "/Type /Catalog",
+        "/Type /Catalog /OpenAction 20 0 R /AA << /WP 20 0 R >>",
+    )
+    .replace(
+        "/Resources << /XObject",
+        "/PieceInfo << /ZQMARK-application-data << /Private (ZQMARK) >> >> /Thumb 25 0 R /Annots [21 0 R 22 0 R 23 0 R 24 0 R] /Resources << /XObject",
+    )
+    .with(20, "<< /S /JavaScript /JS (ZQMARK) >>")
+    .with(
+        21,
+        "<< /Type /Annot /Subtype /RichMedia /F 2 /Rect [0 0 1 1] /NM (ZQMARK) >>",
+    )
+    .with(
+        22,
+        r"<< /Type /Annot /Subtype /Link /Rect [0 0 1 1] /A << /S /Launch /F (C:\\Users\\ZQMARK-linked-file) >> >>",
+    )
+    .with(
+        23,
+        "<< /Type /Annot /Subtype /Widget /FT /Sig /T (ZQMARK) /Rect [0 0 1 1] /V << /Type /Sig /Name (ZQMARK-signer) /Reason (ZQMARK-reason) /ByteRange [0 1 2 3] /Contents <00> >> >>",
+    )
+    .with(
+        24,
+        "<< /Type /Annot /Subtype /Widget /FT /Tx /Ff 8192 /T (ZQMARK-password-field) /V (ZQMARK-password) /Rect [0 0 1 1] >>",
+    )
+    .with(25, preview())
+    .stream(26, "/Type /Metadata /Subtype /XML", "<ZQMARK/>")
+    .write()
 }

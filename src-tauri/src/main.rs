@@ -51,7 +51,7 @@ struct BatchView {
 
 const DOCUMENT_EXTENSIONS: &[&str] = &[
     "docx", "docm", "dotx", "dotm", "xlsx", "xlsm", "xltx", "xltm", "xlam", "pptx", "pptm", "potx",
-    "potm", "ppsx", "ppsm", "odt", "ott",
+    "potm", "ppsx", "ppsm", "odt", "ott", "pdf",
 ];
 
 fn inspect(path: &Path) -> Report {

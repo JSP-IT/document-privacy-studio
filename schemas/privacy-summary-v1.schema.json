@@ -23,7 +23,7 @@
       "required": ["format"],
       "additionalProperties": false,
       "properties": {
-        "format": { "enum": ["docx", "xlsx", "pptx", "odt", "unsupported", "unknown"] }
+        "format": { "enum": ["docx", "xlsx", "pptx", "odt", "pdf", "unsupported", "unknown"] }
       }
     },
     "status": { "enum": ["complete", "partial", "unsupported", "failed"] },
@@ -47,7 +47,7 @@
         "required": ["rule", "check", "count"],
         "additionalProperties": false,
         "properties": {
-          "rule": { "type": "string", "pattern": "^(ooxml|odf|archive)(\\.[a-z0-9_]+)+$" },
+          "rule": { "type": "string", "pattern": "^(ooxml|odf|pdf|archive)(\\.[a-z0-9_]+)+$" },
           "check": { "$ref": "#/$defs/checkId" },
           "count": { "type": "integer", "minimum": 1 }
         }

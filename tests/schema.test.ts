@@ -96,7 +96,7 @@ describe("batch schemas", () => {
 
   it("has the same summary of a document as the document alone", () => {
     const { documents } = read("examples/reports/batch/batch-summary.json");
-    const names = ["demo.docx", "demo.odt", "demo.pptx", "demo.xlsx"];
+    const names = ["demo.docx", "demo.odt", "demo.pdf", "demo.pptx", "demo.xlsx"];
     expect(documents).toEqual(names.map((name) => read(`examples/reports/summary/${name}.json`)));
   });
 });

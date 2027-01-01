@@ -38,10 +38,10 @@ The report contains no timestamp of the inspection, so the same file always give
 | --- | --- |
 | `complete` | Every check ran on every part it needs. |
 | `partial` | At least one check did not run completely; its `status` and `notes` say why (for example a malformed part, a DTD, a size limit or encrypted content). |
-| `unsupported` | The file is not a supported format (legacy `.doc`, encrypted Office files, PDF, ODS, XLSB, plain ZIP, ...). Nothing was inspected and every check is `not_inspected`. |
-| `failed` | The file could not be read as an archive: missing, malformed, truncated or over an archive-level limit. |
+| `unsupported` | The file is not a supported format (legacy `.doc`, encrypted Office and PDF files, ODS, XLSB, plain ZIP, ...). Nothing was inspected and every check is `not_inspected`. |
+| `failed` | The file could not be read: missing, malformed, truncated or over a limit of the whole file. |
 
-`format` is `docx`, `xlsx`, `pptx`, `odt`, `unsupported` (recognised but not supported) or
+`format` is `docx`, `xlsx`, `pptx`, `odt`, `pdf`, `unsupported` (recognised but not supported) or
 `unknown`. Template and macro-enabled variants (`.dotx`, `.docm`, `.xlsm`, `.pptm`, `.ott`, ...)
 use the base format and say which variant in `format_label`.
 
@@ -55,13 +55,13 @@ findings for the check) this separates "looked and found nothing" from "did not 
 | --- | --- | --- |
 | `people` | People and identities | Author and editor names, company, manager, people lists with account ids, signatures. |
 | `properties` | Document properties | Dates, descriptive properties, application, template, editing time, custom properties, printer, revision ids. |
-| `comments` | Comments | Comments and their authors. |
-| `tracked_changes` | Tracked changes | Unaccepted changes and their authors; change tracking switched on. |
+| `comments` | Comments | Comments and their authors, in a PDF also other markings. |
+| `tracked_changes` | Tracked changes | Unaccepted changes and their authors; change tracking switched on; earlier versions in a PDF. |
 | `external_references` | External references | Hyperlinks, linked templates, images, objects and workbooks, local and network paths. |
 | `embedded_objects` | Embedded objects | Files and objects stored inside the document (never opened). |
-| `macros` | Macros and scripts | VBA projects, XLM macro sheets, ActiveX controls, ODF Basic and scripts, event bindings (never read or run). |
-| `hidden_content` | Hidden and easily overlooked content | Hidden sheets, slides, text and sections, speaker notes, thumbnails, custom XML data. |
-| `archive` | Archive structure | Unsafe, duplicate or encrypted ZIP entries. |
+| `macros` | Macros and scripts | VBA projects, XLM macro sheets, ActiveX controls, ODF Basic and scripts, event bindings, JavaScript and automatic actions of a PDF (never read or run). |
+| `hidden_content` | Hidden and easily overlooked content | Hidden sheets, slides, text and sections, speaker notes, thumbnails, custom XML data; in a PDF form fields, hidden layers and markings, invisible text and pages without text. |
+| `archive` | Archive structure | Unsafe, duplicate or encrypted ZIP entries. In a PDF, whether its tables of objects are in order. |
 
 ## Finding
 
@@ -75,7 +75,7 @@ findings for the check) this separates "looked and found nothing" from "did not 
 | `count` | integer, optional | How many instances were found, for findings that count things. Counts are always complete. |
 | `items` | array, optional | Details as `label`/`value` pairs, at most 50. |
 | `items_truncated` | `true`, optional | Present when `items` was cut short. |
-| `locations` | array | The archive parts the finding was read from. |
+| `locations` | array | The archive parts, or the objects of a PDF, that the finding was read from. |
 
 There is deliberately **no severity**: whether an author name or a comment matters depends on who
 the document is shared with. The app presents findings neutrally and leaves the judgement to the
@@ -155,7 +155,53 @@ escape them.
 | `odf.hidden.text` | hidden_content | Hidden text fields, hidden paragraphs, hidden and conditional sections |
 | `odf.thumbnail` | hidden_content | Thumbnail image |
 
-### Archive structure (all formats)
+### PDF
+
+| Rule id | Check | Title |
+| --- | --- | --- |
+| `pdf.info.author` | people | Author (`/Author`) |
+| `pdf.xmp.creator` | people | Author in the XMP metadata (`dc:creator`) |
+| `pdf.signatures` | people | Digital signatures and time stamps: the name, reason, place, contact and time beside them |
+| `pdf.info.dates` | properties | Creation and modification dates |
+| `pdf.info.descriptive` | properties | Title, subject and keywords |
+| `pdf.info.application` | properties | Application and version (`/Creator`, `/Producer`) |
+| `pdf.info.custom` | properties | Custom properties |
+| `pdf.xmp.properties` | properties | Other values of the XMP metadata of the document |
+| `pdf.xmp.history` | properties | Editing history in the XMP metadata (`xmpMM:History`) |
+| `pdf.xmp.other` | properties | Metadata streams of pages, pictures or other parts (number only) |
+| `pdf.annotations` | comments | Comments, highlights, stamps, drawings and other markings per author |
+| `pdf.earlier_versions` | tracked_changes | How many times the file has been added to (number only) |
+| `pdf.links.hyperlinks` | external_references | Hyperlinks (`/URI` actions) |
+| `pdf.links.external_resources` | external_references | Links to other files, actions that open a file, addresses where a form is sent, external data |
+| `pdf.links.file_paths` | external_references | The above that are local, UNC or `file:` paths |
+| `pdf.attachments` | embedded_objects | Attached files (name and size only) |
+| `pdf.embedded_media` | embedded_objects | Video, sound, 3D and other media (number only) |
+| `pdf.javascript` | macros | JavaScript (number only) |
+| `pdf.automatic_actions` | macros | Actions that start by themselves (number only) |
+| `pdf.form_fields` | hidden_content | Filled form fields with their values; the value of a password field is not shown |
+| `pdf.hidden_annotations` | hidden_content | Markings and fields that are set not to be shown |
+| `pdf.hidden_layers` | hidden_content | Layers that are not shown at first |
+| `pdf.invisible_text` | hidden_content | Pages with text that is set not to be drawn, such as the result of text recognition |
+| `pdf.pages_without_text` | hidden_content | Pages without text: scanned papers, other pictures or empty |
+| `pdf.application_data` | hidden_content | Private data of applications (`/PieceInfo`; the names of the applications) |
+| `pdf.thumbnails` | hidden_content | Preview images of pages |
+
+The place of a finding is the number of the object in the file, such as `12 0 obj`, or `Info` or `XMP`.
+All objects of the newest version of the file are read, also those that no page uses.
+
+What was not inspected is told like this:
+
+| In the PDF | In the report |
+| --- | --- |
+| Pages that are pictures (scanned papers) | `pdf.pages_without_text` with the numbers of the pages, or `pdf.invisible_text` if there is the result of text recognition. |
+| Encryption | `unsupported`: nothing is inspected, also when the file opens without a password but something in it is restricted. |
+| Attached files, media, JavaScript | Counted or named, and never opened, read or run. |
+| XFA forms, pages that cannot be read, pages over the limit | `hidden_content` is `partial`, with a note. |
+| Objects that cannot be read, or a limit of size or time | Every check is `partial`, with a note, because nobody knows what was in them. |
+| Damaged tables | The objects are searched for in the whole file; `archive` is `partial`, and so is `tracked_changes` if the earlier versions cannot be counted. |
+| Text under a box or in the colour of its background, pictures, the contents of earlier versions | Never looked for. Every PDF report says so in `not_inspected`. |
+
+### Archive structure (all except PDF)
 
 | Rule id | Check | Title |
 | --- | --- | --- |
@@ -210,7 +256,7 @@ It is built from a list of what it may have (`crates/core/src/summary.rs`), not 
 report, so a property that is added to the report later does not end up in it. Tests inspect documents that
 have a mark in every place a rule reads, and fail if a mark gets into the summary.
 
-New rule ids and new ids in `notInspected` can come without a new version, and readers should accept the ones
+New rule ids, new formats and new ids in `notInspected` can come without a new version, and readers should accept the ones
 they do not know. Any other change is a new version with a new schema file.
 
 A summary without findings does not prove that a document is free of personal data.
@@ -247,7 +293,7 @@ completely**, because it may then have findings. Only that check is in its `chec
 | --- | --- |
 | `unreadable` | The file or folder could not be opened or read. |
 | `too_large` | The file is larger than the limit. |
-| `legacy_or_encrypted` | A legacy binary Office file or a password-protected Office document. |
+| `legacy_or_encrypted` | A legacy binary Office file, or an encrypted or password-protected document. |
 | `unsupported_type` | The type of the file is not supported. |
 | `damaged` | The file is damaged, or over a limit of the inspection. |
 | `stopped` | The inspection of this file stopped because of a fault in the application. |
