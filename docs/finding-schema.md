@@ -1,7 +1,8 @@
 # Finding schema
 
 Every inspection produces one report. The app shows it, and exports it as JSON, HTML or Markdown;
-the command-line tool prints it. The JSON form is the reference and is described by
+the command-line tool prints it. Both can also make a [privacy summary](#privacy-summary) of it, which
+has nothing from the document. The JSON form of the report is the reference and is described by
 [`schemas/inspection-report-v1.schema.json`](../schemas/inspection-report-v1.schema.json)
 (JSON Schema draft 2020-12). Example reports for the demo documents are in
 [`examples/reports/`](../examples/reports).
@@ -164,3 +165,52 @@ escape them.
 
 A test (`crates/core/tests/examples.rs`) fails if a rule in
 [`crates/core/src/rules.rs`](../crates/core/src/rules.rs) is missing from this page.
+
+## Privacy summary
+
+The privacy summary is another export, for handing over the result of an inspection without handing over
+what the document says. It is a format of its own, described by
+[`schemas/privacy-summary-v1.schema.json`](../schemas/privacy-summary-v1.schema.json), with examples in
+[`examples/reports/summary/`](../examples/reports/summary):
+
+```json
+{
+  "format": "document-privacy-summary",
+  "version": 1,
+  "tool": { "name": "Document Privacy Studio", "version": "0.2.0" },
+  "document": { "format": "docx" },
+  "status": "complete",
+  "checks": [{ "check": "comments", "status": "inspected" }],
+  "findings": [{ "rule": "ooxml.comments", "check": "comments", "count": 2 }],
+  "notInspected": ["body_text"]
+}
+```
+
+| Property | Type | Meaning |
+| --- | --- | --- |
+| `format` | string | `"document-privacy-summary"`. |
+| `version` | integer | `1`. |
+| `tool` | object | `name` (`Document Privacy Studio`) and `version` of the application. |
+| `document` | object | Only `format`, with the same ids as in the report. |
+| `status` | enum | The same ids as in the report; see [Status](#status). |
+| `checks` | array | One entry per check, always all of them: `check` (the `id` in the report) and `status`. |
+| `findings` | array | One entry per rule that found something: `rule` (the `id` in the report), `check` and `count`. |
+| `notInspected` | array | The ids of `not_inspected` in the report. |
+
+`count` is always at least 1. It is the `count` of the finding, the number of its `items` if it only lists
+details (for example dates), and 1 for a finding about one value. If a document has several findings of one
+rule, they are added together.
+
+The summary **never** has the file name, size, hash, paths, part names, locations, labels (the name of a
+person can be a label), values, notes, `status_detail` or any other text from the document. There is no
+timestamp either, for the same reason as in the report: the same file always gives the same summary.
+It does not identify the document, so the reader has to be told which document it is about.
+
+It is built from a list of what it may have (`crates/core/src/summary.rs`), not by taking values out of the
+report, so a property that is added to the report later does not end up in it. Tests inspect documents that
+have a mark in every place a rule reads, and fail if a mark gets into the summary.
+
+New rule ids and new ids in `notInspected` can come without a new version, and readers should accept the ones
+they do not know. Any other change is a new version with a new schema file.
+
+A summary without findings does not prove that a document is free of personal data.

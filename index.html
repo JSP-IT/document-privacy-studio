@@ -18,10 +18,18 @@
           <button type="button" data-export="html" disabled>HTML</button>
           <button type="button" data-export="markdown" disabled>Markdown</button>
           <button type="button" data-export="json" data-text="json" disabled></button>
+          <button
+            type="button"
+            data-export="summary"
+            data-text="summary"
+            aria-describedby="summary-note"
+            disabled
+          ></button>
         </div>
         <select id="language"></select>
       </div>
     </header>
+    <p id="summary-note" class="summary-note" data-text="summaryNote" hidden></p>
     <p id="status" class="status" role="status" aria-live="polite"></p>
     <main>
       <section id="empty" class="drop-zone" aria-labelledby="empty-title">

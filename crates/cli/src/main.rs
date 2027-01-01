@@ -11,15 +11,19 @@ use document_privacy_core::report::ReportStatus;
 use document_privacy_core::{Language, Limits, inspect_path, render};
 
 const USAGE: &str = "\
-Usage: document-privacy-inspect [--format markdown|json|html] [--language en|fi]
+Usage: document-privacy-inspect [--format markdown|json|html|summary]
+                                [--language en|fi]
                                 [--output FILE [--force]] DOCUMENT
 
 Inspects DOCX, XLSX, PPTX and ODT files for privacy-relevant metadata, read-only.
 
 Options:
-  --format FORMAT   Report format: markdown (default), json or html
+  --format FORMAT   Report format: markdown (default), json or html; or summary,
+                    the privacy summary: JSON with the kinds and numbers of
+                    findings, without names, values or the file name. It does not
+                    prove that a document is free of personal data
   --language LANG   Language of a markdown or html report: en (default) or fi.
-                    A json report is always in English
+                    A json report is always in English, and a summary has no texts
   --output FILE     Write the report to FILE instead of standard output
   --force           Allow --output to replace an existing file
   --help            Show this help
@@ -33,6 +37,7 @@ enum OutputFormat {
     Markdown,
     Json,
     Html,
+    Summary,
 }
 
 struct Args {
@@ -65,7 +70,8 @@ fn parse_args() -> Result<Option<Args>, String> {
                     Some("markdown" | "md") => OutputFormat::Markdown,
                     Some("json") => OutputFormat::Json,
                     Some("html") => OutputFormat::Html,
-                    _ => return Err("--format needs markdown, json or html".into()),
+                    Some("summary") => OutputFormat::Summary,
+                    _ => return Err("--format needs markdown, json, html or summary".into()),
                 };
             }
             Some("--language") => {
@@ -99,6 +105,9 @@ fn parse_args() -> Result<Option<Args>, String> {
             "a json report is always in English; use --language with markdown or html".into(),
         );
     }
+    if format == OutputFormat::Summary && language != Language::En {
+        return Err("a summary has no texts; use --language with markdown or html".into());
+    }
     Ok(Some(Args {
         format,
         language,
@@ -129,6 +138,7 @@ fn main() -> ExitCode {
         OutputFormat::Markdown => render::to_markdown(&report, args.language),
         OutputFormat::Json => render::to_json(&report),
         OutputFormat::Html => render::to_html(&report, args.language),
+        OutputFormat::Summary => render::to_summary(&report),
     };
     match &args.output {
         None => print!("{text}"),

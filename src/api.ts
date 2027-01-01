@@ -22,7 +22,8 @@ export function currentReport(): Promise<Reports | null> {
 }
 
 /**
- * Shows the save dialog and writes the report of the last inspection, both in the language. JSON is always in English.
+ * Shows the save dialog and writes the report of the last inspection, both in the language. JSON is always in English,
+ * and the privacy summary has no texts.
  * Resolves to the saved file name, or `null` when cancelled.
  */
 export function saveReport(format: ExportFormat, language: Language): Promise<string | null> {

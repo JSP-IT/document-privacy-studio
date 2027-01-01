@@ -116,7 +116,9 @@ async fn save_report(
         .clone()
         .ok_or_else(|| message("Inspect a document first.", "Tarkista ensin asiakirja."))?;
     let texts = dialog_texts(language);
+    let summary = format == "summary";
     let (ext, label, text) = match format.as_str() {
+        "summary" => ("json", texts.privacy_summary, render::to_summary(&report)),
         "json" => ("json", texts.json_report, render::to_json(&report)),
         "html" => (
             "html",
@@ -135,15 +137,21 @@ async fn save_report(
             ));
         }
     };
-    let stem = doc_path
-        .file_stem()
-        .map(|s| s.to_string_lossy().into_owned())
-        .unwrap_or_else(|| "document".into());
+    // A summary does not say which document it is about, and neither does its name.
+    let (title, file_name) = if summary {
+        (texts.save_summary_title, "privacy-summary.json".to_owned())
+    } else {
+        let stem = doc_path
+            .file_stem()
+            .map(|s| s.to_string_lossy().into_owned())
+            .unwrap_or_else(|| "document".into());
+        (texts.save_title, format!("{stem}.privacy-report.{ext}"))
+    };
     let mut dialog = app
         .dialog()
         .file()
-        .set_title(texts.save_title)
-        .set_file_name(format!("{stem}.privacy-report.{ext}"))
+        .set_title(title)
+        .set_file_name(file_name)
         .add_filter(label, &[ext]);
     if let Some(dir) = doc_path.parent() {
         dialog = dialog.set_directory(dir);

@@ -7,6 +7,7 @@
 
 # Scratch reports and documents (the committed demo files live in examples/)
 *.privacy-report.*
+privacy-summary.json
 
 # IDE and OS files
 .vs/

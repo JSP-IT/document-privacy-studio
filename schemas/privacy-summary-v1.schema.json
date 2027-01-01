@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/JSP-IT/document-privacy-studio/schemas/privacy-summary-v1.schema.json",
+  "title": "Document Privacy Studio privacy summary",
+  "description": "Version 1. The kinds and numbers of findings, without any value from the document; see docs/finding-schema.md. No other properties are allowed, so a summary that carries something else is not valid.",
+  "type": "object",
+  "required": ["format", "version", "tool", "document", "status", "checks", "findings", "notInspected"],
+  "additionalProperties": false,
+  "properties": {
+    "format": { "const": "document-privacy-summary" },
+    "version": { "const": 1 },
+    "tool": {
+      "type": "object",
+      "required": ["name", "version"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "const": "Document Privacy Studio" },
+        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$" }
+      }
+    },
+    "document": {
+      "type": "object",
+      "required": ["format"],
+      "additionalProperties": false,
+      "properties": {
+        "format": { "enum": ["docx", "xlsx", "pptx", "odt", "unsupported", "unknown"] }
+      }
+    },
+    "status": { "enum": ["complete", "partial", "unsupported", "failed"] },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["check", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "check": { "$ref": "#/$defs/checkId" },
+          "status": { "enum": ["inspected", "partial", "not_inspected"] }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "description": "One entry per rule that found something.",
+      "items": {
+        "type": "object",
+        "required": ["rule", "check", "count"],
+        "additionalProperties": false,
+        "properties": {
+          "rule": { "type": "string", "pattern": "^(ooxml|odf|archive)(\\.[a-z0-9_]+)+$" },
+          "check": { "$ref": "#/$defs/checkId" },
+          "count": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "notInspected": {
+      "type": "array",
+      "description": "Ids of what this version never inspects, whatever the document contains.",
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" }
+    }
+  },
+  "$defs": {
+    "checkId": {
+      "enum": [
+        "people",
+        "properties",
+        "comments",
+        "tracked_changes",
+        "external_references",
+        "embedded_objects",
+        "macros",
+        "hidden_content",
+        "archive"
+      ]
+    }
+  }
+}

@@ -36,7 +36,26 @@ copy. They are separate applications, and you can use either one alone. Both wor
 - A report contains the names, addresses and paths that it found. Do not send it along with the cleaned document.
 - If somebody needs the report, you can redact it in Local Redact Studio, because the HTML, Markdown and JSON reports are plain
   text. Add the names as patterns there, because only email addresses and the like are proposed without them.
-- If you use [Security Audit Toolkit](https://github.com/JSP-IT/security-audit-toolkit), you can add a report to it as evidence.
+- If somebody only needs to know that the document was inspected, give them the privacy summary.
+
+## The privacy summary
+
+The privacy summary has the kinds and numbers of findings: for example that there were two comments, but not who wrote them
+or what they say. It has no name, value, path or hash, and not even the file name of the document. It does not prove that the
+document is free of personal data.
+
+You can take it to [Security Audit Toolkit](https://github.com/JSP-IT/security-audit-toolkit) as supporting evidence. You need
+a version after 0.2.1.
+
+1. Inspect the document that you are going to share, and choose **Privacy summary** in the toolbar. In the command-line tool it
+   is `--format summary`.
+2. Keep the suggested file name, `privacy-summary.json`, or choose another one that does not tell about the document. Security
+   Audit Toolkit sees the name of the file.
+3. Look at the file if you want to be sure: it is short, and plain text.
+4. Import the file on the **Imports** page of Security Audit Toolkit.
+5. Write there yourself which document it is about, if that can be told. The summary does not say it.
+
+Nothing is sent by itself: the applications do not connect to each other, and you move the file.
 
 What to look for in images and logs is in the
 [guide of Local Redact Studio](https://github.com/JSP-IT/local-redact-studio/blob/main/docs/safe-sharing.md).

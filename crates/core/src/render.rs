@@ -9,14 +9,29 @@
 //! The JSON report is a versioned format and always in English. The other two
 //! can be in any [`Language`]; a translated report goes through the same code
 //! and the same escaping as the English one.
+//!
+//! The privacy summary is JSON as well, but not a report: see [`crate::summary`].
+
+use serde::Serialize;
 
 use crate::language::{Language, Words};
 use crate::report::{Check, Finding, Report, ReportStatus};
+use crate::summary::Summary;
 
 /// Pretty-printed JSON, following `schemas/inspection-report-v1.schema.json`.
 pub fn to_json(report: &Report) -> String {
+    pretty(report)
+}
+
+/// The privacy summary of a report as pretty-printed JSON, following
+/// `schemas/privacy-summary-v1.schema.json`. It has no values from the document.
+pub fn to_summary(report: &Report) -> String {
+    pretty(&Summary::of(report))
+}
+
+fn pretty(value: &impl Serialize) -> String {
     let mut s =
-        serde_json::to_string_pretty(report).unwrap_or_else(|e| format!("{{\"error\":\"{e}\"}}"));
+        serde_json::to_string_pretty(value).unwrap_or_else(|e| format!("{{\"error\":\"{e}\"}}"));
     s.push('\n');
     s
 }

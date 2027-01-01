@@ -12,6 +12,10 @@ use std::io::{Cursor, Write};
 use zip::write::SimpleFileOptions;
 use zip::{CompressionMethod, DateTime, ZipWriter};
 
+mod marked;
+
+pub use marked::{MARKER, marked_documents};
+
 /// An ordered list of package parts that can be modified before zipping.
 #[derive(Debug, Clone, Default)]
 pub struct Package {
@@ -36,6 +40,22 @@ impl Package {
     /// Removes a part.
     pub fn without(mut self, name: &str) -> Self {
         self.parts.retain(|(n, _)| n != name);
+        self
+    }
+
+    /// Replaces a text in every text part. Panics if there is none, so that a
+    /// test does not pass because the text has changed.
+    pub fn replace(mut self, from: &str, to: &str) -> Self {
+        let mut found = false;
+        for (_, content) in &mut self.parts {
+            if let Ok(text) = std::str::from_utf8(content)
+                && text.contains(from)
+            {
+                *content = text.replace(from, to).into_bytes();
+                found = true;
+            }
+        }
+        assert!(found, "no part contains {from:?}");
         self
     }
 

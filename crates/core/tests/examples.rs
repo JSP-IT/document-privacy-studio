@@ -73,6 +73,10 @@ fn demo_documents_and_reports_are_up_to_date() {
             reports.join(format!("{name}.json")),
             render::to_json(&report).as_bytes(),
         );
+        check_file(
+            reports.join("summary").join(format!("{name}.json")),
+            render::to_summary(&report).as_bytes(),
+        );
         for (folder, language) in [
             (reports.clone(), Language::En),
             (reports.join("fi"), Language::Fi),

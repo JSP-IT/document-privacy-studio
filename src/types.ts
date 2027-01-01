@@ -65,4 +65,5 @@ export interface Report {
   not_inspected: NotInspected[];
 }
 
-export type ExportFormat = "json" | "html" | "markdown";
+/** `summary` is the privacy summary; the others are forms of the report. */
+export type ExportFormat = "json" | "html" | "markdown" | "summary";
