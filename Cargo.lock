@@ -607,7 +607,7 @@ dependencies = [
 
 [[package]]
 name = "document-privacy-cli"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "document-privacy-core",
  "document-privacy-fixtures",
@@ -615,7 +615,7 @@ dependencies = [
 
 [[package]]
 name = "document-privacy-core"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "document-privacy-fixtures",
  "flate2",
@@ -628,7 +628,7 @@ dependencies = [
 
 [[package]]
 name = "document-privacy-fixtures"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "flate2",
  "zip",
@@ -636,7 +636,7 @@ dependencies = [
 
 [[package]]
 name = "document-privacy-studio"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "document-privacy-core",
  "serde",

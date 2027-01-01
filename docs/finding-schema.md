@@ -223,7 +223,7 @@ what the document says. It is a format of its own, described by
 {
   "format": "document-privacy-summary",
   "version": 1,
-  "tool": { "name": "Document Privacy Studio", "version": "0.2.0" },
+  "tool": { "name": "Document Privacy Studio", "version": "0.3.0" },
   "document": { "format": "docx" },
   "status": "complete",
   "checks": [{ "check": "comments", "status": "inspected" }],

@@ -3,7 +3,7 @@
   "version": 1,
   "tool": {
     "name": "Document Privacy Studio",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "cancelled": false,
   "totals": {
@@ -21,7 +21,7 @@
       "version": 1,
       "tool": {
         "name": "Document Privacy Studio",
-        "version": "0.2.0"
+        "version": "0.3.0"
       },
       "document": {
         "format": "docx"
@@ -187,7 +187,7 @@
       "version": 1,
       "tool": {
         "name": "Document Privacy Studio",
-        "version": "0.2.0"
+        "version": "0.3.0"
       },
       "document": {
         "format": "odt"
@@ -338,7 +338,7 @@
       "version": 1,
       "tool": {
         "name": "Document Privacy Studio",
-        "version": "0.2.0"
+        "version": "0.3.0"
       },
       "document": {
         "format": "pdf"
@@ -482,7 +482,7 @@
       "version": 1,
       "tool": {
         "name": "Document Privacy Studio",
-        "version": "0.2.0"
+        "version": "0.3.0"
       },
       "document": {
         "format": "pptx"
@@ -618,7 +618,7 @@
       "version": 1,
       "tool": {
         "name": "Document Privacy Studio",
-        "version": "0.2.0"
+        "version": "0.3.0"
       },
       "document": {
         "format": "xlsx"
