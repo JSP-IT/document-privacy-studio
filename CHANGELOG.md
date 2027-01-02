@@ -7,6 +7,10 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The guide "Clean material before sharing" tells that Local Redact Studio 0.4.0 and newer covers places in PDF files.
+
 ## [0.3.0] - 2027-01-01
 
 ### Added

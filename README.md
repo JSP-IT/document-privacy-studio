@@ -91,6 +91,7 @@ Template and macro-enabled variants (`.dotx`, `.docm`, `.xltx`, `.xlsm`, `.potx`
 | Hidden content | Filled form fields, hidden markings and layers, invisible text, pages without text (for example scanned papers), data of applications, page previews |
 
 A PDF is only inspected. Nothing is removed or covered in it, and there is no text recognition (OCR).
+[Local Redact Studio](https://github.com/JSP-IT/local-redact-studio) 0.4.0 and newer can cover places in a PDF.
 
 ## What it does not detect
 
@@ -127,11 +128,11 @@ The report of several documents has the names of the files, and of the subfolder
 that were found. A file name can tell something too. The privacy summary of several documents does not have
 the names.
 
-## Images and logs
+## Images, logs and covering a PDF
 
-For images and logs there is a separate application,
+For these there is a separate application,
 [Local Redact Studio](https://github.com/JSP-IT/local-redact-studio): it covers areas of PNG and JPEG images and places in plain
-text, and saves a copy. Redact pictures before you put them in a document, because this app does not look inside images, and
+text and, from version 0.4.0, in PDF files, and saves a copy. Redact pictures before you put them in a document, because this app does not look inside images, and
 inspect the document after that. The guide [Clean material before sharing](docs/safe-sharing.md)
 ([suomeksi](docs/fi/safe-sharing.md)) has the whole order and tells what neither application does.
 
