@@ -3,13 +3,13 @@
 [In English](../safe-sharing.md)
 
 Document Privacy Studio näyttää, mitä toimistoasiakirja tai PDF-tiedosto paljastaa näkyvän sisältönsä lisäksi. Se ei muuta mitään.
-[Local Redact Studio](https://github.com/JSP-IT/local-redact-studio) peittää alueita kuvista ja kohtia tekstistä ja tallentaa
-kopion. Sovellukset ovat erillisiä, ja voit käyttää kumpaakin myös yksin. Molemmat toimivat vain omalla tietokoneellasi.
+[Local Redact Studio](https://github.com/JSP-IT/local-redact-studio) peittää kohtia kuvista, tekstistä ja PDF-tiedostoista ja
+tallentaa kopion. Sovellukset ovat erillisiä, ja voit käyttää kumpaakin myös yksin. Molemmat toimivat vain omalla tietokoneellasi.
 
 | Aineisto | Sovellus |
 | --- | --- |
 | Word-, Excel- ja PowerPoint-tiedostot sekä OpenDocument-tekstit | Document Privacy Studio |
-| PDF-tiedostot | Document Privacy Studio, vain tarkistus |
+| PDF-tiedostot | Tarkistus Document Privacy Studiolla, kohtien peittäminen Local Redact Studiolla (versiosta 0.4.0) |
 | PNG- ja JPEG-kuvat, lokit ja muut tekstitiedostot | Local Redact Studio |
 | Skannattujen sivujen teksti, äänitteet ja videot | Ei kumpikaan |
 
@@ -29,9 +29,10 @@ kopion. Sovellukset ovat erillisiä, ja voit käyttää kumpaakin myös yksin. M
 
 - Ne eivät löydä nimiä, asiakasnumeroita eivätkä muita henkilötietoja asiakirjan näkyvästä tekstistä.
 - Ne eivät lue kuvissa olevaa tekstiä eivätkä asiakirjan sisällä olevien kuvien metatietoja.
-- Ne eivät poista eivätkä peitä mitään PDF-tiedostosta. Tee PDF uudelleen siistitystä asiakirjasta ja tarkista uusi tiedosto.
-- Ne eivät huomaa tekstiä, joka on PDF-tiedostossa mustan laatikon alla. Tekstin voi yleensä yhä kopioida tiedostosta. Kokeile
-  valita ja kopioida se PDF-lukijassa.
+- Ne eivät muuta itse PDF-tiedostoa. Tee PDF uudelleen siistitystä asiakirjasta ja tarkista uusi tiedosto, tai peitä siitä kohtia
+  Local Redact Studiolla. Sen kopiossa jokainen sivu on kuva, joten peitettyjen kohtien alle ei jää mitään.
+- Ne eivät huomaa tekstiä, joka on toisella ohjelmalla piirretyn mustan laatikon alla. Tekstin voi yleensä yhä kopioida
+  tiedostosta. Kokeile valita ja kopioida se PDF-lukijassa.
 - Ne eivät avaa linkkejä, upotettuja tiedostoja eivätkä makroja. Ne eivät ota yhteyttä mihinkään, eivät myöskään toisiinsa.
   Siirrät tiedostot itse.
 - Ne eivät lupaa, että tulos on nimetön. Jos havaintoja ei ole, vain tunnetut paikat olivat tyhjiä.
@@ -68,5 +69,5 @@ kerrallaan ja tallenna kunkin yhteenveto.
 
 Mitään ei lähetetä itsestään: sovellukset eivät ota yhteyttä toisiinsa, vaan siirrät tiedoston itse.
 
-Mitä kuvissa ja lokeissa kannattaa katsoa, on kerrottu
+Mitä kuvissa, PDF-sivuilla ja lokeissa kannattaa katsoa, on kerrottu
 [Local Redact Studion ohjeessa](https://github.com/JSP-IT/local-redact-studio/blob/main/docs/fi/safe-sharing.md).
